@@ -4,649 +4,764 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b0c">
     <!-- SEO & Meta Tags (Injected via generate-projects.js) -->
     
-    <title>Helmet Detection | Imran Khalid - AI & ML Specialist</title>
-    <meta name="title" content="Helmet Detection | Imran Khalid - AI & ML Specialist">
+    <title>Helmet Detection — Computer Vision case study | Imran Khalid</title>
+    <meta name="title" content="Helmet Detection — Computer Vision case study | Imran Khalid">
     <meta name="description" content="Computer vision pipeline that detects whether workers on live camera feeds are wearing safety helmets, enabling automated PPE compliance monitoring across const...">
-    <meta name="keywords" content="Helmet Detection, Computer Vision, AI, Machine Learning, Imran Khalid, Rahim Yar Khan, Pakistan, Python, PyTorch, YOLO Object Detection, OpenCV, Data Annotation, Computer Vision">
+    <meta name="keywords" content="Helmet Detection, Computer Vision, AI, Machine Learning, Imran Khalid, Python, PyTorch, YOLO Object Detection, OpenCV, Data Annotation, Computer Vision">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://imrankhalid.me/projects/helmet-detection/">
-    <meta property="og:title" content="Helmet Detection | Imran Khalid - AI & ML Specialist">
+    <meta property="og:title" content="Helmet Detection — Computer Vision case study | Imran Khalid">
     <meta property="og:description" content="Computer vision pipeline that detects whether workers on live camera feeds are wearing safety helmets, enabling automated PPE compliance monitoring across const...">
     <meta property="og:image" content="https://imrankhalid.me/projects/images/covers/helmet-detection.svg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://imrankhalid.me/projects/helmet-detection/">
-    <meta property="twitter:title" content="Helmet Detection | Imran Khalid - AI & ML Specialist">
+    <meta property="twitter:title" content="Helmet Detection — Computer Vision case study | Imran Khalid">
     <meta property="twitter:description" content="Computer vision pipeline that detects whether workers on live camera feeds are wearing safety helmets, enabling automated PPE compliance monitoring across const...">
     <meta property="twitter:image" content="https://imrankhalid.me/projects/images/covers/helmet-detection.svg">
     <link rel="canonical" href="https://imrankhalid.me/projects/helmet-detection/">
   
 
-    <!-- Fonts -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&family=Poppins:wght@300;500;700&display=swap"
-        rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    </noscript>
 
     <style>
         :root {
-            --bg-color: #050510;
-            --bg-secondary: #0a0a1a;
-            --text-primary: #e0e0e0;
-            --text-secondary: #a0a0b0;
-            --accent-primary: #00f3ff;
-            --accent-secondary: #ffd700;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.05);
-            --font-heading: 'Poppins', sans-serif;
-            --font-body: 'Inter', sans-serif;
-            --card-radius: 12px;
+            --ink: #0a0b0c;
+            --ink-2: #0f1113;
+            --paper: #f2efe9;
+            --paper-dim: #d7d2c8;
+            --muted: #949089;
+            --line: rgba(242, 239, 233, 0.13);
+            --line-strong: rgba(242, 239, 233, 0.26);
+            --amber: #d9a561;
+            --serif: "Instrument Serif", Georgia, serif;
+            --sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+            --gutter: clamp(1.15rem, 4vw, 3rem);
+            --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            font-family: var(--font-body);
-            line-height: 1.6;
-            overflow-x: hidden;
+            margin: 0;
+            background: var(--ink);
+            color: var(--paper);
+            font-family: var(--sans);
+            font-size: 1.02rem;
+            line-height: 1.7;
             overflow-wrap: break-word;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Navigation */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            padding: 1.5rem 3rem;
-            background: rgba(5, 5, 16, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--glass-border);
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
         }
 
-        .logo {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .logo a {
-            text-decoration: none;
+        a {
             color: inherit;
+            text-decoration: none;
         }
 
-        .back-link {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
+        p,
+        h1,
+        h2,
+        h3,
+        h4,
+        ul,
+        ol,
+        figure {
+            margin: 0;
+        }
+
+        ul,
+        ol {
+            padding: 0;
+            list-style: none;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 3px;
+        }
+
+        ::selection {
+            background: var(--amber);
+            color: var(--ink);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 1rem;
+            z-index: 100;
+            padding: 0.75rem 1rem;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: 0.8rem;
+        }
+
+        .skip-link:focus {
+            top: 1rem;
+        }
+
+        /* ------------------------------------------------------------ header */
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(10, 11, 12, 0.92);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .topbar-inner {
+            max-width: 1120px;
+            margin-inline: auto;
+            padding: 0 var(--gutter);
+            min-height: 3.75rem;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            justify-content: space-between;
+            gap: 1rem;
         }
 
-        .back-link:hover {
-            color: var(--accent-primary);
-            transform: translateX(-5px);
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
         }
 
-        /* Project Hero */
-        .project-hero {
-            padding: 10rem 0 4rem;
-            background: linear-gradient(135deg, var(--bg-color) 0%, var(--bg-secondary) 100%);
-            border-bottom: 1px solid var(--glass-border);
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 1.85rem;
+            height: 1.85rem;
+            border: 1px solid var(--line-strong);
+            border-radius: 2px;
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.04em;
         }
+
+        .brand-name {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--paper-dim);
+        }
+
+        .topbar-nav {
+            display: flex;
+            gap: 1.25rem;
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .topbar-nav a:hover {
+            color: var(--amber);
+        }
+
+        /* --------------------------------------------------------------- hero */
 
         .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
+            max-width: 1120px;
+            margin-inline: auto;
+            padding-inline: var(--gutter);
         }
 
-        .project-header {
-            text-align: center;
-            margin-bottom: 3rem;
+        .project-hero {
+            padding: clamp(2.25rem, 5vw, 4rem) 0 clamp(1.75rem, 4vw, 3rem);
+            border-bottom: 1px solid var(--line);
+            background: radial-gradient(120% 90% at 78% -20%, rgba(217, 165, 97, 0.09), transparent 60%), var(--ink);
         }
 
-        .domain-badge {
-            display: inline-block;
-            padding: 0.6rem 1.5rem;
-            background: var(--glass-bg);
-            border: 1px solid var(--accent-primary);
-            border-radius: 30px;
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            color: var(--accent-primary);
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.4rem 0.9rem;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero-meta .domain {
+            color: var(--amber);
+        }
+
+        .hero-meta .sep {
+            color: var(--line-strong);
         }
 
         .project-title {
-            font-size: 3.5rem;
-            margin: 1rem 0;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-family: var(--font-heading);
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2.1rem, 6.4vw, 4.25rem);
+            line-height: 0.98;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.75rem;
         }
 
         .project-subtitle {
-            font-size: 1.4rem;
-            color: var(--text-secondary);
-            max-width: 800px;
-            margin: 0 auto 2rem;
-        }
-
-        .project-meta {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            margin: 2rem 0;
-            flex-wrap: wrap;
-        }
-
-        .project-meta span {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .project-meta i {
-            color: var(--accent-primary);
+            font-size: clamp(1rem, 1.9vw, 1.2rem);
+            line-height: 1.55;
+            color: var(--paper-dim);
+            max-width: 60ch;
+            margin-bottom: 1.35rem;
         }
 
         .project-links {
             display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-top: 2rem;
-        }
-
-        .project-cover {
-            display: block;
-            width: 100%;
-            max-width: 940px;
-            margin: 3rem auto 0;
-            border-radius: 18px;
-            border: 1px solid rgba(0, 243, 255, 0.28);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 50px rgba(0, 243, 255, 0.12);
-            background: #08081a;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.75rem;
         }
 
         .btn {
-            padding: 0.8rem 2rem;
-            border-radius: 30px;
-            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.72rem 1.1rem;
+            border-radius: 2px;
+            font-size: 0.88rem;
             font-weight: 500;
-            transition: all 0.3s ease;
-            display: inline-block;
+            transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--accent-primary), #0088ff);
-            color: #fff;
-            border: none;
+            background: var(--paper);
+            border: 1px solid var(--paper);
+            color: var(--ink);
         }
 
         .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.3);
+            background: var(--amber);
+            border-color: var(--amber);
         }
 
         .btn-secondary {
-            background: transparent;
-            border: 1px solid var(--accent-primary);
-            color: var(--accent-primary);
+            border: 1px solid var(--line-strong);
+            color: var(--paper);
         }
 
         .btn-secondary:hover {
-            background: rgba(0, 243, 255, 0.1);
-            transform: translateY(-3px);
+            border-color: var(--amber);
+            color: var(--amber);
         }
 
-        /* Project Content */
+        .btn.is-disabled {
+            opacity: 0.65;
+            cursor: default;
+        }
+
+        .btn.is-disabled:hover {
+            border-color: var(--line-strong);
+            color: var(--paper);
+        }
+
+        .project-cover {
+            width: 100%;
+            max-width: 940px;
+            border: 1px solid var(--line);
+            background: var(--ink-2);
+        }
+
+        /* ------------------------------------------------------------ content */
+
         .project-content {
-            padding: 4rem 0;
+            padding: clamp(2rem, 5vw, 3.5rem) 0 0;
+            counter-reset: sec;
         }
 
         .content-section {
-            margin-bottom: 4rem;
-        }
-
-        .content-section h2 {
-            font-size: 2.2rem;
-            margin-bottom: 1.5rem;
-            color: var(--accent-primary);
-            font-family: var(--font-heading);
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .content-section h2 i {
-            font-size: 1.8rem;
-        }
-
-        .content-section p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--text-primary);
-            margin-bottom: 1rem;
-        }
-
-        .highlight-box {
-            background: var(--glass-bg);
-            border-left: 4px solid var(--accent-primary);
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin: 2rem 0;
-        }
-
-        /* Architecture Grid */
-        .architecture-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .arch-component {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--card-radius);
-            padding: 2rem;
-            transition: all 0.3s ease;
-        }
-
-        .arch-component:hover {
-            border-color: var(--accent-primary);
-            transform: translateY(-5px);
-        }
-
-        .arch-component h3 {
-            color: var(--accent-primary);
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-        }
-
-        .arch-component p {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-        }
-
-        /* Methodology Steps */
-        .methodology-steps {
-            list-style: none;
-            counter-reset: step-counter;
-        }
-
-        .methodology-steps li {
-            counter-increment: step-counter;
-            position: relative;
-            padding-left: 4rem;
-            margin-bottom: 2rem;
-            font-size: 1.05rem;
-        }
-
-        .methodology-steps li::before {
-            content: counter(step-counter);
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 2.5rem;
-            height: 2.5rem;
-            background: linear-gradient(135deg, var(--accent-primary), #0088ff);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        /* Metrics Grid */
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .metric-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--card-radius);
-            padding: 2rem;
-            text-align: center;
-            transition: all 0.3s ease;
+            counter-increment: sec;
+            padding: 1.75rem 0;
+            border-bottom: 1px solid var(--line);
             min-width: 0;
         }
 
-        .metric-card:hover {
-            border-color: var(--accent-primary);
-            transform: scale(1.05);
+        .content-section:first-child {
+            padding-top: 0;
+        }
+
+        .content-section h2 {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.6rem;
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .content-section h2::before {
+            content: counter(sec, decimal-leading-zero) " /";
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            color: var(--amber);
+            padding-top: 0.35rem;
+        }
+
+        .content-section p {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: var(--paper-dim);
+            max-width: 78ch;
+            margin-bottom: 0.9rem;
+        }
+
+        .content-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-box {
+            border-left: 1px solid var(--amber);
+            padding: 0.25rem 0 0.25rem 1.1rem;
+            margin: 1.25rem 0;
+            color: var(--paper-dim);
+        }
+
+        /* ------------------------------------------------------- architecture */
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: clamp(1.5rem, 4vw, 3rem);
+            border-top: 1px solid var(--line-strong);
+            margin-top: 1.25rem;
+        }
+
+        .arch-component {
+            padding: 1.1rem 0;
+            border-bottom: 1px solid var(--line);
+            min-width: 0;
+        }
+
+        .arch-component h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.35rem;
+        }
+
+        .arch-component p {
+            font-size: 0.93rem;
+            line-height: 1.65;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* -------------------------------------------------------- methodology */
+
+        .methodology-steps {
+            counter-reset: step;
+            border-top: 1px solid var(--line-strong);
+            margin-top: 1.25rem;
+        }
+
+        .methodology-steps li {
+            counter-increment: step;
+            position: relative;
+            padding: 0.9rem 0 0.9rem 2.75rem;
+            border-bottom: 1px solid var(--line);
+            font-size: 0.97rem;
+            line-height: 1.7;
+            color: var(--paper-dim);
+        }
+
+        .methodology-steps li::before {
+            content: counter(step, decimal-leading-zero);
+            position: absolute;
+            left: 0;
+            top: 0.95rem;
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            color: var(--amber);
+        }
+
+        /* ------------------------------------------------------------ metrics */
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0;
+            border-top: 1px solid var(--line-strong);
+            margin-top: 1.25rem;
+        }
+
+        .metric-card {
+            min-width: 0;
+            padding: 1.1rem 1.25rem 1.15rem 0;
+            border-bottom: 1px solid var(--line);
         }
 
         .metric-value {
             display: block;
-            font-size: clamp(1.75rem, 9.5vw, 3rem);
+            font-family: var(--serif);
+            font-size: clamp(1.9rem, 7vw, 2.9rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: var(--paper);
             overflow-wrap: break-word;
-            font-weight: 700;
-            color: var(--accent-primary);
-            margin-bottom: 0.5rem;
-            font-family: var(--font-heading);
+            margin-bottom: 0.25rem;
         }
 
         .metric-label {
             display: block;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
         }
 
         .metric-description {
             display: block;
-            color: var(--text-secondary);
+            margin-top: 0.45rem;
             font-size: 0.85rem;
-            margin-top: 0.5rem;
+            line-height: 1.55;
+            color: var(--muted);
+            max-width: 30ch;
         }
 
-        /* Impact List */
+        /* ------------------------------------------------------------- impact */
+
         .impact-list {
-            list-style: none;
+            margin-top: 0.75rem;
         }
 
         .impact-list li {
-            padding-left: 2rem;
-            margin-bottom: 1rem;
             position: relative;
-            font-size: 1.05rem;
+            padding: 0.55rem 0 0.55rem 1.35rem;
+            font-size: 0.97rem;
+            line-height: 1.65;
+            color: var(--paper-dim);
+            border-bottom: 1px solid var(--line);
         }
 
         .impact-list li::before {
-            content: "✓";
+            content: "";
             position: absolute;
             left: 0;
-            color: var(--accent-primary);
-            font-weight: 700;
-            font-size: 1.3rem;
+            top: 1.15em;
+            width: 7px;
+            height: 1px;
+            background: var(--amber);
         }
 
-        /* Code Blocks */
-        .code-section {
-            margin: 2rem 0;
+        .content-section h3 {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 1.75rem 0 0.5rem;
         }
 
-        .code-section h3 {
-            color: var(--accent-secondary);
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-        }
+        /* --------------------------------------------------------- challenges */
 
-        pre {
-            background: #0a0a1a;
-            border: 1px solid var(--glass-border);
-            border-radius: var(--card-radius);
-            padding: 1.5rem;
-            overflow-x: auto;
-            margin: 1rem 0;
-        }
-
-        code {
-            font-family: 'Courier New', monospace;
-            font-size: 0.9rem;
-            line-height: 1.6;
-            color: #e0e0e0;
-        }
-
-        /* Tech Stack */
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-
-        .tech-badge {
-            padding: 0.6rem 1.2rem;
-            background: var(--glass-bg);
-            border: 1px solid var(--accent-primary);
-            border-radius: 20px;
-            font-size: 0.9rem;
-            color: var(--accent-primary);
-            transition: all 0.3s ease;
-        }
-
-        .tech-badge:hover {
-            background: rgba(0, 243, 255, 0.1);
-            transform: translateY(-2px);
-        }
-
-        /* Challenges */
         .challenges-grid {
-            display: grid;
-            gap: 2rem;
-            margin-top: 2rem;
+            border-top: 1px solid var(--line-strong);
+            margin-top: 1.25rem;
         }
 
         .challenge-item {
-            background: var(--glass-bg);
-            border-left: 4px solid var(--accent-secondary);
-            padding: 1.5rem;
-            border-radius: 8px;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--line);
+            max-width: 82ch;
         }
 
-        .challenge-item h4 {
-            color: var(--accent-secondary);
-            margin-bottom: 0.5rem;
+        .challenge-item h3 {
+            font-family: var(--sans);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            text-transform: none;
+            color: var(--paper);
+            margin: 0 0 0.3rem;
         }
 
         .challenge-item .solution {
-            color: var(--text-secondary);
-            font-style: italic;
-            margin-top: 0.5rem;
+            font-size: 0.94rem;
+            line-height: 1.7;
+            color: var(--muted);
+            margin: 0;
         }
 
-        .challenge-item .solution::before {
-            content: "→ Solution: ";
-            color: var(--accent-primary);
-            font-weight: 600;
+        /* --------------------------------------------------------------- code */
+
+        .code-section {
+            margin: 1.35rem 0;
         }
 
-        /* Image Gallery */
+        .code-section h3 {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--paper-dim);
+            margin: 0 0 0.6rem;
+        }
+
+        pre {
+            margin: 0;
+            padding: 1.1rem 1.2rem;
+            background: var(--ink-2);
+            border: 1px solid var(--line);
+            border-radius: 2px;
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        code {
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            line-height: 1.65;
+            color: var(--paper-dim);
+            white-space: pre;
+        }
+
+        /* ------------------------------------------------------------ gallery */
+
         .image-gallery {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1.25rem;
         }
 
         .gallery-item {
-            position: relative;
-            border-radius: var(--card-radius);
-            overflow: hidden;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            transition: all 0.3s ease;
-        }
-
-        .gallery-item:hover {
-            border-color: var(--accent-primary);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.2);
+            border: 1px solid var(--line);
+            background: var(--ink-2);
+            min-width: 0;
         }
 
         .gallery-item img {
             width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.3s ease;
         }
 
-        .gallery-item:hover img {
-            transform: scale(1.05);
+        /* -------------------------------------------------------------- stack */
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 1rem;
         }
 
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 3rem 2rem;
-            color: var(--text-secondary);
-            border-top: 1px solid var(--glass-border);
-            margin-top: 4rem;
+        .tech-badge {
+            padding: 0.35rem 0.6rem;
+            border: 1px solid var(--line);
+            border-radius: 2px;
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.03em;
+            color: var(--paper-dim);
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .project-title {
-                font-size: 2.5rem;
-            }
+        /* ------------------------------------------------------------- footer */
 
-            .project-subtitle {
-                font-size: 1.1rem;
-            }
+        .foot {
+            max-width: 1120px;
+            margin-inline: auto;
+            padding: 2.25rem var(--gutter) 2.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            align-items: baseline;
+            justify-content: space-between;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
 
-            .navbar {
-                padding: 1rem 1.5rem;
-            }
+        .foot a:hover {
+            color: var(--amber);
+        }
 
-            .project-hero {
-                padding: 8rem 0 3rem;
-            }
+        .foot-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
 
-            .metrics-grid,
+        /* --------------------------------------------------------- responsive */
+
+        @media (max-width: 820px) {
+
             .architecture-grid,
             .image-gallery {
                 grid-template-columns: minmax(0, 1fr);
             }
 
-            .content-section h2 {
-                display: block;
-                font-size: 1.85rem;
-            }
-
-            .content-section h2 i {
-                font-size: 1.4rem;
-                margin-right: 0.6rem;
+            .brand-name,
+            .topbar-nav .optional {
+                display: none;
             }
         }
 
-        @media (max-width: 400px) {
-            .project-title {
-                font-size: 2.25rem;
+        @media (max-width: 560px) {
+            .project-hero {
+                padding-top: 1.75rem;
+            }
+
+            .metrics-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .metric-card {
+                padding-right: 0;
+            }
+
+            .metric-description {
+                max-width: none;
+            }
+
+            .code-section h3 {
+                overflow-wrap: anywhere;
+            }
+
+            .impact-list li {
+                padding-left: 1.1rem;
             }
         }
 
         @media (max-width: 359px) {
-            .container {
-                padding: 0 1.25rem;
-            }
-
-            .domain-badge {
-                padding: 0.5rem 1rem;
-                font-size: 0.8rem;
+            :root {
+                --gutter: 1rem;
             }
 
             .project-title {
-                font-size: 1.75rem;
+                font-size: 1.85rem;
             }
 
             .content-section h2 {
-                font-size: 1.5rem;
-            }
-
-            .content-section h2 i {
-                font-size: 1.1rem;
+                font-size: 1.35rem;
             }
 
             .metric-value {
-                font-size: 1.5rem;
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.001ms !important;
             }
         }
     </style>
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="logo"><a href="../../index.html">IK.</a></div>
-        <a href="../../index.html#projects" class="back-link">
-            <i class="fas fa-arrow-left"></i> Back to Projects
-        </a>
-    </nav>
+    <a class="skip-link" href="#content">Skip to case study</a>
 
-    <!-- Project Hero -->
-    <section class="project-hero">
-        <div class="container">
-            <div class="project-header">
-                <span class="domain-badge">👁️ Computer Vision</span>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="/">
+                <span class="brand-mark">IK</span>
+                <span class="brand-name">Imran Khalid</span>
+            </a>
+            <nav class="topbar-nav" aria-label="Case study">
+                <a href="/#index">All case studies</a>
+                <a class="optional" href="/#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="content">
+        <section class="project-hero">
+            <div class="container">
+                <p class="hero-meta">
+                    <span class="domain">Computer Vision</span>
+                    <span class="sep" aria-hidden="true">/</span>
+                    <span>1 month</span>
+                    <span class="sep" aria-hidden="true">/</span>
+                    <span>Solo Project</span>
+                    <span class="sep" aria-hidden="true">/</span>
+                    <span>Completed</span>
+                </p>
                 <h1 class="project-title">Helmet Detection</h1>
                 <p class="project-subtitle">Real-Time PPE Compliance Monitoring on Site Cameras</p>
 
-                <div class="project-meta">
-                    <span><i class="fas fa-calendar"></i> 1 month</span>
-                    <span><i class="fas fa-user"></i> Solo Project</span>
-                    <span><i class="fas fa-check-circle"></i> Completed</span>
-                </div>
-
                 <div class="project-links">
-                    <span class="btn btn-secondary" style="opacity:0.6; cursor:not-allowed;">Private / Under Development</span>
+                    <span class="btn btn-secondary is-disabled">Source not public</span>
                 </div>
 
-                <img class="project-cover" src="/projects/images/covers/helmet-detection.svg" alt="Helmet Detection project cover" width="1200"
-                    height="750" loading="eager">
+                <img class="project-cover" src="/projects/images/covers/helmet-detection.svg" alt="Helmet Detection project cover"
+                    width="1200" height="750" fetchpriority="high" decoding="async">
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Project Content -->
-    <main class="project-content">
-        <div class="container">
+        <div class="project-content">
+            <div class="container">
+                <section class="content-section">
+                    <h2>Overview</h2>
+                    <p>Computer vision pipeline that detects whether workers on live camera feeds are wearing safety helmets, enabling automated PPE compliance monitoring across construction and industrial sites.</p>
+                </section>
 
-            <!-- Overview -->
-            <section class="content-section">
-                <h2><i class="fas fa-info-circle"></i> Overview</h2>
-                <p>Computer vision pipeline that detects whether workers on live camera feeds are wearing safety helmets, enabling automated PPE compliance monitoring across construction and industrial sites.</p>
-            </section>
+                <section class="content-section">
+                    <h2>The problem</h2>
+                    <p>Construction and manufacturing sites see preventable head injuries when workers enter active zones without helmets, and manual supervision cannot cover every camera at every hour.</p>
+                </section>
 
-            <!-- Problem Statement -->
-            <section class="content-section">
-                <h2><i class="fas fa-exclamation-triangle"></i> The Problem</h2>
-                <p>Construction and manufacturing sites see preventable head injuries when workers enter active zones without helmets, and manual supervision cannot cover every camera at every hour.</p>
-            </section>
+                <section class="content-section">
+                    <h2>The solution</h2>
+                    <p>Trained an object-detection model on annotated site imagery to distinguish helmeted and non-helmeted workers, then wrapped it in a monitoring loop that logs violations with timestamps and frames for supervisor review.</p>
+                </section>
 
-            <!-- Solution -->
-            <section class="content-section">
-                <h2><i class="fas fa-lightbulb"></i> The Solution</h2>
-                <p>Trained an object-detection model on annotated site imagery to distinguish helmeted and non-helmeted workers, then wrapped it in a monitoring loop that logs violations with timestamps and frames for supervisor review.</p>
-            </section>
-
-            
+                
       <section class="content-section">
-        <h2><i class="fas fa-images"></i> Project Gallery</h2>
+        <h2>Project gallery</h2>
         <div class="image-gallery">
           
             <div class="gallery-item">
@@ -657,9 +772,9 @@
       </section>
     
 
-            
+                
       <section class="content-section">
-        <h2><i class="fas fa-project-diagram"></i> Technical Architecture</h2>
+        <h2>Technical architecture</h2>
         <p>Detection model plus violation logging loop over site video</p>
         <div class="architecture-grid">
           
@@ -687,20 +802,19 @@
       </section>
     
 
-            
+                
       <section class="content-section">
-        <h2><i class="fas fa-tasks"></i> Methodology</h2>
+        <h2>Methodology</h2>
         <ol class="methodology-steps">
           <li>Annotated site footage covering helmets, caps, bare heads and partial occlusion</li><li>Fine-tuned the detector and tuned confidence thresholds per zone</li><li>Added temporal smoothing so a single blurry frame does not raise an alert</li><li>Validated precision against supervisor-confirmed violations</li>
         </ol>
       </section>
     
 
-            <!-- Results & Impact -->
-            <section class="content-section">
-                <h2><i class="fas fa-chart-line"></i> Results & Impact</h2>
+                <section class="content-section">
+                    <h2>Results &amp; impact</h2>
 
-                
+                    
       <div class="metrics-grid">
         
           <div class="metric-card">
@@ -724,24 +838,24 @@
       </div>
     
 
-                <h3 style="margin-top: 3rem; color: var(--accent-secondary);">Key Impact</h3>
-                <ul class="impact-list">
-                    <li>Automated PPE checks that previously required manual camera review</li><li>Created an evidence log for safety briefings</li><li>Extended an existing site camera investment instead of buying new sensors</li>
-                </ul>
-            </section>
+                    <h3>Key impact</h3>
+                    <ul class="impact-list">
+                        <li>Automated PPE checks that previously required manual camera review</li><li>Created an evidence log for safety briefings</li><li>Extended an existing site camera investment instead of buying new sensors</li>
+                    </ul>
+                </section>
 
-            
+                
       <section class="content-section">
-        <h2><i class="fas fa-puzzle-piece"></i> Challenges & Solutions</h2>
+        <h2>Challenges &amp; solutions</h2>
         <div class="challenges-grid">
           
             <div class="challenge-item">
-              <h4>Small and Occluded Heads</h4>
+              <h3>Small and Occluded Heads</h3>
               <p class="solution">Trained at multiple scales and used tiled inference for distant workers</p>
             </div>
           
             <div class="challenge-item">
-              <h4>Caps Mistaken for Helmets</h4>
+              <h3>Caps Mistaken for Helmets</h3>
               <p class="solution">Added a hard-negative class for caps and hoods during fine-tuning</p>
             </div>
           
@@ -749,21 +863,25 @@
       </section>
     
 
-            
+                
 
-            <!-- Technologies Used -->
-            <section class="content-section">
-                <h2><i class="fas fa-tools"></i> Technologies Used</h2>
-                <div class="tech-stack">
-                    <span class="tech-badge">Python</span><span class="tech-badge">PyTorch</span><span class="tech-badge">YOLO Object Detection</span><span class="tech-badge">OpenCV</span><span class="tech-badge">Data Annotation</span><span class="tech-badge">Computer Vision</span>
-                </div>
-            </section>
-
+                <section class="content-section">
+                    <h2>Technologies used</h2>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Python</span><span class="tech-badge">PyTorch</span><span class="tech-badge">YOLO Object Detection</span><span class="tech-badge">OpenCV</span><span class="tech-badge">Data Annotation</span><span class="tech-badge">Computer Vision</span>
+                    </div>
+                </section>
+            </div>
         </div>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Imran Khalid. Built with <i class="fas fa-bolt"></i> Speed & Precision.</p>
+    <footer class="foot">
+        <span>© 2026 Imran Khalid · AI &amp; ML Team Lead</span>
+        <nav class="foot-links" aria-label="Footer">
+            <a href="/#index">All case studies</a>
+            <a href="/resume.html">Résumé</a>
+            <a href="mailto:mimrankhalid448@gmail.com">Email</a>
+        </nav>
     </footer>
 </body>
 

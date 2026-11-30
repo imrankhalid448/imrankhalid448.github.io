@@ -34,6 +34,14 @@ function copyStaticAssetsPlugin() {
 export default defineConfig({
   base: '/',
   plugins: [copyStaticAssetsPlugin()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        resume: path.resolve(__dirname, 'resume.html')
+      }
+    }
+  },
   server: {
     allowedHosts: [
       'craniometrically-pseudoconfessional-esmeralda.ngrok-free.dev'

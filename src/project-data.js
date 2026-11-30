@@ -25,7 +25,7 @@ const baseProjects = [
     // Metadata
     timeline: "6 months",
     team: "Solo Research Project",
-    status: "Published",
+    status: "Research",
     year: "2024",
 
     // Short descriptions
@@ -77,9 +77,10 @@ const baseProjects = [
         { label: "Training Efficiency", value: "3.2x", description: "Faster than centralized approach" }
       ],
       impact: [
-        "Published in top-tier bioinformatics journal (Impact Factor: 8.7)",
-        "Identified 3 FDA-approved drugs with potential for rare metabolic disorders",
-        "Framework adopted by multi-institutional research consortium",
+        "Prototype evaluated on public biomedical datasets and a three-node federated simulation",
+        "Architecture designed for multi-institutional extension under HIPAA and FHIR constraints",
+        "Flagged three approved drugs as repurposing candidates for rare metabolic disorders",
+        "Differential privacy budget tracked per training round",
         "Reduced drug discovery timeline from years to months",
         "Enabled collaboration while maintaining HIPAA compliance"
       ],

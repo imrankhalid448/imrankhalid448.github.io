@@ -108,8 +108,9 @@ function motif(domain, accent) {
 fs.mkdirSync(outDir, { recursive: true });
 
 projects.forEach((project) => {
-  const domain = domains[project.domain] || { label: project.domain, color: '#00f3ff' };
-  const accent = domain.color || '#00f3ff';
+  const domain = domains[project.domain] || { label: project.domain };
+  // One accent for the whole series, matching the site palette.
+  const accent = '#d9a561';
   const title = esc(project.title);
   const label = esc(domain.label);
   const labelUpper = esc(domain.label.toUpperCase());
@@ -120,12 +121,12 @@ projects.forEach((project) => {
   <desc id="desc">Cover art for the ${title} project by Imran Khalid.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#050510"/>
-      <stop offset=".55" stop-color="#08081a"/>
-      <stop offset="1" stop-color="#0d0b24"/>
+      <stop offset="0" stop-color="#0a0b0c"/>
+      <stop offset=".55" stop-color="#0d0e10"/>
+      <stop offset="1" stop-color="#14100b"/>
     </linearGradient>
     <radialGradient id="glow" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="${accent}" stop-opacity=".38"/>
+      <stop offset="0" stop-color="${accent}" stop-opacity=".16"/>
       <stop offset="1" stop-color="${accent}" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
@@ -134,7 +135,7 @@ projects.forEach((project) => {
       <stop offset="1" stop-color="${accent}" stop-opacity="0"/>
     </linearGradient>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M48 0H0V48" fill="none" stroke="${accent}" stroke-opacity=".09" stroke-width="1"/>
+      <path d="M48 0H0V48" fill="none" stroke="${accent}" stroke-opacity=".055" stroke-width="1"/>
     </pattern>
     <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="18"/>
@@ -152,17 +153,17 @@ projects.forEach((project) => {
   </g>
 
   <g transform="translate(70 62)">
-    <rect width="132" height="36" rx="18" fill="${accent}" fill-opacity=".08" stroke="${accent}" stroke-opacity=".55"/>
+    <rect width="152" height="36" rx="18" fill="${accent}" fill-opacity=".06" stroke="${accent}" stroke-opacity=".4"/>
     <circle cx="20" cy="18" r="4" fill="${accent}"/>
-    <text x="34" y="23" font-family="Inter, Arial, sans-serif" font-size="13" letter-spacing="2.5" fill="${accent}">AI / ML</text>
+    <text x="34" y="23" font-family="JetBrains Mono, Inter, monospace" font-size="12" letter-spacing="2.2" fill="${accent}">CASE STUDY</text>
   </g>
 
-  <text x="70" y="470" font-family="Poppins, Inter, Arial, sans-serif" font-size="${shortTitle.length > 17 ? 54 : 66}" font-weight="700" letter-spacing="-1" fill="#ffffff">${esc(shortTitle)}</text>
-  <text x="72" y="522" font-family="Inter, Arial, sans-serif" font-size="19" letter-spacing="3.4" fill="${accent}" opacity=".92">${labelUpper}</text>
-  <text x="72" y="660" font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="3" fill="#9a9ab0">IMRAN KHALID · AI &amp; ML SPECIALIST</text>
+  <text x="70" y="470" font-family="Instrument Serif, Georgia, serif" font-size="${shortTitle.length > 17 ? 62 : 78}" font-weight="400" letter-spacing="-1" fill="#f2efe9">${esc(shortTitle)}</text>
+  <text x="72" y="516" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="3.2" fill="${accent}" opacity=".9">${labelUpper}</text>
+  <text x="72" y="660" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2.6" fill="#949089">IMRAN KHALID · AI &amp; ML TEAM LEAD</text>
 
   <g transform="translate(1005 618)">
-    <circle r="38" fill="#050510" fill-opacity=".65" stroke="${accent}" stroke-opacity=".45"/>
+    <circle r="38" fill="#0a0b0c" fill-opacity=".65" stroke="${accent}" stroke-opacity=".35"/>
     <path d="M0-18v36M-18 0h36" stroke="${accent}" stroke-width="2" stroke-opacity=".8"/>
     <circle r="7" fill="${accent}"/>
   </g>

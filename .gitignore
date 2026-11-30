@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Local audit artefacts (screenshots, Lighthouse runs)
+.audit/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
