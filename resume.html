@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imran Khalid — Résumé | AI &amp; ML Team Lead</title>
+  <meta name="description"
+    content="Résumé of Imran Khalid, AI & ML Team Lead: production machine learning, LLM and RAG systems, computer vision, speech diarization, healthcare AI and enterprise integration." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://imrankhalid.me/resume.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    media="print" onload="this.media='all'" />
+  <style>
+    :root {
+      --ink: #0a0b0c;
+      --paper: #f2efe9;
+      --muted: #6f6a61;
+      --line: #d8d2c6;
+      --amber: #85551a;
+      --sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem 1rem 3rem;
+      background: var(--ink);
+      color: #14161a;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 860px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .toolbar a {
+      color: var(--paper);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(242, 239, 233, 0.25);
+    }
+
+    .toolbar a:hover {
+      color: #d9a561;
+      border-bottom-color: #d9a561;
+    }
+
+    .toolbar button {
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      padding: 0.55rem 0.9rem;
+      background: var(--paper);
+      color: var(--ink);
+      border: 0;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fff;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    header.resume-head {
+      border-bottom: 2px solid #14161a;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 2.6rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.35rem;
+    }
+
+    .role {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .contact a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      display: inline-block;
+      padding: 3px 2px;
+    }
+
+    h2 {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin: 1.6rem 0 0.7rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    p {
+      margin: 0 0 0.55rem;
+    }
+
+    .summary {
+      font-size: 0.95rem;
+    }
+
+    .job {
+      margin-bottom: 1rem;
+      break-inside: avoid;
+    }
+
+    .job-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+      align-items: baseline;
+    }
+
+    .job-title {
+      font-weight: 600;
+      font-size: 0.97rem;
+    }
+
+    .job-org {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .job-period {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.1rem;
+    }
+
+    li {
+      margin-bottom: 0.25rem;
+      font-size: 0.92rem;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 11rem 1fr;
+      gap: 0.35rem 1rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #eee9e0;
+      font-size: 0.9rem;
+      break-inside: avoid;
+    }
+
+    .project-name {
+      font-weight: 600;
+    }
+
+    .skills {
+      display: grid;
+      gap: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    .skills div {
+      display: grid;
+      grid-template-columns: 9.5rem 1fr;
+      gap: 0.5rem;
+    }
+
+    .skills .label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 0.15rem;
+    }
+
+    .footnote {
+      margin-top: 1.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 620px) {
+      .project-row,
+      .skills div {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+      }
+
+      .skills .label {
+        padding-top: 0.4rem;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+
+      body {
+        padding: 0;
+        background: #fff;
+        font-size: 10.5pt;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .sheet {
+        max-width: none;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      h1 {
+        font-size: 24pt;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toolbar">
+    <a href="/">← Back to portfolio</a>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header class="resume-head">
+      <h1>Imran Khalid</h1>
+      <p class="role">AI &amp; ML Team Lead · Production ML, LLM/RAG &amp; Computer Vision</p>
+      <p class="contact">
+        <span>Rahim Yar Khan, Pakistan (UTC+5) · remote</span>
+        <a href="mailto:mimrankhalid448@gmail.com">mimrankhalid448@gmail.com</a>
+        <a href="tel:+923006782867">+92 300 6782867</a>
+        <a href="https://github.com/imrankhalid448">github.com/imrankhalid448</a>
+        <a href="https://www.linkedin.com/in/mimran-khalid/">linkedin.com/in/mimran-khalid</a>
+      </p>
+    </header>
+
+    <h2>Profile</h2>
+    <p class="summary">Computer science graduate and AI &amp; ML Team Lead with hands-on delivery across machine
+      learning, deep learning, computer vision, speech processing and full-stack engineering. I design and ship
+      end-to-end systems: data pipelines, model training and evaluation, inference services, and the interfaces that
+      make them usable. Comfortable owning architecture decisions and leading a small engineering team.</p>
+
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">AI &amp; ML Team Lead <span class="job-org">— IAXON</span></span>
+        <span class="job-period">2025 — Present</span>
+      </div>
+      <ul>
+        <li>Lead applied AI delivery: model architecture, training and evaluation, and deployment into production use.</li>
+        <li>Own the speech platform — Whisper transcription with Pyannote diarization — including long-audio handling
+          and speaker attribution.</li>
+        <li>Set engineering practice: repository structure, code review, reproducible training runs and CI/CD through
+          Azure DevOps.</li>
+        <li>Scope requirements with stakeholders and translate them into shipped systems rather than prototypes.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">MERN Stack Developer <span class="job-org">— Czone</span></span>
+        <span class="job-period">2023 — 2024</span>
+      </div>
+      <ul>
+        <li>Built full-stack features across MongoDB, Express, React and Node.js.</li>
+        <li>Designed REST APIs and data models, including query and indexing decisions that shaped response times.</li>
+        <li>Implemented authentication, authorisation and client state management for multi-role applications.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Full-Stack Developer <span class="job-org">— Al Asra Tech</span></span>
+        <span class="job-period">2022 — 2023</span>
+      </div>
+      <ul>
+        <li>Delivered client websites across PHP, WordPress, React and hand-written HTML/CSS.</li>
+        <li>Handled on-page technical SEO and page-weight reduction for client sites.</li>
+        <li>Refactored legacy code and slow database queries in existing client codebases.</li>
+      </ul>
+    </div>
+
+    <h2>Selected projects</h2>
+
+    <div class="project-row">
+      <span class="project-name">QuantEye</span>
+      <span>Real-time attendance platform: face recognition on existing CCTV over RTSP, GPS-verified presence, HRM
+        sync. Production, QIntellect Technologies.</span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Transcription &amp; diarization</span>
+      <span>Whisper + Pyannote pipeline for multi-speaker meeting audio, including long recordings and speaker
+        attribution. Production.</span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">AS2 EDI Gateway</span>
+      <span>Node.js gateway for encrypted, signed X12 exchange: certificate lifecycle, partner profiles, MDN receipts
+        and dead-letter handling. Production.</span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Gemini Code Assistant</span>
+      <span>Retrieval-augmented coding assistant with AST-aware chunking and a ChromaDB vector store.</span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">BraTS nnU-Net</span>
+      <span>3D brain-tumour segmentation pipeline over BraTS MRI volumes with MONAI preprocessing and Dice
+        evaluation.</span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">GenFedRepKG</span>
+      <span>Research prototype combining federated learning with knowledge graphs (R-GCN + VAE) for drug-repurposing
+        candidates.</span>
+    </div>
+
+    <h2>Technical skills</h2>
+    <div class="skills">
+      <div><span class="label">AI / ML</span><span>PyTorch, TensorFlow, Keras, scikit-learn, XGBoost, OpenCV, YOLO,
+          MediaPipe, PyTorch Geometric</span></div>
+      <div><span class="label">Generative AI</span><span>Gemini, GPT-4, Ollama/Qwen, LangChain, ChromaDB, FAISS,
+          sentence-transformers</span></div>
+      <div><span class="label">Languages</span><span>Python, JavaScript/TypeScript, SQL, C++, PHP</span></div>
+      <div><span class="label">Backend</span><span>FastAPI, Flask, Django, Node.js/Express, REST, Celery, Redis</span>
+      </div>
+      <div><span class="label">Data</span><span>PostgreSQL, MySQL, SQLite, MongoDB, vector search, Pandas/NumPy</span>
+      </div>
+      <div><span class="label">Frontend</span><span>React, Vite, Tailwind CSS, Three.js/WebGL</span></div>
+      <div><span class="label">Operations</span><span>Docker, GPU training (CUDA, Modal), Azure DevOps, GitHub Actions,
+          FFmpeg</span></div>
+    </div>
+
+    <h2>Education</h2>
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">BSc Computer Science <span class="job-org">— The Islamia University of Bahawalpur,
+            Rahim Yar Khan Campus</span></span>
+      </div>
+      <ul>
+        <li>CGPA 3.55 · A+ in Artificial Intelligence and Data Science.</li>
+      </ul>
+    </div>
+
+    <h2>Certifications</h2>
+    <ul>
+      <li>Microsoft Azure AI-900 — Azure AI Fundamentals</li>
+      <li>IBM Machine Learning with Python</li>
+      <li>AWS Cloud Technical Essentials</li>
+    </ul>
+
+    <p class="footnote">Full case studies, architecture notes and code samples: https://imrankhalid.me/#work</p>
+  </main>
+</body>
+
+</html>
