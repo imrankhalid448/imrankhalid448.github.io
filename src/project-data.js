@@ -6,10 +6,13 @@ export const domains = {
   predictive: { id: 'predictive', label: 'Predictive Analytics', icon: '🎯', color: '#ffd700' },
   speech: { id: 'speech', label: 'Speech & Audio AI', icon: '🎤', color: '#a78bfa' },
   agents: { id: 'agents', label: 'AI Agents & Automation', icon: '🤖', color: '#10b981' },
-  autonomous: { id: 'autonomous', label: 'Autonomous Systems', icon: '🚁', color: '#f59e0b' }
+  autonomous: { id: 'autonomous', label: 'Autonomous Systems', icon: '🚁', color: '#f59e0b' },
+  product: { id: 'product', label: 'Full-Stack Products', icon: '🧩', color: '#38bdf8' },
+  enterprise: { id: 'enterprise', label: 'Enterprise & EDI Systems', icon: '🏢', color: '#fb923c' },
+  foundations: { id: 'foundations', label: 'CS & ML Foundations', icon: '📚', color: '#4ade80' }
 };
 
-export const projects = [
+const baseProjects = [
   // ========================================
   // MEDICAL AI & HEALTHCARE
   // ========================================
@@ -1005,7 +1008,7 @@ Answer with code examples where appropriate. Cite your sources."""
 
     links: {
       github: "#",
-      demo: "#",
+      demo: "https://scrybix.ai/",
       documentation: "#"
     },
 
@@ -1386,6 +1389,12 @@ Answer with code examples where appropriate. Cite your sources."""
     ]
   }
 ];
+
+import { extraProjects } from './projects-extra.js';
+import { extraProjectsB } from './projects-extra-b.js';
+
+// Full catalog: hand-written core projects plus the extended archive.
+export const projects = [...baseProjects, ...extraProjects, ...extraProjectsB];
 
 // Helper function to get projects by domain
 export function getProjectsByDomain(domainId) {

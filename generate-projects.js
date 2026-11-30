@@ -5,26 +5,14 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { projects, domains } from './src/project-data.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-// Import project data
-const projectDataPath = path.join(__dirname, 'src', 'project-data.js');
-const projectDataContent = fs.readFileSync(projectDataPath, 'utf8');
-
-// Extract projects and domains (simple regex extraction)
-const projectsMatch = projectDataContent.match(/export const projects = \[([\s\S]*?)\];/);
-const domainsMatch = projectDataContent.match(/export const domains = \{([\s\S]*?)\};/);
-
-// Load template
+// Load the shared page template
 const templatePath = path.join(__dirname, 'projects', 'template.html');
 const template = fs.readFileSync(templatePath, 'utf8');
-
-// Parse projects (using eval in controlled environment - only for build script)
-const projectsCode = `const domains = {${domainsMatch[1]}}; const projects = [${projectsMatch[1]}]; projects;`;
-const projects = eval(projectsCode);
-const domains = eval(`({${domainsMatch[1]}})`);
 
 console.log(`Found ${projects.length} projects to generate...`);
 
