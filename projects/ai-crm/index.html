@@ -64,6 +64,7 @@
             font-family: var(--font-body);
             line-height: 1.6;
             overflow-x: hidden;
+            overflow-wrap: break-word;
         }
 
         /* Navigation */
@@ -342,6 +343,7 @@
             padding: 2rem;
             text-align: center;
             transition: all 0.3s ease;
+            min-width: 0;
         }
 
         .metric-card:hover {
@@ -351,7 +353,8 @@
 
         .metric-value {
             display: block;
-            font-size: 3rem;
+            font-size: clamp(1.75rem, 9.5vw, 3rem);
+            overflow-wrap: break-word;
             font-weight: 700;
             color: var(--accent-primary);
             margin-bottom: 0.5rem;
@@ -537,7 +540,7 @@
             .metrics-grid,
             .architecture-grid,
             .image-gallery {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
 
             .content-section h2 {
@@ -577,6 +580,10 @@
 
             .content-section h2 i {
                 font-size: 1.1rem;
+            }
+
+            .metric-value {
+                font-size: 1.5rem;
             }
         }
     </style>
