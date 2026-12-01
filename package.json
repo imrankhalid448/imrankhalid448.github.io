@@ -7,7 +7,12 @@
   "scripts": {
     "dev": "vite",
     "generate": "node generate-covers.js && node generate-projects.js",
-    "prebuild": "npm run generate",
+    "docs": "node scripts/build-docs.mjs",
+    "evidence": "node scripts/build-evidence.mjs",
+    "fonts": "node scripts/fetch-fonts.mjs && python scripts/subset-fonts.py",
+    "fonts:subset": "python scripts/subset-fonts.py",
+    "pdf:inspect": "python scripts/inspect-pdfs.py",
+    "prebuild": "npm run generate && npm run docs",
     "build": "vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
@@ -16,5 +21,9 @@
   "devDependencies": {
     "gh-pages": "^6.3.0",
     "vite": "^7.2.4"
+  },
+  "dependencies": {
+    "puppeteer": "^25.19.0",
+    "puppeteer-core": "^25.19.0"
   }
 }

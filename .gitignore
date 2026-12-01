@@ -25,3 +25,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Upstream font downloads — inputs to scripts/subset-fonts.py, not assets
+.cache/

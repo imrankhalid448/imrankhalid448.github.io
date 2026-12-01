@@ -24,6 +24,10 @@ function copyStaticAssetsPlugin() {
       };
 
       copyDir(path.resolve(root, 'projects'), path.resolve(dist, 'projects'));
+
+      // The page template is build input, not a page: never ship it.
+      const templateCopy = path.resolve(dist, 'projects', 'template.html');
+      if (fs.existsSync(templateCopy)) fs.rmSync(templateCopy);
       copyFile(path.resolve(root, 'robots.txt'), path.resolve(dist, 'robots.txt'));
       copyFile(path.resolve(root, 'sitemap.xml'), path.resolve(dist, 'sitemap.xml'));
       copyFile(path.resolve(root, 'CNAME'), path.resolve(dist, 'CNAME'));

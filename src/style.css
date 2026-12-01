@@ -4,6 +4,39 @@
    No gradients-as-decoration, no glow, no glassmorphism.
    ========================================================================== */
 
+/* Self-hosted faces, subset to the glyphs this site actually renders.
+   The webfont is served from the same origin, which removed a third-party CSS
+   round-trip plus three late font fetches.
+
+   One file per family, because Inter Tight and JetBrains Mono are variable
+   fonts: declaring `font-weight: 400 600` lets a single 31 kB file stand in for
+   three separately-declared weights. The earlier version shipped the same
+   variable file three times (byte-identical, 121 kB of duplicates) and paid for
+   it in both bytes and LCP. Regenerate with: python scripts/subset-fonts.py */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/inter-tight.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono.woff2') format('woff2');
+}
+
 :root {
   --ink: #0a0b0c;
   --ink-2: #0f1113;
@@ -319,22 +352,32 @@ button {
   flex: none;
 }
 
+.hero-name {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+  margin-bottom: 0.9rem;
+}
+
 .hero h1 {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(3.1rem, 10.5vw, 7.5rem);
-  line-height: 0.9;
+  font-size: clamp(2.4rem, 6.4vw, 4.6rem);
+  line-height: 0.94;
   letter-spacing: -0.035em;
-  margin-bottom: clamp(1.1rem, 2.4vw, 1.6rem);
+  margin-bottom: clamp(0.9rem, 2vw, 1.25rem);
 }
 
 .hero-role {
-  font-size: clamp(1.08rem, 2.1vw, 1.45rem);
-  line-height: 1.45;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.02rem, 1.75vw, 1.28rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
   font-weight: 500;
   color: var(--paper);
-  max-width: 44ch;
+  max-width: 56ch;
+  text-wrap: balance;
   margin-bottom: 1rem;
 }
 
@@ -602,6 +645,154 @@ button {
   max-width: 60ch;
 }
 
+/* ------------------------------------------------ generative AI block */
+
+.genai-block {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+
+.genai-block header {
+  margin-bottom: 1.25rem;
+}
+
+.genai-block h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0.35rem 0 0.6rem;
+}
+
+.genai-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+
+.genai-list li {
+  background: var(--ink);
+  margin: 0;
+}
+
+.genai-list a {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 1.1rem;
+  text-decoration: none;
+  color: var(--paper);
+  transition: background 0.2s var(--ease);
+}
+
+.genai-list a:hover {
+  background: var(--ink-2);
+}
+
+.genai-name {
+  font-size: 0.97rem;
+  font-weight: 500;
+}
+
+.genai-list a:hover .genai-name {
+  color: var(--amber);
+}
+
+.genai-note {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.genai-list .note-cell {
+  display: grid;
+  align-content: center;
+  padding: 0.9rem 1.1rem;
+  background: var(--ink-2);
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  font-style: italic;
+}
+
+/* ------------------------------------------------------ professional documents */
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.doc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(1.25rem, 3vw, 1.9rem);
+  background: var(--ink-2);
+}
+
+.doc-primary {
+  background: var(--ink-3);
+}
+
+.doc-kind {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0;
+}
+
+.doc-card h3 {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.doc-purpose {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--paper-dim);
+  margin: 0;
+}
+
+.doc-meta {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.doc-link {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--paper);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  align-self: flex-start;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.doc-link:hover {
+  color: var(--teal);
+  border-bottom-color: var(--teal);
+}
+
 /* ------------------------------------------------------------ project index */
 
 .index-controls {
@@ -649,7 +840,14 @@ button {
 
 .chip-count {
   font-size: 0.62rem;
-  opacity: 0.6;
+  /* Any opacity below 1 blended #949089 toward the ink background and dropped
+     under WCAG AA. Full opacity, same colour as the label, differentiated by
+     size instead of transparency. */
+  color: inherit;
+}
+
+.chip[aria-pressed="true"] .chip-count {
+  color: var(--ink);
 }
 
 .index-count {
@@ -662,6 +860,13 @@ button {
 
 .index-list {
   border-top: 1px solid var(--line-strong);
+}
+
+/* 48 rows: keep offscreen rows out of layout so first paint stays cheap.
+   `auto` remembers each row's real height after it has been rendered. */
+.index-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 4.6rem;
 }
 
 .index-row > a {
@@ -960,6 +1165,27 @@ button {
   border-bottom-color: var(--amber);
 }
 
+.copy-email {
+  justify-self: start;
+  margin-left: 0.35rem;
+  padding: 0.15rem 0.5rem 0.2rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.copy-email:hover,
+.copy-email:focus-visible {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+
 .contact-links {
   display: flex;
   flex-wrap: wrap;
@@ -1093,10 +1319,12 @@ button {
 
 .foot-meta a {
   color: var(--paper-dim);
+  border-bottom: 1px solid var(--line);
 }
 
 .foot-meta a:hover {
   color: var(--amber);
+  border-bottom-color: var(--amber);
 }
 
 .foot-nav {

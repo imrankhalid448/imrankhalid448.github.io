@@ -67,288 +67,440 @@ export const projects = [
     "id": "genfedrepkg",
     "title": "GenFedRepKG",
     "domain": "medical",
-    "status": "Research"
+    "status": "Research",
+    "type": "Completed — Research Project",
+    "deployment": "Research · not commercially deployed"
   },
   {
     "id": "brats",
     "title": "BraTS nnU-Net",
     "domain": "medical",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — Research Project",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "alzheimer",
     "title": "Alzheimer's Detection",
     "domain": "medical",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — AI/ML Application",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "traffic",
     "title": "Traffic Violation Detection",
     "domain": "cv",
-    "status": "Deployed"
+    "status": "Deployed",
+    "type": "Completed — Functional Prototype",
+    "deployment": "Deployed"
   },
   {
     "id": "fire",
     "title": "Fire Detection System",
     "domain": "cv",
-    "status": "Deployed"
+    "status": "Deployed",
+    "type": "Completed — Functional Prototype",
+    "deployment": "Deployed"
   },
   {
     "id": "vehicle",
     "title": "Vehicle Detection & Tracking",
     "domain": "cv",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — AI/ML Application",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "age-gender",
     "title": "Age & Gender Recognition",
     "domain": "cv",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — AI/ML Application",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "handwritten",
     "title": "Handwritten Text Recognition",
     "domain": "cv",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — AI/ML Application",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "home-gesture",
     "title": "Hand Gesture Home Automation",
     "domain": "cv",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — Functional Prototype",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "obj-flask",
     "title": "Object Detection Flask App",
     "domain": "cv",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — Functional Prototype",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "gemini-coder",
     "title": "Gemini Code Assistant",
     "domain": "nlp",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — AI/ML Application",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "transcription",
     "title": "AI Transcription & Diarization",
     "domain": "speech",
-    "status": "Production"
+    "status": "Production",
+    "type": "Completed — Production System",
+    "deployment": "In production use"
   },
   {
     "id": "child-voice",
     "title": "Child Voice Detection",
     "domain": "speech",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — Research Project",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "sports-pred",
     "title": "Sports Prediction Platform",
     "domain": "predictive",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — AI/ML Application",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "daily-planner",
     "title": "AI Daily Planner",
     "domain": "predictive",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — Functional Prototype",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "job-scraper",
     "title": "Job Scraper & Outreach",
     "domain": "agents",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — Proof of Concept",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "discord-bot",
     "title": "Discord Automation Tool",
     "domain": "agents",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — Proof of Concept",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "workflow-auto",
     "title": "Python Workflow Automations",
     "domain": "agents",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — Proof of Concept",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "drone-swarm",
     "title": "Drone Swarm Rescue",
     "domain": "autonomous",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — Research Project",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "quante",
     "title": "QuantEye",
     "domain": "cv",
-    "status": "Production"
+    "status": "Production",
+    "type": "Completed — Production System",
+    "deployment": "In production use"
   },
   {
     "id": "swiftsales",
     "title": "Swift Sales",
     "domain": "agents",
-    "status": "Deployed"
+    "status": "Deployed",
+    "type": "Completed — Enterprise Solution",
+    "deployment": "Deployed"
   },
   {
     "id": "voicestudio",
     "title": "VoiceStudio",
     "domain": "speech",
-    "status": "Live"
+    "status": "Live",
+    "type": "Completed — AI/ML Application",
+    "deployment": "Live"
   },
   {
     "id": "scanguard",
     "title": "ScanGuard AI",
     "domain": "predictive",
-    "status": "Deployed"
+    "status": "Deployed",
+    "type": "Completed — AI/ML Application",
+    "deployment": "Deployed"
   },
   {
     "id": "qileads",
     "title": "QI Leads",
     "domain": "product",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — Full-Stack Application",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "as2-gateway",
     "title": "AS2 EDI Gateway",
     "domain": "enterprise",
-    "status": "Production"
+    "status": "Production",
+    "type": "Completed — Enterprise Solution",
+    "deployment": "In production use"
   },
   {
     "id": "transport-accounting",
     "title": "Transport Accounting 2.0",
     "domain": "enterprise",
-    "status": "Deployed"
+    "status": "Deployed",
+    "type": "Completed — Enterprise Solution",
+    "deployment": "Deployed"
   },
   {
     "id": "audit-clean",
     "title": "Audit Clean",
     "domain": "enterprise",
-    "status": "Maintained"
+    "status": "Maintained",
+    "type": "Completed — Enterprise Solution",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "careeros",
     "title": "CareerOS",
     "domain": "agents",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — Full-Stack Application",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "ai-prototyping",
     "title": "AI Prototyping Lab",
     "domain": "foundations",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — Research Project",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "codemate",
     "title": "CodeMate",
     "domain": "product",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — Full-Stack Application",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "node-template",
     "title": "Node Delivery Template",
     "domain": "product",
-    "status": "Maintained"
+    "status": "Maintained",
+    "type": "Completed — Full-Stack Application",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "audio-finetune",
     "title": "Audio Fine-Tuning Spike",
     "domain": "speech",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — Research Project",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "helmet-detection",
     "title": "Helmet Detection",
     "domain": "cv",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — AI/ML Application",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "portfolio-3d",
     "title": "3D Developer Portfolio",
     "domain": "product",
-    "status": "Live"
+    "status": "Live",
+    "type": "Completed — Full-Stack Application",
+    "deployment": "Live"
   },
   {
     "id": "scrybix-architecture",
     "title": "Scrybix Foundation",
     "domain": "speech",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — Functional Prototype",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "yt-downloader",
     "title": "Media Downloader Utility",
     "domain": "foundations",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — Proof of Concept",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "ai-crm",
     "title": "AI CRM Dashboard",
     "domain": "product",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — Full-Stack Application",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "antigravity",
     "title": "Antigravity Lab",
     "domain": "product",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — Full-Stack Application",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "erp-sms",
     "title": "School ERP & SMS Platform",
     "domain": "enterprise",
-    "status": "Deployed"
+    "status": "Deployed",
+    "type": "Completed — Enterprise Solution",
+    "deployment": "Deployed"
   },
   {
     "id": "scrybix-final",
     "title": "Scrybix Release",
     "domain": "speech",
-    "status": "Production"
+    "status": "Production",
+    "type": "Completed — Production System",
+    "deployment": "In production use"
   },
   {
     "id": "qintellect-hub",
     "title": "QIntellect Engineering Hub",
     "domain": "enterprise",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — Enterprise Solution",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "scrybix-testing",
     "title": "Scrybix GPU Test Harness",
     "domain": "speech",
-    "status": "Maintained"
+    "status": "Maintained",
+    "type": "Completed — Enterprise Solution",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "swift-sales-healthcare",
     "title": "Swift Sales Healthcare",
     "domain": "product",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — Full-Stack Application",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "bscs",
     "title": "BSCS Academic Foundation",
     "domain": "foundations",
-    "status": "Ongoing"
+    "status": "Ongoing",
+    "type": "Completed — Engineering Foundation",
+    "deployment": "Completed · academic work"
   },
   {
     "id": "ixone",
     "title": "IXONE Applied ML & IoT",
     "domain": "foundations",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — AI/ML Application",
+    "deployment": "Not publicly deployed"
   },
   {
     "id": "ml-notebooks",
     "title": "ML Notebooks & Talks",
     "domain": "foundations",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — Engineering Foundation",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "self-learning",
     "title": "Numerical & Classical ML Practice",
     "domain": "foundations",
-    "status": "Active"
+    "status": "Active",
+    "type": "Completed — Engineering Foundation",
+    "deployment": "Completed · under maintenance"
   },
   {
     "id": "university-projects",
     "title": "University Full-Stack Projects",
     "domain": "product",
-    "status": "Completed"
+    "status": "Completed",
+    "type": "Completed — Full-Stack Application",
+    "deployment": "Not publicly deployed"
+  },
+  {
+    "id": "biomedical-rag",
+    "title": "Biomedical RAG Chatbot",
+    "domain": "nlp",
+    "status": "Completed",
+    "type": "Completed — Summary Record",
+    "deployment": "Not disclosed"
+  },
+  {
+    "id": "tb-research-chatbot",
+    "title": "TB Research Chatbot",
+    "domain": "nlp",
+    "status": "Completed",
+    "type": "Completed — Summary Record",
+    "deployment": "Not disclosed"
+  },
+  {
+    "id": "restaurant-ai-chatbot",
+    "title": "Restaurant AI Chatbot",
+    "domain": "nlp",
+    "status": "Completed",
+    "type": "Completed — Summary Record",
+    "deployment": "Not disclosed"
+  },
+  {
+    "id": "multilingual-content",
+    "title": "Multilingual Content Automation",
+    "domain": "nlp",
+    "status": "Completed",
+    "type": "Completed — Summary Record",
+    "deployment": "Not disclosed"
+  },
+  {
+    "id": "azerbaijani-transcription",
+    "title": "Azerbaijani Transcription System",
+    "domain": "speech",
+    "status": "Completed",
+    "type": "Completed — Summary Record",
+    "deployment": "Not disclosed"
+  },
+  {
+    "id": "kidney-disease",
+    "title": "Kidney Disease Detection System",
+    "domain": "medical",
+    "status": "Completed",
+    "type": "Completed — Summary Record",
+    "deployment": "Not disclosed"
+  },
+  {
+    "id": "poultry-farm",
+    "title": "AI Poultry Farm Monitoring",
+    "domain": "cv",
+    "status": "Completed",
+    "type": "Completed — Summary Record",
+    "deployment": "Not disclosed"
   }
 ];

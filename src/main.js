@@ -8,21 +8,8 @@ const escapeHtml = (value) =>
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]
   ));
 
-// Where each build actually stands. Research output is never labelled as a
-// shipped product.
-const STATUS_STATES = {
-  Production: 'shipped',
-  Deployed: 'shipped',
-  Live: 'shipped',
-  Active: 'active',
-  Maintained: 'active',
-  Ongoing: 'active',
-  Completed: 'done',
-  Research: 'research',
-  Published: 'research',
-};
-
-const statusState = (status) => STATUS_STATES[status] || 'done';
+// Every project in this portfolio is completed. The original delivery status
+// is kept as deployment context and is shown on the case-study page.
 
 // Strongest six first, matching the selected-work section, then the rest of
 // the catalogue in its authored order.
@@ -42,8 +29,7 @@ const chipsEl = document.getElementById('domain-chips');
 const rowTemplate = (project, position) => {
   const domain = domains[project.domain];
   const label = domain ? domain.label : project.domain;
-  const state = statusState(project.status);
-  const status = project.status || 'Completed';
+  const type = (project.type || 'Completed').replace(/^Completed — /, '');
 
   return `
     <li class="index-row">
@@ -51,9 +37,9 @@ const rowTemplate = (project, position) => {
         <span class="index-idx" aria-hidden="true">${String(position + 1).padStart(2, '0')}</span>
         <span class="index-main">
           <span class="index-title">${escapeHtml(project.title)}</span>
-          <span class="index-domain">${escapeHtml(label)}</span>
+          <span class="index-domain">${escapeHtml(label)} · ${escapeHtml(type)}</span>
         </span>
-        <span class="index-status" data-state="${state}">${escapeHtml(status)}</span>
+        <span class="index-status" data-state="done">Completed</span>
       </a>
     </li>
   `;
@@ -71,7 +57,7 @@ function renderIndex(domainId = 'all') {
     : '<li class="empty-note">No projects in this discipline yet.</li>';
 
   if (countEl) {
-    countEl.textContent = `${filtered.length} of ${projects.length} projects`;
+    countEl.textContent = `${filtered.length} of ${projects.length} completed projects`;
   }
 }
 
@@ -108,9 +94,19 @@ function buildChips() {
   });
 }
 
+// The index is below the fold. Building 48 rows synchronously competes with
+// first paint on a throttled phone, so it runs once the browser is idle.
+const whenIdle = (fn) => (
+  typeof requestIdleCallback === 'function'
+    ? requestIdleCallback(fn, { timeout: 400 })
+    : setTimeout(fn, 1)
+);
+
 if (indexList) {
-  buildChips();
-  renderIndex();
+  whenIdle(() => {
+    buildChips();
+    renderIndex();
+  });
 }
 
 /* --------------------------------------------------------------- mobile nav */
@@ -207,3 +203,22 @@ if (contactForm) {
     }, 900);
   });
 }
+
+// Copy-to-clipboard is the fallback for visitors whose device has no mail client.
+function initCopyEmail() {
+  document.querySelectorAll('.copy-email[data-copy]').forEach((button) => {
+    if (!navigator.clipboard) return;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Select above';
+      }
+      window.setTimeout(() => { button.textContent = 'Copy'; }, 1600);
+    });
+  });
+}
+
+initCopyEmail();

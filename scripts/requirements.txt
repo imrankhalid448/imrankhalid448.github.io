@@ -1,0 +1,17 @@
+# Python dependencies for the repository's Python tooling.
+#
+#   python -m pip install -r scripts/requirements.txt
+#
+# Every script that uses these is optional build/QA tooling — `npm run build`
+# and `npm run dev` never import them.
+
+# scripts/inspect-pdfs.py — opens the generated résumé and portfolio PDFs,
+# checks for blank pages, text outside the page box, overlapping blocks and
+# unembedded fonts, and rasterises pages so they can be looked at.
+# Import name: `pymupdf` (PyMuPDF >= 1.24 ships as `pymupdf`, older as `fitz`).
+PyMuPDF>=1.24,<2
+
+# scripts/subset-fonts.py — cuts the self-hosted woff2 files down to the
+# glyphs the site actually uses.
+fonttools>=4.50,<5
+brotli>=1.1,<2

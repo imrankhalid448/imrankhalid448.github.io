@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0a0b0c" />
 
-  <title>Imran Khalid — AI &amp; ML Team Lead | Production ML, LLM &amp; Computer Vision</title>
+  <title>Imran Khalid — AI/ML Engineer | Generative AI, LLMs, RAG, Computer Vision &amp; MLOps</title>
   <meta name="description"
-    content="Imran Khalid is an AI &amp; ML Team Lead and computer science graduate who designs, builds and deploys production AI systems: LLM and RAG pipelines, computer vision, speech diarization, healthcare AI and enterprise integration. 48 documented engineering case studies." />
+    content="Imran Khalid is an AI/ML Engineer and AI &amp; Machine Learning Team Lead at QIntellect Technologies. Generative AI, LLM and RAG systems, computer vision, speech processing, healthcare AI and MLOps, documented as engineering case studies." />
   <meta name="author" content="Imran Khalid" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://imrankhalid.me/" />
@@ -16,9 +16,9 @@
   <!-- Open Graph -->
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://imrankhalid.me/" />
-  <meta property="og:title" content="Imran Khalid — AI &amp; ML Team Lead" />
+  <meta property="og:title" content="Imran Khalid — AI/ML Engineer" />
   <meta property="og:description"
-    content="Production AI systems end to end: LLM and RAG pipelines, computer vision, speech diarization, healthcare AI and enterprise integration. 48 engineering case studies." />
+    content="AI/ML Engineer | Generative AI, LLMs, RAG, Computer Vision &amp; MLOps. AI &amp; Machine Learning Team Lead at QIntellect Technologies. Production AI systems end to end." />
   <meta property="og:image" content="https://imrankhalid.me/profile.jpg" />
   <meta property="og:image:alt" content="Portrait of Imran Khalid" />
   <meta property="profile:first_name" content="Imran" />
@@ -26,9 +26,9 @@
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Imran Khalid — AI &amp; ML Team Lead" />
+  <meta name="twitter:title" content="Imran Khalid — AI/ML Engineer" />
   <meta name="twitter:description"
-    content="Production AI systems end to end: LLM and RAG pipelines, computer vision, speech diarization, healthcare AI and enterprise integration." />
+    content="AI/ML Engineer | Generative AI, LLMs, RAG, Computer Vision &amp; MLOps. AI &amp; Machine Learning Team Lead at QIntellect Technologies." />
   <meta name="twitter:image" content="https://imrankhalid.me/profile.jpg" />
 
   <script type="application/ld+json">
@@ -39,7 +39,12 @@
         "@type": "Person",
         "@id": "https://imrankhalid.me/#person",
         "name": "Imran Khalid",
-        "jobTitle": "AI & ML Team Lead",
+        "jobTitle": "AI & Machine Learning Team Lead",
+        "description": "AI/ML Engineer | Generative AI, LLMs, RAG, Computer Vision & MLOps",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "QIntellect Technologies"
+        },
         "email": "mailto:mimrankhalid448@gmail.com",
         "telephone": "+92-300-6782867",
         "url": "https://imrankhalid.me/",
@@ -86,16 +91,12 @@
   </script>
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Loaded asynchronously so the webfont request never blocks first paint. -->
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    media="print" onload="this.media='all'" />
-  <noscript>
-    <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-  </noscript>
+  <!-- Fonts are self-hosted (public/fonts) with font-display: swap. Only the face the
+       largest text block actually uses is preloaded: preloading several queued ahead of
+       the stylesheet on HTTP/1.1 and measurably delayed first paint. -->
+  <!-- One preload, because one file serves every body weight: Inter Tight is a
+       variable font subset to the glyphs the page contains (~31 kB). -->
+  <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
 </head>
 
 <body>
@@ -114,12 +115,13 @@
           <li><a href="#index">Project index</a></li>
           <li><a href="#capabilities">Capabilities</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#documents">Documents</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="head-actions">
-        <a class="head-cta" href="/resume.html">Résumé</a>
+        <a class="head-cta" href="/resume.pdf" download>Professional CV</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">
           <span class="menu-bars" aria-hidden="true"></span>
           <span class="menu-label">Menu</span>
@@ -133,9 +135,12 @@
         <li><a href="#index">Project index</a></li>
         <li><a href="#capabilities">Capabilities</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#research">Research</a></li>
         <li><a href="#credentials">Education</a></li>
+        <li><a href="#documents">Documents</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="/resume.html">Résumé</a></li>
+        <li><a href="/resume.pdf" download>Professional CV</a></li>
+        <li><a href="/resume.html">Résumé online</a></li>
       </ul>
     </nav>
   </header>
@@ -149,33 +154,36 @@
         <div class="hero-main">
           <p class="kicker"><span class="dot" aria-hidden="true"></span> Open to AI/ML roles and remote contracts</p>
 
-          <h1 id="hero-title">Imran Khalid</h1>
+          <p class="hero-name">Imran Khalid</p>
 
-          <p class="hero-role">AI &amp; ML Team Lead. I build production systems across LLM and RAG pipelines,
-            computer vision, speech, and healthcare AI — from architecture through deployment.</p>
+          <h1 id="hero-title">AI/ML Engineer</h1>
 
-          <p class="hero-lede">Computer science graduate, currently leading applied AI delivery at IAXON. My work
-            spans model training and evaluation, inference services, data pipelines, and the full-stack interfaces that
-            make AI usable. Everything below is documented as an engineering case study — architecture, decisions,
-            trade-offs and results.</p>
+          <p class="hero-role">Generative AI · LLMs · RAG · Computer Vision · Deep Learning · MLOps</p>
+
+          <p class="hero-lede">I am a Computer Science graduate and AI &amp; Machine Learning Team Lead at QIntellect
+            Technologies, developing applied AI solutions and scalable software systems. My work spans Generative AI,
+            Large Language Models, Retrieval-Augmented Generation, Computer Vision, Deep Learning, model training and
+            optimization, production inference, cloud infrastructure, MLOps, and full-stack engineering.</p>
+
+          <p class="hero-lede">I build end-to-end AI systems, from research and architecture to implementation,
+            evaluation, deployment, and integration into real-world applications.</p>
 
           <div class="hero-actions">
             <a class="btn btn-solid" href="#work">
-              Selected work
+              Explore Engineering Projects
               <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"
                   stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
-            <a class="btn btn-outline" href="mailto:mimrankhalid448@gmail.com">Discuss a role</a>
+            <a class="btn btn-outline" href="/resume.pdf" download>Download Professional CV</a>
           </div>
 
           <ul class="hero-links" aria-label="Profiles">
-            <li><a href="https://github.com/imrankhalid448" target="_blank" rel="noopener">GitHub <span
+            <li><a href="https://github.com/imrankhalid448" target="_blank" rel="noopener">View GitHub <span
                   aria-hidden="true">↗</span></a></li>
-            <li><a href="https://www.linkedin.com/in/mimran-khalid/" target="_blank" rel="noopener">LinkedIn <span
-                  aria-hidden="true">↗</span></a></li>
-            <li><a href="/resume.html">Résumé</a></li>
+            <li><a href="#contact">Contact Me</a></li>
+            <li><a href="/resume.html">Résumé online</a></li>
           </ul>
         </div>
 
@@ -196,8 +204,8 @@
               <dd>Python · PyTorch · FastAPI · Node.js · React</dd>
             </div>
             <div>
-              <dt>Depth on file</dt>
-              <dd>48 case studies across 10 technical domains</dd>
+              <dt>Scope</dt>
+              <dd>10 technical domains, from research to client systems</dd>
             </div>
           </dl>
         </aside>
@@ -209,9 +217,10 @@
       <div class="wrap">
         <header class="sec-head">
           <p class="sec-num">01 / Selected work</p>
-          <h2 id="work-title">Six systems, in detail</h2>
-          <p class="sec-note">Chosen for engineering depth rather than visual polish. Each links to a full case study
-            with architecture, challenges and measured results.</p>
+          <h2 id="work-title">Eight systems, chosen on evidence</h2>
+          <p class="sec-note">Ranked on technical complexity, ownership, domain coverage and how far the result can be
+            checked — not on visual polish. Between them they cover generative AI and retrieval, production computer
+            vision, speech, enterprise architecture, MLOps and research. Each links to a full case study.</p>
         </header>
 
         <ol class="ledger">
@@ -219,7 +228,7 @@
             <a href="/projects/quante/">
               <span class="ledger-idx" aria-hidden="true">01</span>
               <div class="ledger-body">
-                <p class="ledger-meta"><span>Computer Vision</span><span class="sep" aria-hidden="true">/</span><span>Production · QIntellect Technologies</span></p>
+                <p class="ledger-meta"><span>Computer Vision</span><span class="sep" aria-hidden="true">/</span><span>Completed · Client deployment</span></p>
                 <h3>QuantEye — zero-touch attendance from existing CCTV</h3>
                 <p class="ledger-sum">Face recognition on live RTSP streams, GPS-verified presence, and attendance
                   synced into HRM workflows. No biometric readers to buy, install or maintain per site.</p>
@@ -236,7 +245,7 @@
             <a href="/projects/transcription/">
               <span class="ledger-idx" aria-hidden="true">02</span>
               <div class="ledger-body">
-                <p class="ledger-meta"><span>Speech &amp; Audio AI</span><span class="sep" aria-hidden="true">/</span><span>Production</span></p>
+                <p class="ledger-meta"><span>Speech &amp; Audio AI</span><span class="sep" aria-hidden="true">/</span><span>Completed · Live product</span></p>
                 <h3>Multi-speaker transcription and diarization pipeline</h3>
                 <p class="ledger-sum">Whisper transcription plus Pyannote diarization wrapped in a pipeline that handles
                   long recordings, speaker attribution, cleanup and export instead of one-off notebook runs.</p>
@@ -253,7 +262,7 @@
             <a href="/projects/as2-gateway/">
               <span class="ledger-idx" aria-hidden="true">03</span>
               <div class="ledger-body">
-                <p class="ledger-meta"><span>Enterprise Integration</span><span class="sep" aria-hidden="true">/</span><span>Production</span></p>
+                <p class="ledger-meta"><span>Enterprise Integration</span><span class="sep" aria-hidden="true">/</span><span>Completed · Client deployment</span></p>
                 <h3>AS2 EDI gateway for signed, encrypted X12 exchange</h3>
                 <p class="ledger-sum">Inbound decryption and signature verification, outbound signed X12 with MDN
                   receipts, certificate lifecycle, partner profiles and dead-letter handling in one Node.js service.</p>
@@ -270,7 +279,7 @@
             <a href="/projects/gemini-coder/">
               <span class="ledger-idx" aria-hidden="true">04</span>
               <div class="ledger-body">
-                <p class="ledger-meta"><span>LLM &amp; RAG</span><span class="sep" aria-hidden="true">/</span><span>Active</span></p>
+                <p class="ledger-meta"><span>LLM &amp; RAG</span><span class="sep" aria-hidden="true">/</span><span>Completed · maintained</span></p>
                 <h3>RAG coding assistant grounded in project documentation</h3>
                 <p class="ledger-sum">Retrieval-augmented agent that indexes a codebase's documentation and answers with
                   citations, with AST-aware chunking and a persistent vector store.</p>
@@ -287,7 +296,7 @@
             <a href="/projects/brats/">
               <span class="ledger-idx" aria-hidden="true">05</span>
               <div class="ledger-body">
-                <p class="ledger-meta"><span>Medical AI</span><span class="sep" aria-hidden="true">/</span><span>Research</span></p>
+                <p class="ledger-meta"><span>Medical AI</span><span class="sep" aria-hidden="true">/</span><span>Completed · research</span></p>
                 <h3>3D brain-tumour segmentation with nnU-Net</h3>
                 <p class="ledger-sum">End-to-end nnU-Net pipeline over BraTS MRI volumes: NIfTI preprocessing, 3D
                   training with GPU mixed precision, and Dice evaluation across tumour sub-regions.</p>
@@ -304,7 +313,7 @@
             <a href="/projects/genfedrepkg/">
               <span class="ledger-idx" aria-hidden="true">06</span>
               <div class="ledger-body">
-                <p class="ledger-meta"><span>Medical AI</span><span class="sep" aria-hidden="true">/</span><span>Research prototype</span></p>
+                <p class="ledger-meta"><span>Medical AI</span><span class="sep" aria-hidden="true">/</span><span>Completed · research</span></p>
                 <h3>Federated learning and knowledge graphs for drug repurposing</h3>
                 <p class="ledger-sum">Privacy-preserving federated training over biomedical knowledge graphs — R-GCN
                   encoders plus a VAE link predictor — to rank drug–disease candidates for rare metabolic disorders.</p>
@@ -316,10 +325,104 @@
               </span>
             </a>
           </li>
+
+          <li>
+            <a href="/projects/scrybix-testing/">
+              <span class="ledger-idx" aria-hidden="true">07</span>
+              <div class="ledger-body">
+                <p class="ledger-meta"><span>MLOps &amp; Cloud</span><span class="sep" aria-hidden="true">/</span><span>Completed · under maintenance</span></p>
+                <h3>GPU test harness that gates every speech release</h3>
+                <p class="ledger-sum">A Modal-driven diarization harness with an upload validator, accuracy comparison
+                  against reference transcripts and structured logging — run before a release instead of hoping
+                  production catches the regression.</p>
+                <p class="ledger-tech">Python · Modal · Pyannote · structured logging</p>
+              </div>
+              <span class="ledger-go" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 12 12 4M6 4h6v6" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="/projects/qintellect-hub/">
+              <span class="ledger-idx" aria-hidden="true">08</span>
+              <div class="ledger-body">
+                <p class="ledger-meta"><span>Enterprise &amp; Delivery</span><span class="sep" aria-hidden="true">/</span><span>Completed · under maintenance</span></p>
+                <h3>The engineering hub behind QIntellect's active product set</h3>
+                <p class="ledger-sum">One workspace behind QuantEye, the AI CRM and the distributed site deployments:
+                  shared conventions, repeatable deployments and a single place to review what is in flight across the
+                  product set.</p>
+                <p class="ledger-tech">Node.js · React · Docker · CI/CD</p>
+              </div>
+              <span class="ledger-go" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 12 12 4M6 4h6v6" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+            </a>
+          </li>
         </ol>
 
-        <p class="ledger-foot">The remaining 42 builds — from vision detection systems to enterprise accounting and
-          CS fundamentals — are in the index below.</p>
+        <p class="ledger-foot">Every entry in the index below is completed work. Each page states the project type,
+          deployment scope, source availability and how the result was validated.</p>
+
+        <div class="genai-block" id="genai">
+          <header>
+            <p class="sec-num">01b / Generative AI &amp; LLM engineering</p>
+            <h3>The specialisation, and exactly what stands behind it</h3>
+            <p class="sec-note">Every project here is named in my CV. Two have full case studies with architecture and
+              validation; five are summary records because no source, screenshot or evaluation report exists for them.
+              The label on each one says which.</p>
+          </header>
+          <ul class="genai-list">
+            <li>
+              <a href="/projects/gemini-coder/">
+                <span class="genai-name">Gemini Code Assistant</span>
+                <span class="genai-note">Full case study · RAG with AST-aware chunking, ChromaDB, Gemini Pro</span>
+              </a>
+            </li>
+            <li>
+              <a href="/projects/transcription/">
+                <span class="genai-name">AI Transcription &amp; Speaker Diarization</span>
+                <span class="genai-note">Full case study · Whisper + Pyannote, production pipeline</span>
+              </a>
+            </li>
+            <li>
+              <a href="/projects/biomedical-rag/">
+                <span class="genai-name">Biomedical RAG Chatbot</span>
+                <span class="genai-note">Summary record · FAISS, SentenceTransformers, Ollama</span>
+              </a>
+            </li>
+            <li>
+              <a href="/projects/tb-research-chatbot/">
+                <span class="genai-name">TB Research Chatbot</span>
+                <span class="genai-note">Summary record · PubMedBERT, FAISS, Urdu retrieval</span>
+              </a>
+            </li>
+            <li>
+              <a href="/projects/restaurant-ai-chatbot/">
+                <span class="genai-name">Restaurant AI Chatbot</span>
+                <span class="genai-note">Summary record · conversational assistant</span>
+              </a>
+            </li>
+            <li>
+              <a href="/projects/multilingual-content/">
+                <span class="genai-name">Multilingual Content Automation</span>
+                <span class="genai-note">Summary record · Korean, Japanese and English pipelines</span>
+              </a>
+            </li>
+            <li>
+              <a href="/projects/azerbaijani-transcription/">
+                <span class="genai-name">Azerbaijani Transcription System</span>
+                <span class="genai-note">Summary record · client delivery, Baku</span>
+              </a>
+            </li>
+            <li class="note-cell">
+              A summary record carries the CV description and the named technologies only. Supply source, a
+              screenshot or an evaluation report and the page becomes a full case study.
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -329,8 +432,8 @@
         <header class="sec-head">
           <p class="sec-num">02 / Project index</p>
           <h2 id="index-title">The full engineering record</h2>
-          <p class="sec-note">Filter by discipline. Status reflects where each build actually stands — production,
-            active development, completed, or research.</p>
+          <p class="sec-note">Filter by discipline. Every entry is a completed build; the label states what kind,
+            and each case study separates completion from deployment and source availability.</p>
         </header>
 
         <div class="index-controls">
@@ -431,6 +534,18 @@
             <p class="cap-evidence">See <a href="/projects/scrybix-testing/">GPU test harness</a>, <a
                 href="/projects/transcription/">transcription pipeline</a></p>
           </article>
+
+          <article class="cap">
+            <h3>Architecture &amp; technical leadership</h3>
+            <ul class="cap-list">
+              <li>Leading applied AI delivery: scoping, architecture, review and release at QIntellect Technologies</li>
+              <li>System design across services, data stores and model serving boundaries</li>
+              <li>Engineering practice: repository structure, reproducible training, CI/CD, code review</li>
+              <li>Requirements engineering with stakeholders, then delivery against them</li>
+            </ul>
+            <p class="cap-evidence">See <a href="/projects/qintellect-hub/">QIntellect Hub</a>, <a
+                href="/projects/erp-sms/">School ERP &amp; SMS</a></p>
+          </article>
         </div>
       </div>
     </section>
@@ -446,58 +561,89 @@
         <div class="roles">
           <article class="role">
             <header>
-              <p class="role-period">2025 — Present</p>
-              <h3>AI &amp; ML Team Lead</h3>
-              <p class="role-org">IAXON</p>
+              <p class="role-period">2022 — Present</p>
+              <h3>AI &amp; Machine Learning Team Lead</h3>
+              <p class="role-org">QIntellect Technologies</p>
             </header>
             <ul>
-              <li>Lead applied AI delivery: model architecture, training and evaluation, and deployment of systems into
-                production use.</li>
-              <li>Own the speech platform — Whisper transcription with Pyannote diarization — including long-audio
-                handling and speaker attribution.</li>
-              <li>Set engineering practice for the team: repository structure, code review, reproducible training runs
-                and CI/CD through Azure DevOps.</li>
-              <li>Scope requirements directly with stakeholders and translate them into shipped systems rather than
-                prototypes.</li>
+              <li>Design and develop Python-based AI applications and intelligent automation solutions for
+                international clients.</li>
+              <li>Build LLM-powered applications integrating prompt engineering, RAG workflows, vector search and
+                external AI APIs.</li>
+              <li>Develop multilingual AI automation pipelines supporting Korean, Japanese, English and other
+                languages.</li>
+              <li>Architect and maintain QuantEye, a production face-recognition attendance platform with centralised
+                management, organisation-specific dashboards and distributed client nodes.</li>
+              <li>Develop computer vision and AI monitoring solutions, including an intelligent poultry-farm monitoring
+                system for a UK client.</li>
+              <li>Deliver speech-processing and conversational AI solutions for international business applications.</li>
             </ul>
           </article>
 
           <article class="role">
             <header>
-              <p class="role-period">2023 — 2024</p>
-              <h3>MERN Stack Developer</h3>
-              <p class="role-org">Czone</p>
+              <p class="role-period">2020 — 2022</p>
+              <h3>AI Engineer</h3>
+              <p class="role-org">IAXON · Rahim Yar Khan (Previous Employer)</p>
             </header>
             <ul>
-              <li>Built and maintained full-stack features across MongoDB, Express, React and Node.js.</li>
-              <li>Designed REST APIs and data models, including query and indexing decisions that shaped response
-                times.</li>
-              <li>Implemented authentication, authorisation and client state management for multi-role applications.</li>
-              <li>Worked with design to deliver responsive interfaces to specification.</li>
+              <li>Designed, fine-tuned and deployed 40+ machine-learning and deep-learning models across computer
+                vision, speech and predictive analytics, selecting architectures and balancing accuracy against
+                inference cost.</li>
+              <li>Built real-time inference pipelines for vision, speech and tabular models, improving output quality
+                through feature engineering and optimisation.</li>
+              <li>Productionised models with AWS DevOps CI/CD, monitoring and controlled release practices.</li>
             </ul>
           </article>
 
           <article class="role">
             <header>
-              <p class="role-period">2022 — 2023</p>
-              <h3>Full-Stack Developer</h3>
-              <p class="role-org">Al Asra Tech</p>
+              <p class="role-period">2018 — 2020</p>
+              <h3>Full Stack Developer</h3>
+              <p class="role-org">AL ASRA TECH · Rahim Yar Khan (Previous Employer)</p>
             </header>
             <ul>
-              <li>Delivered client websites across PHP, WordPress, React and hand-written HTML/CSS.</li>
-              <li>Handled on-page technical SEO and page-weight reduction for client sites.</li>
-              <li>Refactored legacy code and slow database queries in existing client codebases.</li>
+              <li>Developed and deployed responsive, database-driven web applications across frontend and backend
+                technologies.</li>
+              <li>Improved page performance and search visibility through on-page technical SEO.</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- ============================ RESEARCH & INNOVATION ============================== -->
+    <section id="research" class="section" aria-labelledby="research-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-num">05 / Research &amp; Innovation</p>
+          <h2 id="research-title">Research &amp; Innovation</h2>
+          <p class="sec-note">Completed and ongoing research demonstrating technical depth across quantum-classical integration, privacy-preserving AI, and knowledge-graph-based drug discovery.</p>
+        </header>
+
+        <div class="research-grid">
+          <article class="research-card">
+            <h3>IM-QUANTUM: Integrated Multi-domain Quantum-Classical Infrastructure Simulator</h3>
+            <p>Developed research on a hybrid quantum-classical infrastructure simulation platform integrating quantum protocols, classical computing, networking, orchestration, and hardware behavior. Explored quantum communication protocols, quantum machine learning, error correction, and intelligent resource allocation.</p>
+          </article>
+
+          <article class="research-card">
+            <h3>DPTARA: Dynamic Priority Thermal-Aware Resource Allocation Algorithm</h3>
+            <p>Proposed an algorithm for energy-efficient computing resource management within the IM-QUANTUM research context. Optimizes resource allocation under thermal constraints to maximize energy efficiency while maintaining computational performance.</p>
+          </article>
+
+          <article class="research-card">
+            <h3>GenFedRepKG: A Generative Federated Learning Framework for Knowledge-Graph-Based Drug Repurposing</h3>
+            <p>Ongoing research on privacy-preserving AI for biomedical knowledge graphs, integrating generative AI and federated learning approaches to support collaborative, privacy-aware drug repurposing research. Clearly distinguishes completed experiments from ongoing work. Verified experimental results and research limitations are documented.</p>
+          </article>
+        </div>
+      </div>
+    </section>
     <!-- ============================= CREDENTIALS ============================= -->
     <section id="credentials" class="section" aria-labelledby="cred-title">
       <div class="wrap">
         <header class="sec-head">
-          <p class="sec-num">05 / Education &amp; certification</p>
+          <p class="sec-num">06 / Education &amp; certification</p>
           <h2 id="cred-title">Formal grounding</h2>
         </header>
 
@@ -508,11 +654,13 @@
               <li>
                 <p class="cred-title">BSc Computer Science</p>
                 <p class="cred-meta">The Islamia University of Bahawalpur, Rahim Yar Khan Campus</p>
-                <p class="cred-detail">CGPA 3.55 · A+ in Artificial Intelligence and Data Science</p>
+                <p class="cred-detail">2022 — 2026 · Graduated · CGPA 3.63 · A+ in Artificial Intelligence and Data
+                  Science</p>
               </li>
               <li>
-                <p class="cred-title">FSc Pre-Engineering</p>
-                <p class="cred-meta">Oxbridge</p>
+                <p class="cred-title">FSc (Intermediate), Pre-Engineering</p>
+                <p class="cred-meta">Oxbridge, Rahim Yar Khan</p>
+                <p class="cred-detail">February 2020 – February 2022</p>
               </li>
             </ul>
           </div>
@@ -522,15 +670,23 @@
             <ul class="cred-list">
               <li>
                 <p class="cred-title">Microsoft Azure AI-900</p>
-                <p class="cred-meta">Microsoft Certified: Azure AI Fundamentals</p>
+                <p class="cred-meta">TEVTA · Microsoft Certified: Azure AI Fundamentals</p>
               </li>
               <li>
-                <p class="cred-title">IBM Machine Learning with Python</p>
-                <p class="cred-meta">IBM</p>
+                <p class="cred-title">Machine Learning with Python</p>
+                <p class="cred-meta">IBM (Coursera)</p>
               </li>
               <li>
                 <p class="cred-title">AWS Cloud Technical Essentials</p>
-                <p class="cred-meta">Amazon Web Services</p>
+                <p class="cred-meta">Amazon Web Services (Coursera)</p>
+              </li>
+              <li>
+                <p class="cred-title">Generative AI: Prompt Engineering Basics</p>
+                <p class="cred-meta">IBM (Coursera)</p>
+              </li>
+              <li>
+                <p class="cred-title">Generative AI: Introduction and Applications</p>
+                <p class="cred-meta">IBM (Coursera)</p>
               </li>
             </ul>
           </div>
@@ -538,11 +694,57 @@
       </div>
     </section>
 
+    <!-- ============================= DOCUMENTS ============================== -->
+    <section id="documents" class="section section-alt" aria-labelledby="docs-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-num">07 / Professional documents</p>
+          <h2 id="docs-title">Three documents, three jobs</h2>
+          <p class="sec-note">The same verified record in the format each reader needs. The comprehensive CV is the
+            primary download; the ATS résumé is built for parsers; the engineering portfolio covers every project.</p>
+        </header>
+
+        <div class="docs-grid">
+          <article class="doc-card doc-primary">
+            <p class="doc-kind">Primary</p>
+            <h3>Comprehensive Professional CV</h3>
+            <p class="doc-purpose">Full employment history, every technical skill category, the projects listed in
+              the CV plus the strongest documented engineering work, research, education and certifications. Five
+              A4 pages — long on purpose, not padded.</p>
+            <p class="doc-meta">resume.pdf · A4 · 5 pages · selectable text and links</p>
+            <a class="doc-link" href="/resume.pdf" download>Download Professional CV <span aria-hidden="true">↓</span></a>
+          </article>
+
+          <article class="doc-card">
+            <p class="doc-kind">Recruiter systems</p>
+            <h3>International ATS Résumé</h3>
+            <p class="doc-purpose">Single-column, keyword-dense, parser-friendly. Targets AI/ML, AI, Generative AI,
+              LLM, RAG, Computer Vision and MLOps reqs without dropping your ability to read it.</p>
+            <p class="doc-meta">resume-ats.pdf · A4 · 2 pages</p>
+            <a class="doc-link" href="/resume-ats.pdf" download>Download ATS Résumé <span aria-hidden="true">↓</span></a>
+          </article>
+
+          <article class="doc-card">
+            <p class="doc-kind">Engineering depth</p>
+            <h3>Complete Engineering Portfolio</h3>
+            <p class="doc-purpose">Every project in the catalogue, grouped by technical domain, each with overview,
+              contribution, stack, architecture and accurate completion, deployment and code status. Summary records
+              are labelled as such rather than padded out.</p>
+            <p class="doc-meta">engineering-portfolio.pdf · A4 · 13 pages · full project dossier</p>
+            <a class="doc-link" href="/engineering-portfolio.pdf" download>Download Engineering Portfolio <span aria-hidden="true">↓</span></a>
+          </article>
+        </div>
+
+        <p class="ledger-foot">Prefer HTML? The <a href="/resume.html">online résumé</a> carries the full record and
+          prints to A4 cleanly.</p>
+      </div>
+    </section>
+
     <!-- ============================== CONTACT =============================== -->
     <section id="contact" class="section contact" aria-labelledby="contact-title">
       <div class="wrap">
         <header class="sec-head">
-          <p class="sec-num">06 / Contact</p>
+          <p class="sec-num">08 / Contact</p>
           <h2 id="contact-title">Tell me what needs to ship</h2>
           <p class="sec-note">Open to full-time AI/ML engineering and leadership roles, and to scoped remote contracts.
             I reply within one working day.</p>
@@ -554,6 +756,7 @@
               <li>
                 <span class="contact-label">Email</span>
                 <a href="mailto:mimrankhalid448@gmail.com">mimrankhalid448@<wbr>gmail.com</a>
+                <button type="button" class="copy-email" data-copy="mimrankhalid448@gmail.com" hidden>Copy</button>
               </li>
               <li>
                 <span class="contact-label">Phone</span>
@@ -561,7 +764,8 @@
               </li>
               <li>
                 <span class="contact-label">Location</span>
-                <span>Rahim Yar Khan, Punjab, Pakistan · remote worldwide (UTC+5)</span>
+                <span>Rahim Yar Khan, Punjab, Pakistan · remote worldwide (UTC+5) · open to relocation (Iselin,
+                  New Jersey, US)</span>
               </li>
             </ul>
 
@@ -604,15 +808,18 @@
     <div class="wrap foot-inner">
       <div>
         <p class="foot-name">Imran Khalid</p>
-        <p class="foot-meta">AI &amp; ML Team Lead · <a
+        <p class="foot-meta">AI/ML Engineer | Generative AI, LLMs, RAG, Computer Vision &amp; MLOps · AI &amp; Machine Learning Team Lead at QIntellect Technologies · <a
             href="mailto:mimrankhalid448@gmail.com">mimrankhalid448@gmail.com</a></p>
       </div>
       <nav class="foot-nav" aria-label="Footer">
         <a href="#work">Selected work</a>
         <a href="#index">Project index</a>
+        <a href="#documents">Documents</a>
         <a href="#experience">Experience</a>
-        <a href="/resume.html">Résumé</a>
-        <a href="/sitemap.xml">Sitemap</a>
+        <a href="/resume.pdf" download>Professional CV</a>
+        <a href="/resume-ats.pdf" download>ATS résumé</a>
+        <a href="/engineering-portfolio.pdf" download>Engineering portfolio</a>
+        <a href="/resume.html">Résumé online</a>
       </nav>
       <p class="foot-note">© 2026 · Hand-built with HTML, CSS and Vite. No template, no page builder.</p>
     </div>

@@ -1393,9 +1393,11 @@ Answer with code examples where appropriate. Cite your sources."""
 
 import { extraProjects } from './projects-extra.js';
 import { extraProjectsB } from './projects-extra-b.js';
+import { recordProjects } from './project-records.js';
 
-// Full catalog: hand-written core projects plus the extended archive.
-export const projects = [...baseProjects, ...extraProjects, ...extraProjectsB];
+// Full catalog: hand-written core projects, the extended archive, and the
+// CV-only summary records (see project-records.js).
+export const projects = [...baseProjects, ...extraProjects, ...extraProjectsB, ...recordProjects];
 
 // Helper function to get projects by domain
 export function getProjectsByDomain(domainId) {

@@ -1,230 +1,361 @@
-// Generate Project Detail Pages
-// This script creates individual HTML pages for each project
+// Generate project detail pages.
+// Every project here is a completed build; the page states what kind of build
+// it is, where it runs, whether source is public, and how it was validated.
 
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { projects, domains } from './src/project-data.js';
+import { COMPLETION, metaOf, deploymentOf, codeAccessOf, evidenceNote } from './src/project-meta.js';
+import { filterImpact, filterMetrics, filterProse } from './src/claims-audit.js';
+import { detailsOf } from './src/project-details.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-// Load the shared page template
-const templatePath = path.join(__dirname, 'projects', 'template.html');
-const template = fs.readFileSync(templatePath, 'utf8');
+const template = fs.readFileSync(path.join(__dirname, 'projects', 'template.html'), 'utf8');
+const architectureDir = path.join(__dirname, 'projects', 'images', 'architecture');
+fs.mkdirSync(architectureDir, { recursive: true });
 
 console.log(`Found ${projects.length} projects to generate...`);
 
-// Generate HTML for each project
+/* ------------------------------------------------------------- diagrams */
+
+const escapeXml = (value) => String(value ?? '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+
+const truncate = (text, max) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
+
+function architectureDiagram(project, components) {
+  const parts = components.slice(0, 5);
+  const boxHeight = 78;
+  const gap = 46;
+  const top = 132;
+  const height = top + parts.length * (boxHeight + gap) + 24;
+  const width = 1000;
+
+  const boxes = parts.map((component, index) => {
+    const y = top + index * (boxHeight + gap);
+    const label = escapeXml(truncate(component.name, 46));
+    const arrow = index < parts.length - 1
+      ? `<path d="M500 ${y + boxHeight + 6} v${gap - 12}" stroke="#d9a561" stroke-opacity=".55" stroke-width="1.5" marker-end="url(#arrow)"/>`
+      : '';
+    return `
+    <g>
+      <rect x="150" y="${y}" width="700" height="${boxHeight}" fill="#111417" stroke="#2a2f34"/>
+      <rect x="150" y="${y}" width="3" height="${boxHeight}" fill="#d9a561"/>
+      <text x="178" y="${y + 32}" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" fill="#949089">0${index + 1}</text>
+      <text x="178" y="${y + 58}" font-family="Inter Tight, Arial, sans-serif" font-size="19" fill="#f2efe9">${label}</text>
+    </g>${arrow}`;
+  }).join('');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-labelledby="dtitle ddesc">
+  <title id="dtitle">${escapeXml(project.title)} system map</title>
+  <desc id="ddesc">Architecture components documented for ${escapeXml(project.title)}.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#d9a561" fill-opacity=".7"/>
+    </marker>
+  </defs>
+  <rect width="${width}" height="${height}" fill="#0a0b0c"/>
+  <text x="60" y="64" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="3" fill="#d9a561">SYSTEM MAP</text>
+  <text x="60" y="98" font-family="Inter Tight, Arial, sans-serif" font-size="22" fill="#d7d2c8">${escapeXml(project.title)}</text>
+  <text x="${width - 60}" y="64" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2" fill="#949089">${escapeXml(COMPLETION.toUpperCase())}</text>
+  ${boxes}
+</svg>`;
+}
+
+/* -------------------------------------------------------------- content */
+
 projects.forEach((project, index) => {
-  console.log(`Generating ${index + 1}/${projects.length}: ${project.title}...`);
-
   const domainInfo = domains[project.domain];
+  const meta = metaOf(project);
+  const extra = detailsOf(project);
 
-  // Build project links HTML
-  let linksHTML = '';
-  if (project.links) {
-    if (project.links.github && project.links.github !== '#') {
-      linksHTML += `<a href="${project.links.github}" target="_blank" rel="noopener" class="btn btn-primary">View on GitHub</a>`;
-    }
-    if (project.links.demo && project.links.demo !== '#') {
-      linksHTML += `<a href="${project.links.demo}" target="_blank" rel="noopener" class="btn btn-secondary">Live demo</a>`;
-    }
-    if (project.links.paper && project.links.paper !== '#') {
-      linksHTML += `<a href="${project.links.paper}" target="_blank" rel="noopener" class="btn btn-secondary">Read paper</a>`;
-    }
+  // Detail blocks fall back to the supplemental engineering write-ups for the
+  // projects whose catalogue entry was summary-only.
+  const architecture = project.architecture?.components?.length
+    ? project.architecture
+    : extra?.architecture;
+  const methodology = project.methodology?.length ? project.methodology : extra?.methodology;
+  const challenges = project.challenges?.length ? project.challenges : extra?.challenges;
+
+  const metrics = filterMetrics(project);
+  const impact = filterImpact(project);
+  const code = codeAccessOf(project);
+
+  // Summary records carry the CV description and nothing else. Sections that
+  // would require unsupplied material (problem statement, solution design,
+  // architecture, methodology, results, gallery) are omitted rather than
+  // filled with plausible-sounding prose.
+  const isRecord = Boolean(project.record);
+
+  const narrativeHTML = isRecord
+    ? `
+      <section class="content-section">
+        <h2>Project overview</h2>
+        <p>${filterProse(project.overview)}</p>
+        <p class="evidence-note">Summary record — this project is named in the professional CV, but no source code,
+          architecture, screenshots or evaluation report was available when this page was published. The description
+          above is the CV's own wording; no architecture, results or deployment claim is made beyond it.</p>
+      </section>
+    `
+    : `
+      <section class="content-section">
+        <h2>Overview</h2>
+        <p>${filterProse(project.overview)}</p>
+      </section>
+
+      <section class="content-section">
+        <h2>The problem</h2>
+        <p>${filterProse(project.problem)}</p>
+      </section>
+
+      <section class="content-section">
+        <h2>The solution</h2>
+        <p>${filterProse(project.solution)}</p>
+      </section>
+    `;
+
+  /* links ---------------------------------------------------------------- */
+  const links = project.links || {};
+  const linkParts = [];
+  if (links.github && links.github !== '#') {
+    linkParts.push(`<a href="${links.github}" target="_blank" rel="noopener" class="btn btn-primary">Source repository</a>`);
   }
-
-  if (!linksHTML) {
-    linksHTML = '<span class="btn btn-secondary is-disabled">Source not public</span>';
+  if (links.demo && links.demo !== '#') {
+    linkParts.push(`<a href="${links.demo}" target="_blank" rel="noopener" class="btn btn-secondary">Product website</a>`);
   }
+  if (links.paper && links.paper !== '#') {
+    linkParts.push(`<a href="${links.paper}" target="_blank" rel="noopener" class="btn btn-secondary">Paper</a>`);
+  }
+  const linksHTML = linkParts.join('');
 
-  // Build architecture section
+  /* facts ---------------------------------------------------------------- */
+  const facts = [
+    ['Type', meta.type],
+    ['Completion', COMPLETION],
+    ['Deployment', deploymentOf(project)],
+    ['Code', code.href ? `<a href="${code.href}" target="_blank" rel="noopener">${code.label}</a>` : code.label],
+    ['Validation', meta.validation],
+  ];
+  const factsHTML = facts.map(([label, value]) => `
+        <div class="fact">
+          <dt>${escapeXml(label)}</dt>
+          <dd>${escapeXml(label) === 'Code' ? value : escapeXml(value)}</dd>
+        </div>`).join('');
+
+  /* architecture --------------------------------------------------------- */
   let architectureHTML = '';
-  if (project.architecture && project.architecture.components) {
+  if (!isRecord && architecture?.components?.length) {
+    const diagram = architectureDiagram(project, architecture.components);
+    fs.writeFileSync(path.join(architectureDir, `${project.id}.svg`), diagram, 'utf8');
+
     architectureHTML = `
       <section class="content-section">
-        <h2>Technical architecture</h2>
-        <p>${project.architecture.description || ''}</p>
+        <h2>System architecture</h2>
+        <p>${architecture.description || ''}</p>
+        <figure class="arch-figure">
+          <img src="/projects/images/architecture/${project.id}.svg"
+            alt="Component map for ${escapeXml(project.title)}: ${escapeXml(architecture.components.map((c) => c.name).join(', '))}"
+            width="1000" height="${132 + Math.min(architecture.components.length, 5) * 124 + 24}" loading="lazy" decoding="async">
+          <figcaption>Component map derived from the documented architecture.</figcaption>
+        </figure>
         <div class="architecture-grid">
-          ${project.architecture.components.map(comp => `
+          ${architecture.components.map((component) => `
             <div class="arch-component">
-              <h3>${comp.name}</h3>
-              <p>${comp.description}</p>
-            </div>
-          `).join('')}
+              <h3>${component.name}</h3>
+              <p>${component.description}</p>
+            </div>`).join('')}
         </div>
       </section>
     `;
   }
 
-  // Build methodology section
+  /* contribution --------------------------------------------------------- */
+  // Projects built with other engineers carry an explicit scope statement so
+  // the page never implies sole authorship of a shared product.
+  let contributionHTML = '';
+  if (meta.contribution) {
+    contributionHTML = `
+      <section class="content-section">
+        <h2>My contribution</h2>
+        <p>${meta.contribution}</p>
+      </section>
+    `;
+  }
+
+  /* methodology ---------------------------------------------------------- */
   let methodologyHTML = '';
-  if (project.methodology && project.methodology.length > 0) {
+  if (!isRecord && methodology?.length) {
     methodologyHTML = `
       <section class="content-section">
-        <h2>Methodology</h2>
+        <h2>Implementation methodology</h2>
         <ol class="methodology-steps">
-          ${project.methodology.map(step => `<li>${step}</li>`).join('')}
+          ${methodology.map((step) => `<li>${step}</li>`).join('')}
         </ol>
       </section>
     `;
   }
 
-  // Build metrics section
-  let metricsHTML = '';
-  if (project.results && project.results.metrics) {
-    metricsHTML = `
-      <div class="metrics-grid">
-        ${project.results.metrics.map(metric => `
-          <div class="metric-card">
-            <span class="metric-value">${metric.value}</span>
-            <span class="metric-label">${metric.label}</span>
-            ${metric.description ? `<span class="metric-description">${metric.description}</span>` : ''}
-          </div>
-        `).join('')}
-      </div>
+  /* delivered functionality --------------------------------------------- */
+  let deliveredHTML = '';
+  if (!isRecord && impact.length) {
+    deliveredHTML = `
+      <section class="content-section">
+        <h2>Delivered functionality</h2>
+        <ul class="impact-list">
+          ${impact.map((item) => `<li>${item}</li>`).join('')}
+        </ul>
+      </section>
     `;
   }
 
-  // Build impact list
-  let impactHTML = '';
-  if (project.results && project.results.impact) {
-    impactHTML = project.results.impact.map(item => `<li>${item}</li>`).join('');
+  /* results -------------------------------------------------------------- */
+  let metricsHTML = '';
+  if (metrics.length) {
+    metricsHTML = `
+        <div class="metrics-grid">
+          ${metrics.map((metric) => `
+            <div class="metric-card">
+              <span class="metric-value">${metric.value}</span>
+              <span class="metric-label">${metric.label}</span>
+              ${metric.description ? `<span class="metric-description">${metric.description}</span>` : ''}
+            </div>`).join('')}
+        </div>`;
   }
 
-  // Build challenges section
+  const resultsHTML = isRecord ? '' : `
+      <section class="content-section">
+        <h2>Results and validation</h2>
+        <p class="evidence-note">${escapeXml(evidenceNote(project))}</p>
+        ${metricsHTML}
+      </section>
+  `;
+
+  /* challenges ----------------------------------------------------------- */
   let challengesHTML = '';
-  if (project.challenges && project.challenges.length > 0) {
+  if (!isRecord && challenges?.length) {
     challengesHTML = `
       <section class="content-section">
-        <h2>Challenges &amp; solutions</h2>
+        <h2>Engineering challenges</h2>
         <div class="challenges-grid">
-          ${project.challenges.map(ch => `
+          ${challenges.map((item) => `
             <div class="challenge-item">
-              <h3>${ch.challenge}</h3>
-              <p class="solution">${ch.solution}</p>
-            </div>
-          `).join('')}
+              <h3>${item.challenge}</h3>
+              <p class="solution">${item.solution}</p>
+            </div>`).join('')}
         </div>
       </section>
     `;
   }
 
-  // Build code section
+  /* code ----------------------------------------------------------------- */
   let codeHTML = '';
-  if (project.codeSnippets && project.codeSnippets.length > 0) {
+  if (project.codeSnippets?.length) {
     codeHTML = `
       <section class="content-section">
         <h2>Key implementation</h2>
-        ${project.codeSnippets.map(snippet => `
+        ${project.codeSnippets.map((snippet) => `
           <div class="code-section">
             <h3>${snippet.title}</h3>
             <pre><code>${escapeHtml(snippet.code)}</code></pre>
-          </div>
-        `).join('')}
+          </div>`).join('')}
       </section>
     `;
   }
 
-  // Build image gallery section. The generated cover is always first, and
-  // only repository images that actually exist are included.
+  /* gallery -------------------------------------------------------------- */
   const coverImage = `/projects/images/covers/${project.id}.svg`;
   const galleryImages = [
     coverImage,
     ...(project.images || [])
       .map(normalizeImagePath)
-      .filter((img) => img !== coverImage && imageFileExists(img))
+      .filter((img) => img !== coverImage && imageFileExists(img)),
   ];
 
-  const imageGalleryHTML = `
+  const imageGalleryHTML = isRecord ? '' : `
       <section class="content-section">
         <h2>Project gallery</h2>
         <div class="image-gallery">
           ${galleryImages.map((img, idx) => `
             <div class="gallery-item">
-              <img src="${img}" alt="${project.title} - Image ${idx + 1}" loading="lazy">
-            </div>
-          `).join('')}
+              <img src="${img}" alt="${escapeXml(project.title)} — image ${idx + 1}" width="1200" height="750" loading="lazy" decoding="async">
+            </div>`).join('')}
         </div>
       </section>
     `;
 
-  // Build tech stack
-  const techStackHTML = project.tech.map(tech => `<span class="tech-badge">${tech}</span>`).join('');
+  const techStackHTML = (project.tech || []).map((tech) => `<span class="tech-badge">${tech}</span>`).join('');
 
-  // Build Custom SEO Head
+  /* SEO ------------------------------------------------------------------ */
   const seoTitle = `${project.title} — ${domainInfo.label} case study | Imran Khalid`;
-  const seoDesc = project.overview.replace(/"/g, '&quot;').substring(0, 160) + '...';
+  // Same claim filtering as the visible page: metadata must not assert a
+  // business outcome the page itself withholds.
+  const seoDesc = `${filterProse(project.overview).replace(/"/g, '&quot;').substring(0, 150)}…`;
   let seoKeywords = `${project.title}, ${domainInfo.label}, AI, Machine Learning, Imran Khalid`;
   if (project.tech) seoKeywords += `, ${project.tech.join(', ')}`;
 
   const seoHead = `
     <title>${seoTitle}</title>
-    <meta name="title" content="${seoTitle}">
     <meta name="description" content="${seoDesc}">
     <meta name="keywords" content="${seoKeywords}">
-    
-    <!-- Open Graph / Facebook -->
+
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://imrankhalid.me/projects/${project.id}/">
     <meta property="og:title" content="${seoTitle}">
     <meta property="og:description" content="${seoDesc}">
     <meta property="og:image" content="https://imrankhalid.me${coverImage}">
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://imrankhalid.me/projects/${project.id}/">
-    <meta property="twitter:title" content="${seoTitle}">
-    <meta property="twitter:description" content="${seoDesc}">
-    <meta property="twitter:image" content="https://imrankhalid.me${coverImage}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://imrankhalid.me/projects/${project.id}/">
+    <meta name="twitter:title" content="${seoTitle}">
+    <meta name="twitter:description" content="${seoDesc}">
+    <meta name="twitter:image" content="https://imrankhalid.me${coverImage}">
     <link rel="canonical" href="https://imrankhalid.me/projects/${project.id}/">
   `;
 
-  // Replace placeholders in template
   let html = template
     .replace('{{SEO_HEAD}}', seoHead)
     .replace(/\{\{PROJECT_TITLE\}\}/g, project.title)
-    .replace(/\{\{DOMAIN_ICON\}\}/g, domainInfo.icon)
     .replace(/\{\{DOMAIN_LABEL\}\}/g, domainInfo.label)
     .replace(/\{\{PROJECT_TAGLINE\}\}/g, project.tagline || project.overview)
-    .replace(/\{\{TIMELINE\}\}/g, project.timeline || 'N/A')
+    .replace(/\{\{TIMELINE\}\}/g, project.timeline || 'Completed')
     .replace(/\{\{TEAM\}\}/g, project.team || 'Solo Project')
-    .replace(/\{\{STATUS\}\}/g, project.status || 'Completed')
-    .replace(/\{\{PROJECT_LINKS\}\}/g, linksHTML)
+    .replace(/\{\{STATUS\}\}/g, COMPLETION)
+    .replace('{{PROJECT_LINKS}}', linksHTML)
+    .replace('{{PROJECT_FACTS}}', factsHTML)
     .replace(/\{\{PROJECT_COVER\}\}/g, coverImage)
-    .replace(/\{\{OVERVIEW\}\}/g, project.overview)
-    .replace(/\{\{PROBLEM\}\}/g, project.problem)
-    .replace(/\{\{SOLUTION\}\}/g, project.solution)
-    .replace(/\{\{IMAGE_GALLERY_SECTION\}\}/g, imageGalleryHTML)
-    .replace(/\{\{ARCHITECTURE_SECTION\}\}/g, architectureHTML)
-    .replace(/\{\{METHODOLOGY_SECTION\}\}/g, methodologyHTML)
-    .replace(/\{\{METRICS_SECTION\}\}/g, metricsHTML)
-    .replace(/\{\{IMPACT_LIST\}\}/g, impactHTML)
-    .replace(/\{\{CHALLENGES_SECTION\}\}/g, challengesHTML)
-    .replace(/\{\{CODE_SECTION\}\}/g, codeHTML)
-    .replace(/\{\{TECH_STACK\}\}/g, techStackHTML);
+    .replace('{{NARRATIVE_SECTION}}', narrativeHTML)
+    .replace('{{IMAGE_GALLERY_SECTION}}', imageGalleryHTML)
+    .replace('{{CONTRIBUTION_SECTION}}', contributionHTML)
+    .replace('{{ARCHITECTURE_SECTION}}', architectureHTML)
+    .replace('{{METHODOLOGY_SECTION}}', methodologyHTML)
+    .replace('{{DELIVERED_SECTION}}', deliveredHTML)
+    .replace('{{RESULTS_SECTION}}', resultsHTML)
+    .replace('{{CHALLENGES_SECTION}}', challengesHTML)
+    .replace('{{CODE_SECTION}}', codeHTML)
+    .replace('{{TECH_STACK}}', techStackHTML);
 
-  // Create project directory
   const projectDir = path.join(__dirname, 'projects', project.id);
-  if (!fs.existsSync(projectDir)) {
-    fs.mkdirSync(projectDir, { recursive: true });
-  }
-
-  // Write HTML file
-  const htmlPath = path.join(projectDir, 'index.html');
-  fs.writeFileSync(htmlPath, html, 'utf8');
-
-  console.log(`✓ Generated: projects/${project.id}/index.html`);
+  fs.mkdirSync(projectDir, { recursive: true });
+  fs.writeFileSync(path.join(projectDir, 'index.html'), html, 'utf8');
+  console.log(`✓ ${index + 1}/${projects.length}: ${project.title}`);
 });
 
 console.log(`\n✅ Successfully generated ${projects.length} project pages!`);
 
-// Emit a lightweight index for the home page. The full catalogue carries
-// architecture notes and code samples; shipping all of it to every visitor
-// would cost ~40 kB gzipped for a list of titles.
-const indexEntries = projects.map(({ id, title, domain, status }) => ({ id, title, domain, status }));
+/* ----------------------------------------------------------- side outputs */
+
+const indexEntries = projects.map(({ id, title, domain, status }) => {
+  const project = projects.find((p) => p.id === id);
+  return { id, title, domain, status, type: metaOf(project).type, deployment: deploymentOf(project) };
+});
+
 const indexSource = [
   '// Generated by generate-projects.js — do not edit by hand.',
   `export const domains = ${JSON.stringify(domains, null, 2)};`,
@@ -236,8 +367,6 @@ const indexSource = [
 fs.writeFileSync(path.join(__dirname, 'src', 'project-index.js'), indexSource, 'utf8');
 console.log(`✅ Wrote src/project-index.js (${indexEntries.length} entries)`);
 
-// Regenerate the sitemap from the catalogue so it can never drift out of
-// sync with the pages that actually exist.
 const sitemapEntry = (loc, priority, changefreq) => [
   '  <url>',
   `    <loc>https://imrankhalid.me${loc}</loc>`,
@@ -259,8 +388,8 @@ const sitemap = [
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemap, 'utf8');
 console.log(`✅ Wrote sitemap.xml (${projects.length + 2} urls)`);
 
-// Normalize project image paths to root-relative URLs so they work from
-// both the home page and nested project detail pages.
+/* --------------------------------------------------------------- helpers */
+
 function normalizeImagePath(img) {
   if (!img) return '';
   if (img.startsWith('/')) return img;
@@ -274,14 +403,7 @@ function imageFileExists(url) {
   return fs.existsSync(path.join(__dirname, url.slice(1)));
 }
 
-// Helper function to escape HTML
 function escapeHtml(text) {
-  const map = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#039;'
-  };
-  return text.replace(/[&<>"']/g, m => map[m]);
+  const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+  return String(text).replace(/[&<>"']/g, (m) => map[m]);
 }

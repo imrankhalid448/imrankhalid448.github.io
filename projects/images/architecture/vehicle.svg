@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 528" width="1000" height="528" role="img" aria-labelledby="dtitle ddesc">
+  <title id="dtitle">Vehicle Detection &amp; Tracking system map</title>
+  <desc id="ddesc">Architecture components documented for Vehicle Detection &amp; Tracking.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#d9a561" fill-opacity=".7"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="528" fill="#0a0b0c"/>
+  <text x="60" y="64" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="3" fill="#d9a561">SYSTEM MAP</text>
+  <text x="60" y="98" font-family="Inter Tight, Arial, sans-serif" font-size="22" fill="#d7d2c8">Vehicle Detection &amp; Tracking</text>
+  <text x="940" y="64" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2" fill="#949089">COMPLETED</text>
+  
+    <g>
+      <rect x="150" y="132" width="700" height="78" fill="#111417" stroke="#2a2f34"/>
+      <rect x="150" y="132" width="3" height="78" fill="#d9a561"/>
+      <text x="178" y="164" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" fill="#949089">01</text>
+      <text x="178" y="190" font-family="Inter Tight, Arial, sans-serif" font-size="19" fill="#f2efe9">Detector and tracker</text>
+    </g><path d="M500 216 v34" stroke="#d9a561" stroke-opacity=".55" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <g>
+      <rect x="150" y="256" width="700" height="78" fill="#111417" stroke="#2a2f34"/>
+      <rect x="150" y="256" width="3" height="78" fill="#d9a561"/>
+      <text x="178" y="288" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" fill="#949089">02</text>
+      <text x="178" y="314" font-family="Inter Tight, Arial, sans-serif" font-size="19" fill="#f2efe9">Line-crossing counter</text>
+    </g><path d="M500 340 v34" stroke="#d9a561" stroke-opacity=".55" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <g>
+      <rect x="150" y="380" width="700" height="78" fill="#111417" stroke="#2a2f34"/>
+      <rect x="150" y="380" width="3" height="78" fill="#d9a561"/>
+      <text x="178" y="412" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" fill="#949089">03</text>
+      <text x="178" y="438" font-family="Inter Tight, Arial, sans-serif" font-size="19" fill="#f2efe9">Density and heatmap output</text>
+    </g>
+</svg>

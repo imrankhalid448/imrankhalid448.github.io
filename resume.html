@@ -1,411 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Imran Khalid — Résumé | AI &amp; ML Team Lead</title>
-  <meta name="description"
-    content="Résumé of Imran Khalid, AI & ML Team Lead: production machine learning, LLM and RAG systems, computer vision, speech diarization, healthcare AI and enterprise integration." />
+  <title>Imran Khalid — Résumé | AI/ML Engineer | Generative AI, LLMs, RAG, Computer Vision &amp; MLOps</title>
+  <meta name="description" content="Résumé of Imran Khalid, AI/ML Engineer | Generative AI, LLMs, RAG, Computer Vision &amp; MLOps. AI &amp; Machine Learning Team Lead at QIntellect Technologies: production machine learning, LLM and RAG systems, computer vision, speech diarization and enterprise integration." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://imrankhalid.me/resume.html" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    media="print" onload="this.media='all'" />
+
   <style>
-    :root {
-      --ink: #0a0b0c;
-      --paper: #f2efe9;
-      --muted: #6f6a61;
-      --line: #d8d2c6;
-      --amber: #85551a;
-      --sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --serif: "Instrument Serif", Georgia, serif;
-      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    :root { --ink:#0a0b0c; --paper:#f2efe9; --muted:#6f6a61; --line:#d8d2c6; --amber:#85551a;
+      --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --serif:"Instrument Serif",Georgia,serif;
+      --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; padding:2rem 1rem 3rem; background:var(--ink); color:#14161a; font-family:var(--sans); font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+    .toolbar { max-width:860px; margin:0 auto 1.25rem; display:flex; flex-wrap:wrap; gap:.75rem 1rem; align-items:center; justify-content:space-between; color:var(--paper); font-family:var(--mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; }
+    .toolbar a { color:var(--paper); text-decoration:none; border-bottom:1px solid rgba(242,239,233,.25); }
+    .toolbar a:hover { color:#d9a561; border-bottom-color:#d9a561; }
+    .toolbar-actions { display:flex; flex-wrap:wrap; gap:.75rem; }
+    .sheet { max-width:860px; margin:0 auto; background:#fff; padding:clamp(1.5rem,4vw,3rem); box-shadow:0 24px 60px rgba(0,0,0,.35); }
+    header.resume-head { border-bottom:2px solid #14161a; padding-bottom:1rem; margin-bottom:1.25rem; }
+    h1 { font-family:var(--serif); font-weight:400; font-size:2.6rem; line-height:1; letter-spacing:-.03em; margin:0 0 .35rem; }
+    .role { font-size:1rem; font-weight:600; margin:0 0 .5rem; }
+    .contact { display:flex; flex-wrap:wrap; gap:.3rem .9rem; font-family:var(--mono); font-size:.72rem; color:var(--muted); }
+    .contact a { color:inherit; text-decoration:none; border-bottom:1px solid var(--line); display:inline-block; padding:3px 2px; }
+    h2 { font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); margin:1.6rem 0 .7rem; padding-bottom:.35rem; border-bottom:1px solid var(--line); }
+    p { margin:0 0 .55rem; }
+    .summary { font-size:.95rem; white-space:pre-line; }
+    .summary-note { font-size:.8rem; line-height:1.5; color:var(--muted); border-left:2px solid var(--line); padding-left:.7rem; margin:.2rem 0 .9rem; }
+    .job { margin-bottom:1rem; break-inside:avoid; }
+    .job-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem 1rem; align-items:baseline; }
+    .job-title { font-weight:600; font-size:.97rem; }
+    .job-org { color:var(--muted); font-size:.9rem; }
+    .job-period { font-family:var(--mono); font-size:.7rem; color:var(--muted); white-space:nowrap; }
+    ul { margin:.35rem 0 0; padding-left:1.1rem; }
+    li { margin-bottom:.25rem; font-size:.92rem; }
+    .project-row { display:grid; grid-template-columns:12rem 1fr; gap:.35rem 1rem; padding:.45rem 0; border-bottom:1px solid #eee9e0; font-size:.9rem; break-inside:avoid; }
+    .project-name { font-weight:600; }
+    .project-stack { display:block; font-family:var(--mono); font-size:.7rem; color:var(--muted); margin-top:.15rem; }
+    .skills { display:grid; gap:.4rem; font-size:.9rem; }
+    .skill-row { display:grid; grid-template-columns:9.5rem 1fr; gap:.5rem; }
+    .skill-cat { font-family:var(--mono); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding-top:.15rem; margin:0; }
+    .skill-items { margin:0; }
+    .downloads { display:grid; gap:.5rem; margin-top:.4rem; }
+    .dl { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem 1rem; padding:.55rem .7rem; border:1px solid var(--line); text-decoration:none; color:inherit; }
+    .dl:hover { border-color:var(--amber); }
+    .dl-name { font-weight:600; font-size:.9rem; }
+    .dl-meta { font-family:var(--mono); font-size:.68rem; color:var(--muted); }
+    .footnote { margin-top:1.5rem; padding-top:.75rem; border-top:1px solid var(--line); font-family:var(--mono); font-size:.66rem; color:var(--muted); }
+    .footnote a { color:inherit; }
+    @media (max-width:620px) {
+      .project-row, .skill-row { grid-template-columns:1fr; gap:.1rem; }
+      .skill-cat { padding-top:.4rem; }
     }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 2rem 1rem 3rem;
-      background: var(--ink);
-      color: #14161a;
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .toolbar {
-      max-width: 860px;
-      margin: 0 auto 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--paper);
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .toolbar a {
-      color: var(--paper);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(242, 239, 233, 0.25);
-    }
-
-    .toolbar a:hover {
-      color: #d9a561;
-      border-bottom-color: #d9a561;
-    }
-
-    .toolbar button {
-      font: inherit;
-      letter-spacing: inherit;
-      text-transform: inherit;
-      padding: 0.55rem 0.9rem;
-      background: var(--paper);
-      color: var(--ink);
-      border: 0;
-      border-radius: 2px;
-      cursor: pointer;
-    }
-
-    .sheet {
-      max-width: 860px;
-      margin: 0 auto;
-      background: #fff;
-      padding: clamp(1.5rem, 4vw, 3rem);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    }
-
-    header.resume-head {
-      border-bottom: 2px solid #14161a;
-      padding-bottom: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    h1 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: 2.6rem;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      margin: 0 0 0.35rem;
-    }
-
-    .role {
-      font-size: 1rem;
-      font-weight: 600;
-      margin: 0 0 0.5rem;
-    }
-
-    .contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.3rem 0.9rem;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .contact a {
-      color: inherit;
-      text-decoration: none;
-      border-bottom: 1px solid var(--line);
-      display: inline-block;
-      padding: 3px 2px;
-    }
-
-    h2 {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--amber);
-      margin: 1.6rem 0 0.7rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    p {
-      margin: 0 0 0.55rem;
-    }
-
-    .summary {
-      font-size: 0.95rem;
-    }
-
-    .job {
-      margin-bottom: 1rem;
-      break-inside: avoid;
-    }
-
-    .job-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.25rem 1rem;
-      align-items: baseline;
-    }
-
-    .job-title {
-      font-weight: 600;
-      font-size: 0.97rem;
-    }
-
-    .job-org {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .job-period {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    ul {
-      margin: 0.35rem 0 0;
-      padding-left: 1.1rem;
-    }
-
-    li {
-      margin-bottom: 0.25rem;
-      font-size: 0.92rem;
-    }
-
-    .project-row {
-      display: grid;
-      grid-template-columns: 11rem 1fr;
-      gap: 0.35rem 1rem;
-      padding: 0.4rem 0;
-      border-bottom: 1px solid #eee9e0;
-      font-size: 0.9rem;
-      break-inside: avoid;
-    }
-
-    .project-name {
-      font-weight: 600;
-    }
-
-    .skills {
-      display: grid;
-      gap: 0.3rem;
-      font-size: 0.9rem;
-    }
-
-    .skills div {
-      display: grid;
-      grid-template-columns: 9.5rem 1fr;
-      gap: 0.5rem;
-    }
-
-    .skills .label {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding-top: 0.15rem;
-    }
-
-    .footnote {
-      margin-top: 1.5rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 0.66rem;
-      color: var(--muted);
-    }
-
-    @media (max-width: 620px) {
-      .project-row,
-      .skills div {
-        grid-template-columns: 1fr;
-        gap: 0.1rem;
-      }
-
-      .skills .label {
-        padding-top: 0.4rem;
-      }
-    }
-
     @media print {
-      @page {
-        size: A4;
-        margin: 14mm;
-      }
-
-      body {
-        padding: 0;
-        background: #fff;
-        font-size: 10.5pt;
-      }
-
-      .toolbar {
-        display: none;
-      }
-
-      .sheet {
-        max-width: none;
-        padding: 0;
-        box-shadow: none;
-      }
-
-      h1 {
-        font-size: 24pt;
-      }
+      @page { size:A4; margin:11mm; }
+      body { padding:0; background:#fff; font-size:9.6pt; line-height:1.38; }
+      h2 { margin-top:.7rem; margin-bottom:.28rem; }
+      .job { margin-bottom:.55rem; }
+      .footnote { margin-top:.7rem; }
+      .toolbar, .downloads { display:none; }
+      .sheet { max-width:none; padding:0; box-shadow:none; }
+      h1 { font-size:24pt; }
     }
   </style>
 </head>
-
 <body>
   <div class="toolbar">
     <a href="/">← Back to portfolio</a>
-    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    <span class="toolbar-actions">
+      <a href="/resume.pdf" download>Professional CV</a>
+      <a href="/resume-ats.pdf" download>ATS résumé</a>
+      <a href="/engineering-portfolio.pdf" download>Engineering portfolio</a>
+    </span>
   </div>
 
   <main class="sheet">
     <header class="resume-head">
       <h1>Imran Khalid</h1>
-      <p class="role">AI &amp; ML Team Lead · Production ML, LLM/RAG &amp; Computer Vision</p>
+      <p class="role">AI/ML Engineer | Generative AI, LLMs, RAG, Computer Vision &amp; MLOps</p>
       <p class="contact">
-        <span>Rahim Yar Khan, Pakistan (UTC+5) · remote</span>
+        <span>AI &amp; Machine Learning Team Lead, QIntellect Technologies</span>
+        <span>Rahim Yar Khan, Punjab, Pakistan (UTC+5) · Open to relocation to Iselin, New Jersey</span>
         <a href="mailto:mimrankhalid448@gmail.com">mimrankhalid448@gmail.com</a>
         <a href="tel:+923006782867">+92 300 6782867</a>
         <a href="https://github.com/imrankhalid448">github.com/imrankhalid448</a>
         <a href="https://www.linkedin.com/in/mimran-khalid/">linkedin.com/in/mimran-khalid</a>
+        <a href="https://imrankhalid.me">imrankhalid.me</a>
       </p>
     </header>
 
     <h2>Profile</h2>
-    <p class="summary">Computer science graduate and AI &amp; ML Team Lead with hands-on delivery across machine
-      learning, deep learning, computer vision, speech processing and full-stack engineering. I design and ship
-      end-to-end systems: data pipelines, model training and evaluation, inference services, and the interfaces that
-      make them usable. Comfortable owning architecture decisions and leading a small engineering team.</p>
+    <p class="summary">Generative AI Engineer with 8 years of software development experience, including 6+ years specializing in AI/ML engineering and production deployment. Experienced in building Python-based AI applications, LLM-powered solutions, Retrieval-Augmented Generation (RAG) pipelines, prompt engineering, model fine-tuning, and vector search using LangChain and FAISS. Proven track record of deploying 40+ machine learning and deep learning models, developing production AI platforms, and implementing MLOps workflows using Docker, AWS, and CI/CD. Strong background in NLP, computer vision, speech processing, and intelligent automation. Open to relocation to Iselin, New Jersey.</p>
 
     <h2>Experience</h2>
-
+    
     <div class="job">
       <div class="job-head">
-        <span class="job-title">AI &amp; ML Team Lead <span class="job-org">— IAXON</span></span>
-        <span class="job-period">2025 — Present</span>
+        <span class="job-title">AI &amp; Machine Learning Team Lead <span class="job-org">— QIntellect Technologies, Rahim Yar Khan, Pakistan</span></span>
+        <span class="job-period">2022 – Present</span>
       </div>
-      <ul>
-        <li>Lead applied AI delivery: model architecture, training and evaluation, and deployment into production use.</li>
-        <li>Own the speech platform — Whisper transcription with Pyannote diarization — including long-audio handling
-          and speaker attribution.</li>
-        <li>Set engineering practice: repository structure, code review, reproducible training runs and CI/CD through
-          Azure DevOps.</li>
-        <li>Scope requirements with stakeholders and translate them into shipped systems rather than prototypes.</li>
-      </ul>
+      <ul class="bullets"><li>Design and develop Python-based AI applications and intelligent automation solutions for international clients.</li><li>Build LLM-powered applications integrating prompt engineering, RAG workflows, vector search, and external AI APIs.</li><li>Develop multilingual AI automation pipelines supporting Korean, Japanese, English, and other languages.</li><li>Architect and maintain QuantEye, a production AI face-recognition attendance platform with centralized management, organization-specific dashboards, and distributed client nodes.</li><li>Develop computer vision and AI monitoring solutions, including an intelligent poultry farm monitoring system for a UK client.</li><li>Deliver speech-processing and conversational AI solutions for international business applications.</li></ul>
     </div>
-
     <div class="job">
       <div class="job-head">
-        <span class="job-title">MERN Stack Developer <span class="job-org">— Czone</span></span>
-        <span class="job-period">2023 — 2024</span>
+        <span class="job-title">AI Engineer <span class="job-org">— IAXON, Rahim Yar Khan (Previous employer)</span></span>
+        <span class="job-period">2020 – 2022</span>
       </div>
-      <ul>
-        <li>Built full-stack features across MongoDB, Express, React and Node.js.</li>
-        <li>Designed REST APIs and data models, including query and indexing decisions that shaped response times.</li>
-        <li>Implemented authentication, authorisation and client state management for multi-role applications.</li>
-      </ul>
+      <ul class="bullets"><li>Designed, fine-tuned, and deployed 40+ ML/DL models, selecting architectures, tuning hyperparameters, and balancing accuracy against inference cost across computer vision, speech, and predictive analytics.</li><li>Built real-time AI inference pipelines that reduced latency by 40% and improved model performance by 15–20% through feature engineering and optimization.</li><li>Productionized AI systems with AWS DevOps CI/CD pipelines, maintaining 99.9% uptime and reducing deployment failures by 15%.</li></ul>
     </div>
-
     <div class="job">
       <div class="job-head">
-        <span class="job-title">Full-Stack Developer <span class="job-org">— Al Asra Tech</span></span>
-        <span class="job-period">2022 — 2023</span>
+        <span class="job-title">Full Stack Developer <span class="job-org">— AL ASRA TECH, Rahim Yar Khan (Previous employer)</span></span>
+        <span class="job-period">2018 – 2020</span>
       </div>
-      <ul>
-        <li>Delivered client websites across PHP, WordPress, React and hand-written HTML/CSS.</li>
-        <li>Handled on-page technical SEO and page-weight reduction for client sites.</li>
-        <li>Refactored legacy code and slow database queries in existing client codebases.</li>
-      </ul>
+      <ul class="bullets"><li>Developed and deployed 5+ responsive, database-driven web applications using modern frontend and backend technologies.</li><li>Improved website performance by 20% and achieved Google search rankings through SEO optimization.</li></ul>
     </div>
 
-    <h2>Selected projects</h2>
+    <p class="summary-note">Performance figures in the experience section are self-reported by the author. The status
+      and required evidence for each claim are recorded in the claim verification matrix in the repository docs.</p>
 
+    <h2>Projects — Generative AI &amp; Computer Vision</h2>
+    
     <div class="project-row">
-      <span class="project-name">QuantEye</span>
-      <span>Real-time attendance platform: face recognition on existing CCTV over RTSP, GPS-verified presence, HRM
-        sync. Production, QIntellect Technologies.</span>
+      <span class="project-name">Biomedical RAG Chatbot</span>
+      <span>Developed a retrieval-augmented generation system using Python, FAISS, SentenceTransformers, and Ollama. Implemented PDF-to-JSON document processing, text chunking, vector embeddings, semantic similarity search, and context-aware response generation.<span class="project-stack">Python · FAISS · SentenceTransformers · Ollama · RAG</span></span>
     </div>
     <div class="project-row">
-      <span class="project-name">Transcription &amp; diarization</span>
-      <span>Whisper + Pyannote pipeline for multi-speaker meeting audio, including long recordings and speaker
-        attribution. Production.</span>
+      <span class="project-name">TB Research Chatbot</span>
+      <span>Developed a biomedical question-answering research system integrating PubMedBERT, FAISS, and RAG architecture. Implemented domain-specific document retrieval and Urdu-language support for tuberculosis-related research information.<span class="project-stack">PubMedBERT · FAISS · RAG · Urdu NLP</span></span>
     </div>
+    <div class="project-row">
+      <span class="project-name">Restaurant AI Chatbot</span>
+      <span>Conversational assistant for restaurants.<span class="project-stack">Python · LLM API · Conversational AI</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Multilingual Content Automation</span>
+      <span>AI pipelines producing content for Korean, Japanese, and English audiences.<span class="project-stack">Python · LLM API · Multilingual AI</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Azerbaijani Transcription System</span>
+      <span>Audio transcription for a client in Baku, Azerbaijan.<span class="project-stack">Python · Speech-to-text</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">AI Transcription &amp; Speaker Diarization System</span>
+      <span>Speech-to-text with speaker separation.<span class="project-stack">Python · Whisper · Pyannote · PyTorch · Librosa · FFmpeg</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Alzheimer&#39;s Disease Detection System</span>
+      <span>Deep learning model analysing brain MRI scans to detect early signs of Alzheimer’s disease.<span class="project-stack">Python · TensorFlow · 3D CNN · Medical Imaging · Nibabel · Scikit-learn</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Kidney Disease Detection System</span>
+      <span>Deep learning model for kidney disease detection.<span class="project-stack">Deep Learning · Medical Imaging</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Vehicle Detection &amp; Tracking</span>
+      <span>Real-time detection and tracking system distinguishing between cars, buses, motorcycles, and trucks.<span class="project-stack">Python · YOLOv8 · DeepSORT · OpenCV · NumPy</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Traffic Violation Detection</span>
+      <span>Computer vision system detecting traffic violations including red-light running, speeding, and helmet violations.<span class="project-stack">Python · YOLOv8 · DeepSORT · OpenCV · PyTorch · EasyOCR</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">QuantEye AI Attendance Platform</span>
+      <span>Production face-recognition attendance platform with centralized management, organization-specific dashboards, and distributed client nodes.<span class="project-stack">Python · OpenCV · Face Recognition · Deep Learning Embeddings · FastAPI · RTSP Streaming</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">AI Poultry Farm Monitoring System</span>
+      <span>Computer vision system for monitoring poultry health and behaviour.<span class="project-stack">Python · OpenCV · Object Detection</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Age &amp; Gender Recognition</span>
+      <span>Facial analysis pipeline estimating age groups and gender from security feed snapshots.<span class="project-stack">Python · OpenCV · Keras · TensorFlow · MTCNN</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Child Voice Detection</span>
+      <span>Audio classifier detecting children&#39;s voices with 88% accuracy.<span class="project-stack">Python · TensorFlow · Librosa · Audio Signal Processing · MFCC</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Handwritten Text Recognition</span>
+      <span>OCR system for cursive and block handwriting with 85% accuracy.<span class="project-stack">Python · TensorFlow · LSTM · CTC Loss · OpenCV</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Gesture-Based Home Automation</span>
+      <span>Vision-based interface using MediaPipe hand tracking to recognize gestures and control IoT devices.<span class="project-stack">Python · MediaPipe · OpenCV · MQTT · Arduino · ESP32</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Real-Time Fire Detection</span>
+      <span>Edge-first fire detection system with sub-2-second alert generation.<span class="project-stack">Python · TensorFlow · OpenCV · Raspberry Pi · IoT · MQTT</span></span>
+    </div>
+
+    <h2>Additional documented projects</h2>
+    
     <div class="project-row">
       <span class="project-name">AS2 EDI Gateway</span>
-      <span>Node.js gateway for encrypted, signed X12 exchange: certificate lifecycle, partner profiles, MDN receipts
-        and dead-letter handling. Production.</span>
+      <span>Enterprise-grade Node.js AS2 gateway handling inbound decryption, signature verification and outbound signed X12 EDI transmission with MDN receipts, partner key management and audit-grade logging.<span class="project-stack">Node.js · Express · MongoDB · Mongoose · Redis · ioredis</span></span>
     </div>
     <div class="project-row">
-      <span class="project-name">Gemini Code Assistant</span>
-      <span>Retrieval-augmented coding assistant with AST-aware chunking and a ChromaDB vector store.</span>
+      <span class="project-name">Scrybix Release</span>
+      <span>The production-ready Scrybix release: unified transcript workflows, an admin panel, multi-language handling and synchronized frontend and backend deployments.<span class="project-stack">React · FastAPI · Python · Speech-to-Text · Speaker Diarization · AWS</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Scrybix GPU Test Harness</span>
+      <span>Standalone Python harnesses for validating Modal GPU diarization, audio uploads and timestamp accuracy before any change reaches production users.<span class="project-stack">Python · Modal · Speaker Diarization · PyTorch · Structured Logging · Test Automation</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">QIntellect Engineering Hub</span>
+      <span>The consolidated engineering workspace behind QIntellect Technologies&#39; active deliverables, spanning a unified AI CRM, distributed website deployments and a legacy AI attendance system.<span class="project-stack">React · Node.js · Full-Stack Web · cPanel Deployment · AI CRM · MySQL</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">School ERP &amp; SMS Platform</span>
+      <span>An institutional ERP and SMS communication platform that centralizes student and staff records, visualizes operational metrics, and automates parent notifications with AI-assisted message drafting.<span class="project-stack">React · Recharts · Lucide React · @google/genai · Node.js · SMS Gateway Integration</span></span>
     </div>
     <div class="project-row">
       <span class="project-name">BraTS nnU-Net</span>
-      <span>3D brain-tumour segmentation pipeline over BraTS MRI volumes with MONAI preprocessing and Dice
-        evaluation.</span>
+      <span><span class="project-stack">Python · PyTorch · nnU-Net · MONAI · SimpleITK · Nibabel</span></span>
     </div>
     <div class="project-row">
       <span class="project-name">GenFedRepKG</span>
-      <span>Research prototype combining federated learning with knowledge graphs (R-GCN + VAE) for drug-repurposing
-        candidates.</span>
+      <span>Generative AI-powered federated learning framework using knowledge graphs to identify potential drug candidates for rare metabolic disorders while preserving patient data privacy across multiple medical institutions.<span class="project-stack">Python · PyTorch · PyTorch Geometric · Graph Neural Networks · Federated Learning · Differential Privacy</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Gemini Code Assistant</span>
+      <span><span class="project-stack">Python · LangChain · Gemini Pro · ChromaDB · FastAPI · Streamlit</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">IXONE Applied ML &amp; IoT</span>
+      <span>Applied engineering track bridging machine learning with physical systems: a home automation final-year project and a linear regression housing price model.<span class="project-stack">Python · Scikit-learn · Linear Regression · Pandas · Arduino / Microcontrollers · IoT Sensors</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">Swift Sales</span>
+      <span>End-to-end ML and NLP automation system that reads natural-language product, pricing and stock questions from the company website and WhatsApp, classifies intent, and answers instantly without a human in the loop.<span class="project-stack">Python · Node.js · NLP · Intent Classification · Entity Extraction · WhatsApp Integration</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">VoiceStudio</span>
+      <span>Responsive React studio that turns a script into natural-sounding AI voiceovers, previews them instantly in the browser, and keeps the whole creator flow in one clean interface.<span class="project-stack">React · Vite · Tailwind CSS · @google/genai · Lucide React · Web Audio</span></span>
+    </div>
+    <div class="project-row">
+      <span class="project-name">ScanGuard AI</span>
+      <span>Anomaly detection and analytics platform for high-volume logistics and retail operations that surfaces missed barcode scans, ranks them by downstream risk, and gives operations teams a clear queue to resolve.<span class="project-stack">Python · FastAPI · Pandas · React · React Router · Recharts</span></span>
     </div>
 
     <h2>Technical skills</h2>
     <div class="skills">
-      <div><span class="label">AI / ML</span><span>PyTorch, TensorFlow, Keras, scikit-learn, XGBoost, OpenCV, YOLO,
-          MediaPipe, PyTorch Geometric</span></div>
-      <div><span class="label">Generative AI</span><span>Gemini, GPT-4, Ollama/Qwen, LangChain, ChromaDB, FAISS,
-          sentence-transformers</span></div>
-      <div><span class="label">Languages</span><span>Python, JavaScript/TypeScript, SQL, C++, PHP</span></div>
-      <div><span class="label">Backend</span><span>FastAPI, Flask, Django, Node.js/Express, REST, Celery, Redis</span>
-      </div>
-      <div><span class="label">Data</span><span>PostgreSQL, MySQL, SQLite, MongoDB, vector search, Pandas/NumPy</span>
-      </div>
-      <div><span class="label">Frontend</span><span>React, Vite, Tailwind CSS, Three.js/WebGL</span></div>
-      <div><span class="label">Operations</span><span>Docker, GPU training (CUDA, Modal), Azure DevOps, GitHub Actions,
-          FFmpeg</span></div>
+    <div class="skill-row">
+      <p class="skill-cat">Generative AI &amp; LLM Engineering</p>
+      <p class="skill-items">Large Language Models · Generative AI Application Development · Prompt Engineering · Retrieval-Augmented Generation · LLM Fine-Tuning · LangChain · LLM API Integration · Context Optimization · AI Agents · Agentic AI · Intelligent Automation</p>
     </div>
+    <div class="skill-row">
+      <p class="skill-cat">RAG &amp; Vector Search</p>
+      <p class="skill-items">RAG Pipeline Architecture · Semantic Search · Embeddings · FAISS · Vector Databases · Document Processing · Chunking Strategies · Similarity Search · Knowledge Retrieval Systems</p>
+    </div>
+    <div class="skill-row">
+      <p class="skill-cat">Machine Learning &amp; Deep Learning</p>
+      <p class="skill-items">Machine Learning · Deep Learning · PyTorch · TensorFlow · Scikit-learn · Model Training · Model Evaluation · Hyperparameter Optimization · Predictive Analytics · Time-Series Forecasting · Feature Engineering · Data Preprocessing</p>
+    </div>
+    <div class="skill-row">
+      <p class="skill-cat">Computer Vision</p>
+      <p class="skill-items">Object Detection · Image Classification · Image Segmentation · Face Recognition · Object Tracking · Real-Time Video Analytics · Medical Image Analysis · Spatial Intelligence · 3D Reconstruction</p>
+    </div>
+    <div class="skill-row">
+      <p class="skill-cat">NLP &amp; Speech Processing</p>
+      <p class="skill-items">Natural Language Processing · Speech Recognition · Speaker Diarization · Multilingual AI · Conversational AI · Text Classification · Audio Processing</p>
+    </div>
+    <div class="skill-row">
+      <p class="skill-cat">Programming &amp; Software Engineering</p>
+      <p class="skill-items">Python · JavaScript · TypeScript · SQL · React.js · Next.js · Node.js · FastAPI · Flask · Django · REST APIs · Backend Development · API Integration · Full-Stack Development · Database Architecture</p>
+    </div>
+    <div class="skill-row">
+      <p class="skill-cat">MLOps &amp; Cloud Infrastructure</p>
+      <p class="skill-items">AI Model Deployment · Docker · AWS · CI/CD Pipelines · GPU Computing · GPU Acceleration · Model Optimization · Production Monitoring · Model Versioning · Cloud Computing · Inference Optimization · Scalable AI Infrastructure</p>
+    </div>
+    <div class="skill-row">
+      <p class="skill-cat">Advanced Research</p>
+      <p class="skill-items">Federated Learning · Knowledge Graphs · Graph Neural Networks · Explainable AI · Biomedical AI · Quantum-Classical Computing · Privacy-Preserving Machine Learning</p>
+    </div>
+    <div class="skill-row">
+      <p class="skill-cat">Architecture &amp; Leadership</p>
+      <p class="skill-items">AI Systems Architecture · Technical Leadership · Engineering Team Management · Product Development · Software Architecture · Distributed Systems · System Integration · Testing and Quality Assurance · Technical Documentation</p>
+    </div></div>
+
+    <h2>Research &amp; innovation</h2>
+    <p><strong>IM-QUANTUM</strong> — Integrated Multi-domain Quantum-Classical Infrastructure Simulator. <em>Completed research.</em> Research on a hybrid quantum-classical infrastructure simulation platform integrating quantum protocols, classical computing, networking, orchestration, and hardware behaviour.</p><p><strong>DPTARA</strong> — Dynamic Priority Thermal-Aware Resource Allocation Algorithm. <em>Completed research.</em> Proposed an algorithm for energy-efficient computing resource management within the IM-QUANTUM research context.</p><p><strong>GenFedRepKG</strong> — A Generative Federated Learning Framework for Knowledge-Graph-Based Drug Repurposing. <em>Ongoing research.</em> Ongoing research on privacy-preserving AI for biomedical knowledge graphs, integrating generative AI and federated learning approaches to support collaborative, privacy-aware drug repurposing research.</p>
 
     <h2>Education</h2>
     <div class="job">
       <div class="job-head">
-        <span class="job-title">BSc Computer Science <span class="job-org">— The Islamia University of Bahawalpur,
-            Rahim Yar Khan Campus</span></span>
+        <span class="job-title">Bachelor of Computer Science <span class="job-org">— The Islamia University of Bahawalpur (IUB), Rahim Yar Khan Campus</span></span>
+        <span class="job-period">2022 – 2026</span>
       </div>
       <ul>
-        <li>CGPA 3.55 · A+ in Artificial Intelligence and Data Science.</li>
+        <li>Graduated · CGPA 3.63 / 4.00</li>
+        <li>A+ grade in Artificial Intelligence and Data Science courses</li>
       </ul>
+    </div>
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">FSc (Intermediate), Pre-Engineering <span class="job-org">— Oxbridge, Rahim Yar Khan</span></span>
+        <span class="job-period">February 2020 – February 2022</span>
+      </div>
     </div>
 
     <h2>Certifications</h2>
-    <ul>
-      <li>Microsoft Azure AI-900 — Azure AI Fundamentals</li>
-      <li>IBM Machine Learning with Python</li>
-      <li>AWS Cloud Technical Essentials</li>
-    </ul>
+    <ul><li>Microsoft Azure AI-900 — TEVTA</li><li>Machine Learning with Python — IBM (Coursera)</li><li>AWS Cloud Technical Essentials — Amazon Web Services (Coursera)</li><li>Generative AI: Prompt Engineering Basics — IBM (Coursera)</li><li>Generative AI: Introduction and Applications — IBM (Coursera)</li></ul>
 
-    <p class="footnote">Full case studies, architecture notes and code samples: https://imrankhalid.me/#work</p>
+    <h2>Professional documents</h2>
+    <div class="downloads">
+    <a class="dl" href="/resume.pdf" download>
+      <span class="dl-name">Comprehensive Professional CV</span>
+      <span class="dl-meta">A4 · multi-page · full record</span>
+    </a>
+    <a class="dl" href="/resume-ats.pdf" download>
+      <span class="dl-name">International ATS Résumé</span>
+      <span class="dl-meta">A4 · 2 pages · applicant tracking systems</span>
+    </a>
+    <a class="dl" href="/engineering-portfolio.pdf" download>
+      <span class="dl-name">Complete Engineering Portfolio</span>
+      <span class="dl-meta">A4 · 19 pages · project dossier</span>
+    </a></div>
+
+    <p class="footnote">Full case studies, architecture notes and project classifications: <a href="https://imrankhalid.me/#work">imrankhalid.me/#work</a>. Figures requiring supporting evidence are recorded in the verification report rather than asserted here.</p>
   </main>
 </body>
-
 </html>

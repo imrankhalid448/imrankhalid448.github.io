@@ -115,6 +115,8 @@ projects.forEach((project) => {
   const label = esc(domain.label);
   const labelUpper = esc(domain.label.toUpperCase());
   const shortTitle = project.title.length > 22 ? project.title.slice(0, 21) + '…' : project.title;
+  // Summary records are not case studies. The cover must not claim otherwise.
+  const kindLabel = project.record ? 'SUMMARY RECORD' : 'CASE STUDY';
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
   <title id="title">${title} — ${label}</title>
@@ -155,7 +157,7 @@ projects.forEach((project) => {
   <g transform="translate(70 62)">
     <rect width="152" height="36" rx="18" fill="${accent}" fill-opacity=".06" stroke="${accent}" stroke-opacity=".4"/>
     <circle cx="20" cy="18" r="4" fill="${accent}"/>
-    <text x="34" y="23" font-family="JetBrains Mono, Inter, monospace" font-size="12" letter-spacing="2.2" fill="${accent}">CASE STUDY</text>
+    <text x="34" y="23" font-family="JetBrains Mono, Inter, monospace" font-size="12" letter-spacing="2.2" fill="${accent}">${kindLabel}</text>
   </g>
 
   <text x="70" y="470" font-family="Instrument Serif, Georgia, serif" font-size="${shortTitle.length > 17 ? 62 : 78}" font-weight="400" letter-spacing="-1" fill="#f2efe9">${esc(shortTitle)}</text>
