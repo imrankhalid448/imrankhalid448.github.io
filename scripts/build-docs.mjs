@@ -122,7 +122,7 @@ const baseStyles = `
   a { color: var(--ink); text-decoration: none; }
   h1 { font-size: 22pt; line-height: 1.05; margin: 0 0 3pt; letter-spacing: -0.02em; }
   h2 {
-    font-size: 9.2pt; text-transform: uppercase; letter-spacing: 0.13em;
+    font-size: 9.2pt; text-transform: uppercase; letter-spacing: 0.02em;
     color: var(--accent); margin: 13pt 0 5pt; padding-bottom: 2.5pt;
     border-bottom: 1px solid var(--line); break-after: avoid;
   }
@@ -149,138 +149,121 @@ const docShell = (title, styles, body) => `<!DOCTYPE html>
 <style>${baseStyles}${styles}</style></head>
 <body>${body}</body></html>`;
 
-/* ------------------------------------------------ A. comprehensive CV */
+/* ------------------------------------------------ A. three-page CV */
 
 function buildCv() {
   const e = PROFILE.education;
-  const skills = PROFILE.technicalSkills.map((group) => `
+
+  // Condensed skill view: six scannable rows instead of the nine-group
+  // taxonomy the site and portfolio use. Same skills, shorter column.
+  const skills = PROFILE.cvSkills.map((group) => `
     <div class="skill-row skip">
       <p class="skill-cat">${esc(group.category)}</p>
-      <p class="skill-items">${esc(group.items.join(' · '))}</p>
+      <p class="skill-items">${esc(group.items.join(', '))}</p>
     </div>`).join('');
 
-  const experience = PROFILE.employment.map((job) => `
+  const experience = PROFILE.employment.map((job) => {
+    const shown = job.cvBullets || job.responsibilities;
+    return `
     <div class="entry">
       <div class="entry-head">
         <div>
-          <h3>${esc(job.position)}</h3>
-          <p class="entry-org">${esc(job.employer)} — ${esc(job.location)}${job.previous ? ' (Previous employer)' : ''}</p>
+          <h3>${esc(job.position)} · <span class="org">${esc(job.employer)}</span></h3>
+          <p class="entry-org">${esc(job.location)}</p>
         </div>
         <span class="entry-period">${esc(job.period)}</span>
       </div>
-      ${job.cvRole ? `<p class="stack">Supplied CV title: ${esc(job.cvRole)}. Present designation: ${esc(job.position)}.</p>` : ''}
-      ${bullets(job.responsibilities)}
-    </div>`).join('');
+      ${bullets(shown)}
+    </div>`;
+  }).join('');
 
-  const cvProjects = cvProjectEntries.map((project) => `
-    <div class="proj skip">
-      <div class="proj-head">
-        <h3>${esc(project.title)}</h3>
-        <span class="tag">${esc(project.status.replace(/^Completed — /, ''))}</span>
-      </div>
-      ${project.subtitle ? `<p class="entry-org">${esc(project.subtitle)}</p>` : ''}
-      <p>${esc(project.description)}</p>
-      <p class="stack">${esc(project.stack)}</p>
-    </div>`).join('');
+  // Every CV project, grouped by the domain the author filed it under, rendered
+  // as a real entry: title, one-line scope, stack and the supplied description.
+  const projectGroups = [];
+  for (const entry of cvProjectEntries) {
+    let group = projectGroups.find((g) => g.title === entry.group);
+    if (!group) {
+      group = { title: entry.group, items: [] };
+      projectGroups.push(group);
+    }
+    group.items.push(entry);
+  }
 
-  const highlights = highlightEntries.map((project) => `
-    <div class="proj skip">
-      <div class="proj-head">
-        <h3>${esc(project.title)}</h3>
-        <span class="tag">${esc(project.status.replace(/^Completed — /, ''))}</span>
-      </div>
-      <p>${esc(project.description)}</p>
-      <p class="stack">${esc(project.stack)}</p>
-    </div>`).join('');
+  const featured = projectGroups.map((group) => `
+    <p class="proj-group">${esc(group.title)}</p>
+    ${group.items.map((project) => `
+      <div class="proj-item skip">
+        <p class="proj-title">${esc(project.title)}${project.subtitle ? ` <span class="proj-sub">— ${esc(project.subtitle)}</span>` : ''}</p>
+        <p class="proj-desc">${esc(project.description)}</p>
+        <p class="proj-stack">${esc(project.stack)}</p>
+      </div>`).join('')}`).join('');
 
-  const research = PROFILE.research.map((item) => `
-    <div class="entry">
-      <div class="entry-head">
-        <h3>${esc(item.title)} — ${esc(item.subtitle)}</h3>
-        <span class="entry-period">${esc(item.status)}</span>
-      </div>
-      <p>${esc(item.description)}</p>
-      <p class="stack">Focus: ${esc(item.explored.join(', '))}</p>
-      <p class="stack">Limitations: ${esc(item.limitations)}</p>
-    </div>`).join('');
+  const alsoDelivered = highlightEntries.map((p) => esc(p.title)).join(' · ');
 
-  const certs = PROFILE.certifications
-    .map((c) => `<li>${esc(c.name)} — ${esc(c.issuer)}${c.detail ? `. ${esc(c.detail)}` : ''}</li>`)
+  const research = PROFILE.research
+    .map((item) => `<p class="compact"><strong>${esc(item.title)}</strong> — ${esc(item.subtitle)} · ${esc(item.status)}. Focus: ${esc(item.explored.join(', '))}.</p>`)
     .join('');
 
-  return docShell('Imran Khalid — Curriculum Vitae', `
-    @page { size: A4; margin: 13mm 14mm; }
-    .skill-row { display: grid; grid-template-columns: 47mm 1fr; gap: 4pt; margin-bottom: 3pt; break-inside: avoid; }
-    .skill-cat { font-size: 8.4pt; font-weight: 600; margin: 0; }
-    .skill-items { font-size: 8.6pt; margin: 0; color: #2a2e34; }
-    .proj { margin-bottom: 6pt; }
-    .proj-head { display: flex; justify-content: space-between; gap: 10pt; align-items: baseline; }
-    .proj h3 { font-size: 9.8pt; }
+  const certs = PROFILE.certifications
+    .map((c) => `${esc(c.name)} (${esc(c.issuer)})`)
+    .join(' · ');
+
+  return docShell('Imran Khalid - Curriculum Vitae', `
+    @page { size: A4; margin: 11mm 14mm; }
+    body { font-size: 9.5pt; line-height: 1.4; }
+    h1 { font-size: 19pt; }
+    h2 { margin: 8pt 0 4pt; font-size: 8.7pt; }
+    h3 { font-size: 9.9pt; }
+    .org { font-weight: 500; color: var(--muted); }
+    .entry { margin-bottom: 5.5pt; }
+    .entry-org { margin: 0; font-size: 8.4pt; }
+    .bullets li { margin-bottom: 1pt; }
+    .skills-block { break-inside: avoid; }
+    .skill-row { display: grid; grid-template-columns: 40mm 1fr; gap: 4pt; margin-bottom: 1.5pt; break-inside: avoid; }
+    .skill-cat { font-size: 8.2pt; font-weight: 600; margin: 0; }
+    .skill-items { font-size: 8.2pt; margin: 0; color: #2a2e34; }
+    .proj-group { font-size: 8.3pt; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin: 7pt 0 2.5pt; break-after: avoid; }
+    .proj-item { margin-bottom: 5.5pt; }
+    .proj-title { font-size: 9.7pt; font-weight: 600; margin: 0; }
+    .proj-sub { font-weight: 400; color: var(--muted); }
+    .proj-desc { margin: 1pt 0 1pt; }
+    .proj-stack { font-size: 8.2pt; color: var(--muted); margin: 0; }
+    .also { font-size: 8.3pt; margin: 6pt 0 0; color: #2a2e34; break-inside: avoid; }
+    .compact { font-size: 8.4pt; margin: 0 0 2pt; }
+    .footnote-note { font-size: 7.3pt; color: var(--muted); margin: 4pt 0 0; border-top: 1px solid var(--line); padding-top: 2.5pt; break-inside: avoid; }
   `, `
     <header class="rule">
       <h1>${esc(PROFILE.name)}</h1>
       <p class="headline">${esc(PROFILE.professionalHeadline)}</p>
-      <p class="contact">${esc(contactLine())}</p>
-      <p class="contact">${esc(PROFILE.contact.relocationNote)} | Portfolio <a href="${PROFILE.contact.website}">${esc(PROFILE.contact.websiteLabel)}</a></p>
+      <p class="contact">${esc(PROFILE.contact.location)}  |  ${esc(PROFILE.contact.displayPhone)}  |  <a href="mailto:${PROFILE.contact.email}">${esc(PROFILE.contact.email)}</a></p>
+      <p class="contact"><a href="${PROFILE.contact.website}">${esc(PROFILE.contact.websiteLabel)}</a>  |  <a href="${PROFILE.contact.github}">${esc(PROFILE.contact.githubLabel)}</a>  |  <a href="${PROFILE.contact.linkedin}">${esc(PROFILE.contact.linkedinLabel)}</a>  |  ${esc(PROFILE.contact.relocationNote)}</p>
     </header>
 
-    <h2>Professional summary</h2>
+    <h2>Profile</h2>
     <p>${esc(PROFILE.cvSummary)}</p>
 
-    <h2>Professional experience</h2>
+    <h2>Experience</h2>
     ${experience}
 
-    <p class="stack footnote-note">Performance figures in this section (latency, uptime, deployment-failure and model-count
-      numbers) are self-reported by the author. Every claim, its status and the evidence that would settle it are
-      recorded in docs/CLAIM_VERIFICATION_MATRIX.md.</p>
+    <h2>Selected projects</h2>
+    ${featured}
+    <p class="also"><strong>Also delivered:</strong> ${alsoDelivered}</p>
 
     <h2>Technical skills</h2>
-    ${skills}
-
-    <h2>Selected projects — Generative AI &amp; Computer Vision</h2>
-    ${cvProjects}
-
-    <h2>Additional documented engineering projects</h2>
-    ${highlights}
-
-    <h2>Research &amp; innovation</h2>
-    ${research}
+    <div class="skills-block">${skills}</div>
 
     <h2>Education</h2>
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>${esc(e.degree)}</h3>
-          <p class="entry-org">${esc(e.university)}, ${esc(e.campus)}</p>
-        </div>
-        <span class="entry-period">${esc(e.period)}</span>
-      </div>
-      <ul class="bullets">
-        <li>${esc(e.status)} · CGPA ${esc(e.cgpa)}</li>
-        <li>${esc(e.achievement)}</li>
-      </ul>
-    </div>
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>${esc(PROFILE.fsc.degree)}</h3>
-          <p class="entry-org">${esc(PROFILE.fsc.institution)}</p>
-        </div>
-        <span class="entry-period">${esc(PROFILE.fsc.period)}</span>
-      </div>
-    </div>
+    <p class="compact"><strong>${esc(e.degree)}</strong> — ${esc(e.university)}, ${esc(e.campus)} · ${esc(e.period)} · ${esc(e.status)}, CGPA ${esc(e.cgpa)} · ${esc(e.achievement)}</p>
+    <p class="compact">${esc(PROFILE.fsc.degree)} — ${esc(PROFILE.fsc.institution)} · ${esc(PROFILE.fsc.period)}</p>
 
     <h2>Certifications</h2>
-    <ul class="bullets">${certs}</ul>
+    <p class="compact">${certs}</p>
 
-    <h2>Professional links</h2>
-    <p class="stack">
-      Portfolio <a href="${PROFILE.contact.website}">${esc(PROFILE.contact.websiteLabel)}</a> ·
-      GitHub <a href="${PROFILE.contact.github}">${esc(PROFILE.contact.githubLabel)}</a> ·
-      LinkedIn <a href="${PROFILE.contact.linkedin}">${esc(PROFILE.contact.linkedinLabel)}</a> ·
-      Email <a href="mailto:${PROFILE.contact.email}">${esc(PROFILE.contact.email)}</a>
-    </p>
-    <p class="stack">Portfolio case studies: <a href="https://imrankhalid.me/#work">imrankhalid.me/#work</a>. Metrics that require supporting evidence are recorded in the site verification report rather than asserted here.</p>
+    <h2>Research</h2>
+    ${research}
+    <p class="also">No publication, peer review or clinical validation is claimed for any research entry.</p>
+
+    <p class="footnote-note">Performance and scale figures in this CV (latency, uptime, deployment-failure and model-count numbers) are self-reported by the author. Every claim, its status and the evidence that would settle it are recorded in docs/CLAIM_VERIFICATION_MATRIX.md. Full case studies: <a href="https://imrankhalid.me/#work">imrankhalid.me/#work</a>.</p>
   `);
 }
 
@@ -312,7 +295,7 @@ function buildAts() {
 
   const certs = PROFILE.certifications.map((c) => `<li>${esc(c.name)} — ${esc(c.issuer)}</li>`).join('');
 
-  return docShell('Imran Khalid — Résumé (ATS)', `
+  return docShell('Imran Khalid - Resume (ATS)', `
     @page { size: A4; margin: 12mm 13mm; }
     .skill { font-size: 8.6pt; margin: 0 0 2pt; }
     .job { font-weight: 600; font-size: 9.4pt; margin: 0 0 2pt; }
@@ -459,7 +442,7 @@ function buildPortfolio() {
       </div>
     </section>`;
 
-  return docShell('Imran Khalid — Engineering Portfolio', `
+  return docShell('Imran Khalid - Engineering Portfolio', `
     @page { size: A4; margin: 14mm 15mm; }
     .cover { break-after: page; }
     .cover-kicker { font-size: 8pt; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 10pt; }
@@ -608,7 +591,6 @@ function buildResumePage() {
     <span class="toolbar-actions">
       <a href="/resume.pdf" download>Professional CV</a>
       <a href="/resume-ats.pdf" download>ATS résumé</a>
-      <a href="/engineering-portfolio.pdf" download>Engineering portfolio</a>
     </span>
   </div>
 

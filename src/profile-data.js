@@ -29,9 +29,10 @@ export const PROFILE = {
   currentEmployer: 'QIntellect Technologies',
   currentPeriod: '2022 – Present',
 
-  // Authoritative CV summary, supplied by the author.
+  // Authoritative CV summary. Kept to four lines so the CV opens with a
+  // scannable profile rather than a paragraph.
   cvSummary:
-    'Generative AI Engineer with 8 years of software development experience, including 6+ years specializing in AI/ML engineering and production deployment. Experienced in building Python-based AI applications, LLM-powered solutions, Retrieval-Augmented Generation (RAG) pipelines, prompt engineering, model fine-tuning, and vector search using LangChain and FAISS. Proven track record of deploying 40+ machine learning and deep learning models, developing production AI platforms, and implementing MLOps workflows using Docker, AWS, and CI/CD. Strong background in NLP, computer vision, speech processing, and intelligent automation. Open to relocation to Iselin, New Jersey.',
+    'AI/ML Engineer and team lead with 8 years in software development, including 6+ years building and deploying AI/ML systems in production. Specialises in Generative AI, LLM applications and RAG pipelines, computer vision and speech processing, working in Python with LangChain, FAISS, PyTorch, Docker, AWS and CI/CD. Currently leads applied AI delivery at QIntellect Technologies. Open to relocation to Iselin, New Jersey.',
 
   // Website introduction: same substance, broader AI/ML Engineer framing.
   professionalSummary:
@@ -109,6 +110,35 @@ export const PROFILE = {
       issuer: 'IBM (Coursera)',
       detail: 'Generative AI concepts, use cases and limitations',
       verification: null,
+    },
+  ],
+
+  // Condensed CV view of technicalSkills: six scannable rows.
+  // The full taxonomy above stays authoritative for the site and portfolio.
+  cvSkills: [
+    {
+      category: 'Generative AI & LLMs',
+      items: ['large language models (LLMs)', 'RAG', 'prompt engineering', 'LLM fine-tuning', 'LangChain', 'AI agents', 'LLM API integration'],
+    },
+    {
+      category: 'Retrieval & Vector Search',
+      items: ['FAISS', 'embeddings', 'semantic search', 'vector databases', 'chunking', 'document processing'],
+    },
+    {
+      category: 'ML & Computer Vision',
+      items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'feature engineering', 'object detection', 'segmentation', 'face recognition', 'medical imaging', 'time-series forecasting'],
+    },
+    {
+      category: 'NLP & Speech',
+      items: ['speech recognition', 'speaker diarization', 'multilingual NLP', 'conversational AI', 'audio processing'],
+    },
+    {
+      category: 'Engineering & MLOps',
+      items: ['Python', 'FastAPI', 'Flask', 'Django', 'REST APIs', 'React', 'Node.js', 'SQL', 'Git', 'Docker', 'AWS', 'Azure AI Fundamentals', 'CI/CD', 'data pipelines', 'model deployment', 'GPU inference', 'model optimization'],
+    },
+    {
+      category: 'Leadership',
+      items: ['AI systems architecture', 'team leadership', 'technical documentation', 'QA'],
     },
   ],
 
@@ -254,7 +284,9 @@ export const PROFILE = {
   ],
 
   // Employment history. Titles and responsibilities are the author's supplied
-  // record; only the headline/position wording was corrected.
+  // record; only the headline/position wording was corrected. `cvBullets` is
+  // the CV view of the same responsibilities — nothing is added or upgraded,
+  // the weaker duplicates are merged so the CV reads tightly.
   employment: [
     {
       position: 'AI & Machine Learning Team Lead',
@@ -263,6 +295,13 @@ export const PROFILE = {
       location: 'Rahim Yar Khan, Pakistan',
       period: '2022 – Present',
       current: true,
+      cvBullets: [
+        'Lead applied AI delivery end to end — architecture, implementation and release of production AI systems for international clients.',
+        'Design Python-based AI applications and intelligent automation solutions, taking each from requirements through deployment and client handover.',
+        'Build LLM applications and RAG pipelines with prompt engineering, embeddings, FAISS vector search and external AI APIs; develop multilingual automation for Korean, Japanese and English.',
+        'Own QuantEye, a production face-recognition attendance platform with centralised management, organisation dashboards and distributed client nodes.',
+        'Deliver computer-vision monitoring for a UK poultry client and speech and conversational AI systems for international business use.',
+      ],
       summary:
         'Leads applied AI delivery — architecture, implementation and release of production AI systems for international clients.',
       responsibilities: [
@@ -280,6 +319,10 @@ export const PROFILE = {
       location: 'Rahim Yar Khan',
       period: '2020 – 2022',
       previous: true,
+      cvBullets: [
+        'Designed, fine-tuned and deployed 40+ ML/DL models across computer vision, speech and predictive analytics, balancing accuracy against inference cost.',
+        'Built real-time inference pipelines with 40% lower latency and 15–20% performance gains, productionised with AWS CI/CD at 99.9% uptime and 15% fewer deployment failures.',
+      ],
       responsibilities: [
         'Designed, fine-tuned, and deployed 40+ ML/DL models, selecting architectures, tuning hyperparameters, and balancing accuracy against inference cost across computer vision, speech, and predictive analytics.',
         'Built real-time AI inference pipelines that reduced latency by 40% and improved model performance by 15–20% through feature engineering and optimization.',
@@ -292,6 +335,9 @@ export const PROFILE = {
       location: 'Rahim Yar Khan',
       period: '2018 – 2020',
       previous: true,
+      cvBullets: [
+        'Delivered 5+ database-driven web applications, improving page performance by 20% and search visibility through SEO.',
+      ],
       responsibilities: [
         'Developed and deployed 5+ responsive, database-driven web applications using modern frontend and backend technologies.',
         'Improved website performance by 20% and achieved Google search rankings through SEO optimization.',
@@ -548,10 +594,10 @@ export const documents = [
   {
     id: 'cv',
     file: '/resume.pdf',
-    name: 'Comprehensive Professional CV',
+    name: 'Professional CV',
     purpose:
-      'The primary CV. Full employment history, complete technical skills, every project listed in the CV plus the strongest documented engineering work, research, education and certifications.',
-    meta: 'A4 · multi-page · full record',
+      'The primary CV: profile, employment history, every listed project with its stack and scope, technical skills, education, certifications and research across three pages.',
+    meta: 'A4 · 3 pages · selectable text and links',
   },
   {
     id: 'ats',
@@ -560,13 +606,5 @@ export const documents = [
     purpose:
       'Single-column, parser-friendly résumé targeted at AI/ML, AI, Generative AI, LLM, RAG, Computer Vision and MLOps roles. Keyword-dense and short by design.',
     meta: 'A4 · 2 pages · applicant tracking systems',
-  },
-  {
-    id: 'portfolio',
-    file: '/engineering-portfolio.pdf',
-    name: 'Complete Engineering Portfolio',
-    purpose:
-      'All 48 documented projects organised by technical domain, each with overview, contribution, stack, architecture and accurate completion/deployment status, plus the CV-only project record.',
-    meta: 'A4 · 19 pages · project dossier',
   },
 ];
