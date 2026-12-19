@@ -169,9 +169,9 @@ function buildCv() {
       <div class="entry-head">
         <div>
           <h3>${esc(job.position)} · <span class="org">${esc(job.employer)}</span></h3>
-          <p class="entry-org">${esc(job.location)}</p>
+          <p class="entry-org">${esc(job.location)}${job.employmentType ? ` · ${esc(job.employmentType)}` : ''}</p>
         </div>
-        <span class="entry-period">${esc(job.period)}</span>
+        <span class="entry-period">${esc(job.period)}${job.duration ? ` · ${esc(job.duration)}` : ''}</span>
       </div>
       ${bullets(shown)}
     </div>`;
@@ -281,7 +281,7 @@ function buildAts() {
 
   const experience = PROFILE.employment.map((job) => `
     <div class="entry">
-      <p class="job">${esc(job.position)} | ${esc(job.employer)} | ${esc(job.location)} | ${esc(job.period)}</p>
+      <p class="job">${esc(job.position)} | ${esc(job.employer)} | ${esc(job.location)} | ${esc(job.period)}${job.duration ? ` (${esc(job.duration)})` : ''}</p>
       ${bullets(job.responsibilities)}
     </div>`).join('');
 
@@ -493,7 +493,7 @@ function buildResumePage() {
     <div class="job">
       <div class="job-head">
         <span class="job-title">${esc(job.position)} <span class="job-org">— ${esc(job.employer)}, ${esc(job.location)}${job.previous ? ' (Previous employer)' : ''}</span></span>
-        <span class="job-period">${esc(job.period)}</span>
+        <span class="job-period">${esc(job.period)}${job.duration ? ` · ${esc(job.duration)}` : ''}</span>
       </div>
       ${bullets(job.responsibilities)}
     </div>`).join('');

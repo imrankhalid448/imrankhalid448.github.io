@@ -148,9 +148,9 @@ const factRows = [
   ['Professional headline', PROFILE.professionalHeadline, 'Supplied by the author', 'Authoritative'],
   ['Current employer', PROFILE.currentEmployer, 'Supplied by the author', 'Employment letter or payslip, if challenged'],
   ['Current position', PROFILE.currentPosition, 'Supplied by the author', 'Employment letter or LinkedIn confirmation'],
-  ['Employment tenure', '2022 – Present', 'Supplied by the author', 'Employment letter'],
-  ['Previous employer (1)', 'IAXON, Rahim Yar Khan, 2020–2022', 'Supplied by the author', 'Experience letter'],
-  ['Previous employer (2)', 'AL ASRA TECH, Rahim Yar Khan, 2018–2020', 'Supplied by the author', 'Experience letter'],
+  ['Employment tenure', 'QIntellect Technologies, Feb 2025–Present', 'Supplied by the author', 'Employment letter'],
+  ['Previous employer (1)', 'IAXON, Rahim Yar Khan, Dec 2022–Feb 2025', 'Supplied by the author', 'Experience letter'],
+  ['Previous employer (2)', 'Alasrah Tech, Rahim Yar Khan, Aug 2022–Nov 2023', 'Supplied by the author', 'Experience letter'],
   ['Degree', `${PROFILE.education.degree} — ${PROFILE.education.university}`, 'Supplied by the author', 'Degree certificate or transcript'],
   ['Degree period', PROFILE.education.period, 'Supplied by the author', 'Transcript'],
   ['Graduation status', PROFILE.education.status, 'Supplied by the author', 'Degree certificate'],
@@ -204,8 +204,10 @@ the list. If any can be substantiated, supply the artefact and the label can be 
 
 ## Employment overlapping education
 
-The CV states 2022–Present at QIntellect Technologies and a 2022–2026 degree at IUB, Rahim
-Yar Khan Campus. These overlap. Both dates are supplied by the author and are published as
+The CV states Feb 2025–Present at QIntellect Technologies, Dec 2022–Feb 2025 at IAXON and
+Aug 2022–Nov 2023 at Alasrah Tech, alongside a 2022–2026 degree at IUB, Rahim Yar Khan
+Campus. These periods overlap: the Alasrah Tech role overlaps iAXON, and the early part of
+QIntellect overlaps the degree. All dates are supplied by the author and are published as
 supplied; no explanation, part-time arrangement or promotion date has been invented. If a
 recruiter asks, the answer is the author's to give — the portfolio does not guess.
 

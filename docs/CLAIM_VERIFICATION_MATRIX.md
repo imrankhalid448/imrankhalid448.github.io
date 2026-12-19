@@ -20,9 +20,9 @@ would settle it.
 | Professional headline | AI/ML Engineer | Generative AI, LLMs, RAG, Computer Vision & MLOps | Supplied by the author | Authoritative | Supplied |
 | Current employer | QIntellect Technologies | Supplied by the author | Employment letter or payslip, if challenged | Supplied |
 | Current position | AI & Machine Learning Team Lead | Supplied by the author | Employment letter or LinkedIn confirmation | Supplied |
-| Employment tenure | 2022 – Present | Supplied by the author | Employment letter | Supplied |
-| Previous employer (1) | IAXON, Rahim Yar Khan, 2020–2022 | Supplied by the author | Experience letter | Supplied |
-| Previous employer (2) | AL ASRA TECH, Rahim Yar Khan, 2018–2020 | Supplied by the author | Experience letter | Supplied |
+| Employment tenure | QIntellect Technologies, Feb 2025–Present | Supplied by the author | Employment letter | Supplied |
+| Previous employer (1) | IAXON, Rahim Yar Khan, Dec 2022–Feb 2025 | Supplied by the author | Experience letter | Supplied |
+| Previous employer (2) | Alasrah Tech, Rahim Yar Khan, Aug 2022–Nov 2023 | Supplied by the author | Experience letter | Supplied |
 | Degree | Bachelor of Computer Science — The Islamia University of Bahawalpur (IUB) | Supplied by the author | Degree certificate or transcript | Supplied |
 | Degree period | 2022 – 2026 | Supplied by the author | Transcript | Supplied |
 | Graduation status | Graduated | Supplied by the author | Degree certificate | Supplied |
@@ -44,15 +44,15 @@ would settle it.
 
 | Claim | Source | What would verify it | Status |
 | --- | --- | --- | --- |
-| 8 years of software development experience (2018–present) | Employment history supplied by the author | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 6+ years specialising in AI/ML engineering | Employment history supplied by the author | Benchmark record, monitoring export or client sign-off | Self-reported |
+| 4+ years of software development experience (Aug 2022–present) | Employment history supplied by the author | Benchmark record, monitoring export or client sign-off | Self-reported |
+| 4 years specialising in AI/ML engineering (Dec 2022–present) | Employment history supplied by the author | Benchmark record, monitoring export or client sign-off | Self-reported |
 | 40+ ML/DL models deployed at IAXON | Self-reported; no model inventory supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
 | 40% latency reduction from real-time inference pipelines | Self-reported; no benchmark record supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
 | 15–20% model performance improvement | Self-reported; no before/after evaluation supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
 | 99.9% uptime maintained | Self-reported; no monitoring export supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
 | 15% reduction in deployment failures | Self-reported; no CI/CD metrics supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 20% website performance improvement at AL ASRA TECH | Self-reported; no Lighthouse/WebPageTest record supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 5+ web applications delivered at AL ASRA TECH | Self-reported | Benchmark record, monitoring export or client sign-off | Self-reported |
+| 20% website performance improvement at Alasrah Tech | Self-reported; no Lighthouse/WebPageTest record supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
+| 5+ web applications delivered at Alasrah Tech | Self-reported | Benchmark record, monitoring export or client sign-off | Self-reported |
 | 88% child voice detection accuracy | Self-reported evaluation on the author’s own held-out split | Benchmark record, monitoring export or client sign-off | Self-reported |
 | 85% handwritten text recognition accuracy | Self-reported character accuracy on annotated samples | Benchmark record, monitoring export or client sign-off | Self-reported |
 | 93% Alzheimer's detection accuracy | Self-reported on a public MRI dataset | Benchmark record, monitoring export or client sign-off | Self-reported |
@@ -64,8 +64,10 @@ the list. If any can be substantiated, supply the artefact and the label can be 
 
 ## Employment overlapping education
 
-The CV states 2022–Present at QIntellect Technologies and a 2022–2026 degree at IUB, Rahim
-Yar Khan Campus. These overlap. Both dates are supplied by the author and are published as
+The CV states Feb 2025–Present at QIntellect Technologies, Dec 2022–Feb 2025 at IAXON and
+Aug 2022–Nov 2023 at Alasrah Tech, alongside a 2022–2026 degree at IUB, Rahim Yar Khan
+Campus. These periods overlap: the Alasrah Tech role overlaps iAXON, and the early part of
+QIntellect overlaps the degree. All dates are supplied by the author and are published as
 supplied; no explanation, part-time arrangement or promotion date has been invented. If a
 recruiter asks, the answer is the author's to give — the portfolio does not guess.
 

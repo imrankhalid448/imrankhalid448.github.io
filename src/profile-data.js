@@ -27,12 +27,12 @@ export const PROFILE = {
   // Official employment designation — deliberately distinct from the headline.
   currentPosition: 'AI & Machine Learning Team Lead',
   currentEmployer: 'QIntellect Technologies',
-  currentPeriod: '2022 – Present',
+  currentPeriod: 'Feb 2025 – Present',
 
   // Authoritative CV summary. Kept to four lines so the CV opens with a
   // scannable profile rather than a paragraph.
   cvSummary:
-    'AI/ML Engineer and team lead with 8 years in software development, including 6+ years building and deploying AI/ML systems in production. Specialises in Generative AI, LLM applications and RAG pipelines, computer vision and speech processing, working in Python with LangChain, FAISS, PyTorch, Docker, AWS and CI/CD. Currently leads applied AI delivery at QIntellect Technologies. Open to relocation to Iselin, New Jersey.',
+    'AI/ML Engineer and team lead with 4+ years in software development, including 4 years building and deploying AI/ML systems in production. Specialises in Generative AI, LLM applications and RAG pipelines, computer vision and speech processing, working in Python with LangChain, FAISS, PyTorch, Docker, AWS and CI/CD. Currently leads applied AI delivery at QIntellect Technologies. Open to relocation to Iselin, New Jersey.',
 
   // Website introduction: same substance, broader AI/ML Engineer framing.
   professionalSummary:
@@ -290,10 +290,11 @@ export const PROFILE = {
   employment: [
     {
       position: 'AI & Machine Learning Team Lead',
-      cvRole: 'Gen AI Engineer',
       employer: 'QIntellect Technologies',
+      employmentType: 'Full-time',
       location: 'Rahim Yar Khan, Pakistan',
-      period: '2022 – Present',
+      period: 'Feb 2025 – Present',
+      duration: '1 yr 11 mos',
       current: true,
       cvBullets: [
         'Lead applied AI delivery end to end — architecture, implementation and release of production AI systems for international clients.',
@@ -316,8 +317,10 @@ export const PROFILE = {
     {
       position: 'AI Engineer',
       employer: 'IAXON',
+      employmentType: 'Full-time',
       location: 'Rahim Yar Khan',
-      period: '2020 – 2022',
+      period: 'Dec 2022 – Feb 2025',
+      duration: '2 yrs 3 mos',
       previous: true,
       cvBullets: [
         'Designed, fine-tuned and deployed 40+ ML/DL models across computer vision, speech and predictive analytics, balancing accuracy against inference cost.',
@@ -330,16 +333,18 @@ export const PROFILE = {
       ],
     },
     {
-      position: 'Full Stack Developer',
-      employer: 'AL ASRA TECH',
+      position: 'Mern Stack Developer',
+      employer: 'Alasrah Tech',
+      employmentType: 'On-site',
       location: 'Rahim Yar Khan',
-      period: '2018 – 2020',
+      period: 'Aug 2022 – Nov 2023',
+      duration: '1 yr 4 mos',
       previous: true,
       cvBullets: [
         'Delivered 5+ database-driven web applications, improving page performance by 20% and search visibility through SEO.',
       ],
       responsibilities: [
-        'Developed and deployed 5+ responsive, database-driven web applications using modern frontend and backend technologies.',
+        'Developed and deployed 5+ responsive, database-driven web applications using MERN stack and modern frontend and backend technologies.',
         'Improved website performance by 20% and achieved Google search rankings through SEO optimization.',
       ],
     },
@@ -564,15 +569,15 @@ export const PROFILE = {
   // Self-reported figures. Kept in the CV because the author supplied them;
   // never upgraded into "measured" evidence anywhere else.
   verificationFlags: [
-    { claim: '8 years of software development experience (2018–present)', basis: 'Employment history supplied by the author' },
-    { claim: '6+ years specialising in AI/ML engineering', basis: 'Employment history supplied by the author' },
+    { claim: '4+ years of software development experience (Aug 2022–present)', basis: 'Employment history supplied by the author' },
+    { claim: '4 years specialising in AI/ML engineering (Dec 2022–present)', basis: 'Employment history supplied by the author' },
     { claim: '40+ ML/DL models deployed at IAXON', basis: 'Self-reported; no model inventory supplied' },
     { claim: '40% latency reduction from real-time inference pipelines', basis: 'Self-reported; no benchmark record supplied' },
     { claim: '15–20% model performance improvement', basis: 'Self-reported; no before/after evaluation supplied' },
     { claim: '99.9% uptime maintained', basis: 'Self-reported; no monitoring export supplied' },
     { claim: '15% reduction in deployment failures', basis: 'Self-reported; no CI/CD metrics supplied' },
-    { claim: '20% website performance improvement at AL ASRA TECH', basis: 'Self-reported; no Lighthouse/WebPageTest record supplied' },
-    { claim: '5+ web applications delivered at AL ASRA TECH', basis: 'Self-reported' },
+    { claim: '20% website performance improvement at Alasrah Tech', basis: 'Self-reported; no Lighthouse/WebPageTest record supplied' },
+    { claim: '5+ web applications delivered at Alasrah Tech', basis: 'Self-reported' },
     { claim: "88% child voice detection accuracy", basis: 'Self-reported evaluation on the author’s own held-out split' },
     { claim: '85% handwritten text recognition accuracy', basis: 'Self-reported character accuracy on annotated samples' },
     { claim: "93% Alzheimer's detection accuracy", basis: 'Self-reported on a public MRI dataset' },

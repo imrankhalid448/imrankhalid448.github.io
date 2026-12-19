@@ -201,6 +201,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Completion:** Completed · **Deployment:** Not publicly deployed · **Code:** Private — not publicly available
 - **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (5 steps); engineering challenges (3); evaluation metrics (4); validation basis: Gazebo/ROS simulation runs; coverage and recovery measured in simulation only
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
+- **Claims withheld from the public page:** 1 sentence(s) asserting an unsourced business outcome
 
 ### QuantEye
 

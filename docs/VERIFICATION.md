@@ -16,9 +16,9 @@ Regenerate everything with `npm run build`. Documents are built by
 | Professional headline | AI/ML Engineer \| Generative AI, LLMs, RAG, Computer Vision & MLOps | Supplied |
 | Current employer | QIntellect Technologies | Supplied |
 | Current position | AI & Machine Learning Team Lead | Supplied |
-| Supplied CV title | Gen AI Engineer | Supplied CV |
-| Previous employer | IAXON, Rahim Yar Khan (2020–2022) | Supplied |
-| Previous employer | AL ASRA TECH, Rahim Yar Khan (2018–2020) | Supplied |
+| Employment tenure | QIntellect Technologies, Full-time, Feb 2025 – Present (1 yr 11 mos) | Supplied (LinkedIn profile) |
+| Previous employer | IAXON, Rahim Yar Khan, Full-time (Dec 2022 – Feb 2025, 2 yrs 3 mos) | Supplied |
+| Previous employer | Alasrah Tech, Rahim Yar Khan, On-site (Aug 2022 – Nov 2023, 1 yr 4 mos) | Supplied |
 | Location | Rahim Yar Khan, Punjab, Pakistan | Supplied |
 | Phone | +92-300-6782867 | Supplied |
 | Email | mimrankhalid448@gmail.com | Supplied |
@@ -30,9 +30,9 @@ Regenerate everything with `npm run build`. Documents are built by
 | Academic achievement | A+ in Artificial Intelligence and Data Science courses | Supplied |
 | Relocation | Open to Iselin, New Jersey | Supplied |
 
-The current position and the supplied CV title are both preserved. No promotion date is
-invented: the CV states the supplied title, the present designation, and the 2022–Present
-tenure without asserting when one became the other.
+The employment dates are the ones on the author's LinkedIn profile. The Alasrah Tech role
+overlaps the iAXON role, and the early part of QIntellect overlaps the IUB degree. No
+explanation for the overlaps is invented; the dates are published as supplied.
 
 ## 2. Claims requiring supporting evidence
 
@@ -41,15 +41,15 @@ measured evidence, and listed here so a reviewer knows what to ask for.
 
 | Claim | Basis |
 | --- | --- |
-| 8 years of software development experience (2018–present) | Employment history supplied by the author |
-| 6+ years specialising in AI/ML engineering | Employment history supplied by the author |
+| 4+ years of software development experience (Aug 2022–present) | Employment history supplied by the author |
+| 4 years specialising in AI/ML engineering (Dec 2022–present) | Employment history supplied by the author |
 | 40+ ML/DL models deployed at IAXON | Self-reported; no model inventory supplied |
 | 40% latency reduction from real-time inference pipelines | Self-reported; no benchmark record supplied |
 | 15–20% model performance improvement | Self-reported; no before/after evaluation supplied |
 | 99.9% uptime maintained | Self-reported; no monitoring export supplied |
 | 15% reduction in deployment failures | Self-reported; no CI/CD metrics supplied |
-| 20% website performance improvement at AL ASRA TECH | Self-reported; no Lighthouse/WebPageTest record supplied |
-| 5+ web applications delivered at AL ASRA TECH | Self-reported |
+| 20% website performance improvement at Alasrah Tech | Self-reported; no Lighthouse/WebPageTest record supplied |
+| 5+ web applications delivered at Alasrah Tech | Self-reported |
 | 88% child voice detection accuracy | Self-reported evaluation on the author's own held-out split |
 | 85% handwritten text recognition accuracy | Self-reported character accuracy on annotated samples |
 | 93% Alzheimer's detection accuracy | Self-reported on a public MRI dataset |
