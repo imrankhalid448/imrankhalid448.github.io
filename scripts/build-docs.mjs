@@ -230,7 +230,6 @@ function buildCv() {
     .proj-stack { font-size: 8.2pt; color: var(--muted); margin: 0; }
     .also { font-size: 8.3pt; margin: 6pt 0 0; color: #2a2e34; break-inside: avoid; }
     .compact { font-size: 8.4pt; margin: 0 0 2pt; }
-    .footnote-note { font-size: 7.3pt; color: var(--muted); margin: 4pt 0 0; border-top: 1px solid var(--line); padding-top: 2.5pt; break-inside: avoid; }
   `, `
     <header class="rule">
       <h1>${esc(PROFILE.name)}</h1>
@@ -261,9 +260,6 @@ function buildCv() {
 
     <h2>Research</h2>
     ${research}
-    <p class="also">No publication, peer review or clinical validation is claimed for any research entry.</p>
-
-    <p class="footnote-note">Performance and scale figures in this CV (latency, uptime, deployment-failure and model-count numbers) are self-reported by the author. Every claim, its status and the evidence that would settle it are recorded in docs/CLAIM_VERIFICATION_MATRIX.md. Full case studies: <a href="https://imrankhalid.me/#work">imrankhalid.me/#work</a>.</p>
   `);
 }
 
@@ -317,9 +313,6 @@ function buildAts() {
 
     <h2>Professional Experience</h2>
     ${experience}
-
-    <p class="skill">Performance figures under Professional Experience are self-reported by the author; no
-      monitoring export or benchmark record was supplied.</p>
 
     <h2>Selected Projects</h2>
     ${keyProjects}
@@ -415,7 +408,7 @@ function buildPortfolio() {
           <p class="stack"><strong>Focus.</strong> ${esc(item.explored.join(' · '))}</p>
           <p class="stack validation"><strong>Limitations.</strong> ${esc(item.limitations)}</p>
         </article>`).join('')}
-      <p class="stack validation">No publication, peer review or clinical validation is claimed for any research entry.</p>
+
     </section>`;
 
   // Every CV project now has a page in the catalogue, so there is no separate
@@ -615,9 +608,6 @@ function buildResumePage() {
     <h2>Experience</h2>
     ${experience}
 
-    <p class="summary-note">Performance figures in the experience section are self-reported by the author. The status
-      and required evidence for each claim are recorded in the claim verification matrix in the repository docs.</p>
-
     <h2>Projects — Generative AI &amp; Computer Vision</h2>
     ${cvProjects}
 
@@ -654,7 +644,7 @@ function buildResumePage() {
     <h2>Professional documents</h2>
     <div class="downloads">${downloads}</div>
 
-    <p class="footnote">Full case studies, architecture notes and project classifications: <a href="https://imrankhalid.me/#work">imrankhalid.me/#work</a>. Figures requiring supporting evidence are recorded in the verification report rather than asserted here.</p>
+    <p class="footnote">Full case studies, architecture notes and project classifications: <a href="https://imrankhalid.me/#work">imrankhalid.me/#work</a>.</p>
   </main>
 </body>
 </html>`;
