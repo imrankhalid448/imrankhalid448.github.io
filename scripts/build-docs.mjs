@@ -189,13 +189,20 @@ function buildCv() {
     group.items.push(entry);
   }
 
+  // Same table layout as the online résumé: project name in the left cell,
+  // description and stack in the right cell, one row per project.
   const featured = projectGroups.map((group) => `
     <p class="proj-group">${esc(group.title)}</p>
     ${group.items.map((project) => `
       <div class="proj-item skip">
-        <p class="proj-title">${esc(project.title)}${project.subtitle ? ` <span class="proj-sub">— ${esc(project.subtitle)}</span>` : ''}</p>
-        <p class="proj-desc">${esc(project.description)}</p>
-        <p class="proj-stack">${esc(project.stack)}</p>
+        <div class="proj-name">
+          <p class="proj-title">${esc(project.title)}</p>
+          ${project.subtitle ? `<p class="proj-sub">${esc(project.subtitle)}</p>` : ''}
+        </div>
+        <div class="proj-body">
+          <p class="proj-desc">${esc(project.description)}</p>
+          <p class="proj-stack">${esc(project.stack)}</p>
+        </div>
       </div>`).join('')}`).join('');
 
   const alsoDelivered = highlightEntries.map((p) => esc(p.title)).join(' · ');
@@ -209,25 +216,27 @@ function buildCv() {
     .join(' · ');
 
   return docShell('Imran Khalid - Curriculum Vitae', `
-    @page { size: A4; margin: 11mm 14mm; }
-    body { font-size: 9.5pt; line-height: 1.4; }
-    h1 { font-size: 19pt; }
-    h2 { margin: 8pt 0 4pt; font-size: 8.7pt; }
-    h3 { font-size: 9.9pt; }
+    @page { size: A4; margin: 9mm 13mm; }
+    body { font-size: 9.1pt; line-height: 1.33; }
+    h1 { font-size: 18pt; }
+    h2 { margin: 6.5pt 0 3pt; font-size: 8.5pt; }
+    h3 { font-size: 9.5pt; }
+    .rule { padding-bottom: 4pt; margin-bottom: 2pt; }
     .org { font-weight: 500; color: var(--muted); }
-    .entry { margin-bottom: 5.5pt; }
-    .entry-org { margin: 0; font-size: 8.4pt; }
-    .bullets li { margin-bottom: 1pt; }
+    .entry { margin-bottom: 4.5pt; }
+    .entry-org { margin: 0; font-size: 8.1pt; }
+    .bullets li { margin-bottom: 0.5pt; }
     .skills-block { break-inside: avoid; }
-    .skill-row { display: grid; grid-template-columns: 40mm 1fr; gap: 4pt; margin-bottom: 1.5pt; break-inside: avoid; }
-    .skill-cat { font-size: 8.2pt; font-weight: 600; margin: 0; }
-    .skill-items { font-size: 8.2pt; margin: 0; color: #2a2e34; }
-    .proj-group { font-size: 8.3pt; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin: 7pt 0 2.5pt; break-after: avoid; }
-    .proj-item { margin-bottom: 5.5pt; }
-    .proj-title { font-size: 9.7pt; font-weight: 600; margin: 0; }
-    .proj-sub { font-weight: 400; color: var(--muted); }
-    .proj-desc { margin: 1pt 0 1pt; }
-    .proj-stack { font-size: 8.2pt; color: var(--muted); margin: 0; }
+    .skill-row { display: grid; grid-template-columns: 40mm 1fr; gap: 4pt; margin-bottom: 1pt; break-inside: avoid; }
+    .skill-cat { font-size: 8pt; font-weight: 600; margin: 0; }
+    .skill-items { font-size: 8pt; margin: 0; color: #2a2e34; }
+    .proj-group { font-size: 8.1pt; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin: 6pt 0 2pt; break-after: avoid; }
+    .proj-item { display: grid; grid-template-columns: 40mm 1fr; column-gap: 5pt; padding: 2.4pt 0; border-top: 0.6pt solid var(--line); break-inside: avoid; }
+    .proj-name { padding-right: 2pt; }
+    .proj-title { font-size: 8.9pt; font-weight: 600; line-height: 1.22; margin: 0; }
+    .proj-sub { font-size: 7.7pt; color: var(--muted); margin: 0.5pt 0 0; line-height: 1.2; }
+    .proj-desc { font-size: 8.6pt; margin: 0 0 1pt; }
+    .proj-stack { font-size: 7.6pt; color: var(--muted); margin: 0; }
     .also { font-size: 8.3pt; margin: 6pt 0 0; color: #2a2e34; break-inside: avoid; }
     .compact { font-size: 8.4pt; margin: 0 0 2pt; }
   `, `

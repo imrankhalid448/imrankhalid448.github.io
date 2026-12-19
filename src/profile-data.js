@@ -601,8 +601,8 @@ export const documents = [
     file: '/resume.pdf',
     name: 'Professional CV',
     purpose:
-      'The primary CV: profile, employment history, every listed project with its stack and scope, technical skills, education, certifications and research across three pages.',
-    meta: 'A4 · 3 pages · selectable text and links',
+      'The primary CV: profile, employment history, every listed project with its stack and scope in a table layout, technical skills, education, certifications and research across two pages.',
+    meta: 'A4 · 2 pages · selectable text and links',
   },
   {
     id: 'ats',
