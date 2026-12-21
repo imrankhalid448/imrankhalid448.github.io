@@ -771,6 +771,10 @@
 
           <div class="contact-form-wrap">
             <form id="contact-form" class="contact-form" novalidate>
+              <input type="hidden" name="_subject" value="New role inquiry from imrankhalid.me" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="text" name="_honey" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div class="field">
                 <label for="name">Your name</label>
                 <input type="text" id="name" name="name" autocomplete="name" required />
@@ -785,8 +789,8 @@
               </div>
               <button type="submit" class="btn btn-solid form-submit">Send message</button>
               <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
-              <p class="form-note">This form opens your email client with the message composed — no third-party form
-                service, no tracking.</p>
+              <p class="form-note">This form sends your message directly to my inbox. I reply to the email address
+                you enter. No tracking.</p>
             </form>
           </div>
         </div>

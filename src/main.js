@@ -144,6 +144,7 @@ const contactForm = document.getElementById('contact-form');
 
 if (contactForm) {
   const CONTACT_EMAIL = 'mimrankhalid448@gmail.com';
+  const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/mimrankhalid448@gmail.com';
   const statusEl = document.getElementById('contact-status');
   const submitBtn = contactForm.querySelector('button[type="submit"]');
 
@@ -154,7 +155,7 @@ if (contactForm) {
     if (type) statusEl.classList.add(`is-${type}`);
   };
 
-  contactForm.addEventListener('submit', (event) => {
+  contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const data = new FormData(contactForm);
@@ -176,31 +177,42 @@ if (contactForm) {
       return;
     }
 
-    const subject = `Role inquiry from ${name}`;
-    const body = `Hi Imran,\n\n${message}\n\n— ${name}\nReply to: ${email}`;
-    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
     const originalLabel = submitBtn ? submitBtn.textContent : '';
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Opening email…';
+      submitBtn.textContent = 'Sending…';
     }
+    showStatus('Sending your message…');
 
-    const link = document.createElement('a');
-    link.href = mailto;
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    showStatus('Your email client should now open with the message ready to send. Nothing opened? Use the email address above.', 'success');
-
-    window.setTimeout(() => {
+    try {
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          _replyto: email,
+          message,
+          _subject: `Role inquiry from ${name}`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: String(data.get('_honey') || ''),
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || String(result.success) !== 'true') {
+        throw new Error(result.message || `Send failed (${response.status})`);
+      }
+      contactForm.reset();
+      showStatus('Message sent. I will reply to your email within one working day.', 'success');
+    } catch (error) {
+      showStatus(`The message could not be sent. Please email me directly at ${CONTACT_EMAIL}.`, 'error');
+    } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;
       }
-    }, 900);
+    }
   });
 }
 

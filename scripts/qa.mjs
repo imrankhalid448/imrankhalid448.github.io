@@ -44,6 +44,31 @@ async function main() {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => consoleErrors.push(String(e)));
 
+  // The contact form posts to FormSubmit, which only accepts activated domains.
+  // Answer that call locally so QA stays repeatable and sends no real email.
+  await page.setRequestInterception(true);
+  page.on('request', (req) => {
+    if (req.url().startsWith('https://formsubmit.co/ajax/')) {
+      const cors = {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type, Accept',
+      };
+      if (req.method() === 'OPTIONS') {
+        req.respond({ status: 204, headers: cors, body: '' });
+      } else {
+        req.respond({
+          status: 200,
+          contentType: 'application/json',
+          headers: cors,
+          body: JSON.stringify({ success: 'true', message: 'The form was submitted successfully.' }),
+        });
+      }
+    } else {
+      req.continue();
+    }
+  });
+
   await page.goto(BASE + '/', { waitUntil: 'networkidle2', timeout: 60000 });
 
   /* ---------------------------------------------------------- viewports */
@@ -133,17 +158,17 @@ async function main() {
     form.querySelector('[name=email]').value = 'not-an-email';
     form.querySelector('[name=message]').value = 'Interested in a role.';
     form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-    await new Promise((r) => setTimeout(r, 120));
+    await new Promise((r) => setTimeout(r, 250));
     const invalidMsg = status.textContent;
     const invalidClass = status.className;
 
     form.querySelector('[name=email]').value = 'recruiter@example.com';
     form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-    await new Promise((r) => setTimeout(r, 120));
+    await new Promise((r) => setTimeout(r, 600));
     return { invalidMsg, invalidClass, validMsg: status.textContent, validClass: status.className };
   });
   check('form rejects a malformed email', /does not look complete/i.test(formChecks.invalidMsg || ''), formChecks.invalidMsg?.slice(0, 48));
-  check('form reports success state', /email client/i.test(formChecks.validMsg || ''), formChecks.validMsg?.slice(0, 48));
+  check('form reports success state', /message sent/i.test(formChecks.validMsg || ''), formChecks.validMsg?.slice(0, 48));
 
   /* ------------------------------------------------------- copy email */
   const copyResult = await page.evaluate(() => {
