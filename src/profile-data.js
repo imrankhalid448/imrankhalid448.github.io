@@ -294,7 +294,7 @@ export const PROFILE = {
       employmentType: 'Full-time',
       location: 'Rahim Yar Khan, Pakistan',
       period: 'Feb 2025 – Present',
-      duration: '1 yr 11 mos',
+      duration: '1 yr 10 mos',
       current: true,
       cvBullets: [
         'Lead end-to-end delivery of production AI systems for international clients — architecture, implementation and release.',

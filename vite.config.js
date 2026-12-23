@@ -31,6 +31,7 @@ function copyStaticAssetsPlugin() {
       copyFile(path.resolve(root, 'robots.txt'), path.resolve(dist, 'robots.txt'));
       copyFile(path.resolve(root, 'sitemap.xml'), path.resolve(dist, 'sitemap.xml'));
       copyFile(path.resolve(root, 'CNAME'), path.resolve(dist, 'CNAME'));
+      copyFile(path.resolve(root, '404.html'), path.resolve(dist, '404.html'));
     }
   };
 }

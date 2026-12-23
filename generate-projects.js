@@ -30,6 +30,36 @@ const escapeXml = (value) => String(value ?? '')
 
 const truncate = (text, max) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
 
+const escapeAttr = (value) => String(value ?? '')
+  .replace(/&/g, '&amp;')
+  .replace(/"/g, '&quot;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;');
+
+// Cut at a word boundary and add the ellipsis only when text is removed.
+const clipText = (text, max = 155) => {
+  const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  // Drop a dangling connector word ("using the…") so the clip reads cleanly.
+  const clipped = cut.slice(0, lastSpace > 60 ? lastSpace : cut.length)
+    .replace(/\s+(?:the|a|an|and|or|but|with|for|to|of|in|on|at|by|from|that|which|this|its|their|can|is|are|as|into|while|so|using)$/i, '')
+    .replace(/[\s,;:–—-]+$/, '');
+  return `${clipped}…`;
+};
+
+// Plain-text summary of a project that never asserts a withheld claim.
+// The claims audit can drop every sentence of an overview; this fills the gap
+// with facts already on the page (title, domain, technology list).
+const safeSummary = (project, domainLabel, isRecord) => {
+  const prose = filterProse(project.overview);
+  if (prose) return prose;
+  const kind = isRecord ? 'summary record' : 'case study';
+  const tech = (project.tech || []).join(', ');
+  return `${project.title} — ${domainLabel} ${kind} by Imran Khalid.${tech ? ` Built with ${tech}.` : ''}`;
+};
+
 function architectureDiagram(project, components) {
   const parts = components.slice(0, 5);
   const boxHeight = 78;
@@ -94,11 +124,13 @@ projects.forEach((project, index) => {
   // filled with plausible-sounding prose.
   const isRecord = Boolean(project.record);
 
+  const overview = escapeXml(safeSummary(project, domainInfo.label, isRecord));
+
   const narrativeHTML = isRecord
     ? `
       <section class="content-section">
         <h2>Project overview</h2>
-        <p>${filterProse(project.overview)}</p>
+        <p>${overview}</p>
         <p class="evidence-note">Summary record — this project is named in the professional CV, but no source code,
           architecture, screenshots or evaluation report was available when this page was published. The description
           above is the CV's own wording; no architecture, results or deployment claim is made beyond it.</p>
@@ -107,7 +139,7 @@ projects.forEach((project, index) => {
     : `
       <section class="content-section">
         <h2>Overview</h2>
-        <p>${filterProse(project.overview)}</p>
+        <p>${overview}</p>
       </section>
 
       <section class="content-section">
@@ -296,7 +328,36 @@ projects.forEach((project, index) => {
   const seoTitle = `${project.title} — ${domainInfo.label} case study | Imran Khalid`;
   // Same claim filtering as the visible page: metadata must not assert a
   // business outcome the page itself withholds.
-  const seoDesc = `${filterProse(project.overview).replace(/"/g, '&quot;').substring(0, 150)}…`;
+  // Never empty (the claims audit can withhold every sentence of an overview)
+  // and never cut mid-word. Kept under 155 characters for search snippets.
+  const seoDescRaw = clipText(safeSummary(project, domainInfo.label, isRecord));
+  const seoDesc = escapeAttr(seoDescRaw);
+  const socialImage = `/projects/images/og/${project.id}.jpg`;
+  const pageUrl = `https://imrankhalid.me/projects/${project.id}/`;
+  const projectLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        name: project.title,
+        description: seoDescRaw,
+        url: pageUrl,
+        image: `https://imrankhalid.me${socialImage}`,
+        author: { '@type': 'Person', name: 'Imran Khalid', url: 'https://imrankhalid.me/' },
+        keywords: [domainInfo.label, ...(project.tech || [])].join(', '),
+        isPartOf: { '@type': 'WebSite', name: 'Imran Khalid — Portfolio', url: 'https://imrankhalid.me/' },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://imrankhalid.me/' },
+          { '@type': 'ListItem', position: 2, name: 'Project index', item: 'https://imrankhalid.me/#index' },
+          { '@type': 'ListItem', position: 3, name: project.title, item: pageUrl },
+        ],
+      },
+    ],
+  };
+  const projectLdHTML = `<script type="application/ld+json">${JSON.stringify(projectLd).replace(/</g, '\\u003c')}<\/script>`;
   let seoKeywords = `${project.title}, ${domainInfo.label}, AI, Machine Learning, Imran Khalid`;
   if (project.tech) seoKeywords += `, ${project.tech.join(', ')}`;
 
@@ -309,14 +370,21 @@ projects.forEach((project, index) => {
     <meta property="og:url" content="https://imrankhalid.me/projects/${project.id}/">
     <meta property="og:title" content="${seoTitle}">
     <meta property="og:description" content="${seoDesc}">
-    <meta property="og:image" content="https://imrankhalid.me${coverImage}">
+    <meta property="og:image" content="https://imrankhalid.me${socialImage}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="${escapeAttr(project.title)} — ${escapeAttr(domainInfo.label)} case study">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://imrankhalid.me/projects/${project.id}/">
+    <meta name="twitter:url" content="${pageUrl}">
     <meta name="twitter:title" content="${seoTitle}">
     <meta name="twitter:description" content="${seoDesc}">
-    <meta name="twitter:image" content="https://imrankhalid.me${coverImage}">
-    <link rel="canonical" href="https://imrankhalid.me/projects/${project.id}/">
+    <meta name="twitter:image" content="https://imrankhalid.me${socialImage}">
+    <meta name="twitter:image:alt" content="${escapeAttr(project.title)} — ${escapeAttr(domainInfo.label)} case study">
+    <link rel="canonical" href="${pageUrl}">
+
+    ${projectLdHTML}
   `;
 
   let html = template
@@ -367,9 +435,13 @@ const indexSource = [
 fs.writeFileSync(path.join(__dirname, 'src', 'project-index.js'), indexSource, 'utf8');
 console.log(`✅ Wrote src/project-index.js (${indexEntries.length} entries)`);
 
+// Build date, ISO format. Search engines use lastmod to decide what to crawl.
+const buildDate = new Date().toISOString().slice(0, 10);
+
 const sitemapEntry = (loc, priority, changefreq) => [
   '  <url>',
   `    <loc>https://imrankhalid.me${loc}</loc>`,
+  `    <lastmod>${buildDate}</lastmod>`,
   `    <changefreq>${changefreq}</changefreq>`,
   `    <priority>${priority}</priority>`,
   '  </url>'
