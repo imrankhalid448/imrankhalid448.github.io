@@ -13,7 +13,7 @@ export const extraProjects = [
     status: "Production",
     year: "2025",
 
-    tagline: "Walk In. Get Marked. Zero-Touch AI Attendance from Live CCTV",
+    tagline: "Zero-Touch Face-Recognition Attendance from Existing CCTV",
     overview:
       "Real-time computer vision workforce attendance platform that connects to existing CCTV streams, recognizes employees the moment they walk in, verifies on-site presence with GPS, and syncs attendance straight into HRM workflows.",
 
@@ -352,7 +352,7 @@ export const extraProjects = [
     status: "Deployed",
     year: "2024",
 
-    tagline: "Catch Missed Operational Scans Before They Cost Revenue",
+    tagline: "Barcode Scan Anomaly Detection for Logistics and Retail",
     overview:
       "Anomaly detection and analytics platform for high-volume logistics and retail operations that surfaces missed barcode scans, ranks them by downstream risk, and gives operations teams a clear queue to resolve.",
 
@@ -871,7 +871,7 @@ def find_gaps(events):
     status: "Active",
     year: "2025",
 
-    tagline: "100% Local AI Career Studio for LinkedIn and Job Search",
+    tagline: "Local-First AI Career Studio for LinkedIn and Job Search",
     overview:
       "A local-first AI career agent that drafts grounded LinkedIn posts, optimizes profile positioning, scores job descriptions against a real CV, and can publish through official LinkedIn OAuth without sending personal data to a third-party tool.",
 

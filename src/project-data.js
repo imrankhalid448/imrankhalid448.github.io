@@ -213,7 +213,7 @@ const baseProjects = [
     status: "Completed",
     year: "2024",
 
-    tagline: "3D Brain Tumor Segmentation with State-of-the-Art Accuracy",
+    tagline: "3D Brain Tumour Segmentation with nnU-Net over MRI Volumes",
     overview: "Advanced nnU-Net architecture for automated brain tumor segmentation in MRI scans, achieving state-of-the-art performance on the BraTS dataset with Dice scores >0.9 across all tumor regions.",
 
     problem: "Manual brain tumor segmentation by radiologists is time-consuming (30-60 minutes per scan), subjective, and prone to inter-observer variability. Accurate delineation of tumor boundaries is critical for treatment planning, but tumor heterogeneity and unclear boundaries make automated segmentation challenging.",
@@ -355,7 +355,7 @@ const baseProjects = [
     year: "2023",
 
     tagline: "Early Detection of Alzheimer's Disease from MRI Scans",
-    overview: "Deep learning model analyzing brain MRI scans to detect early signs of Alzheimer's disease with 93% accuracy, enabling earlier intervention and treatment planning.",
+    overview: "Deep learning model that analyses brain MRI scans for early signs of Alzheimer's disease, covering slice selection, preprocessing and model evaluation.",
 
     problem: "Early diagnosis of Alzheimer's is crucial for effective management, but subtle structural changes in early stages are difficult to detect visually. Traditional diagnosis relies on cognitive tests which may miss early-stage cases.",
 
@@ -400,7 +400,7 @@ const baseProjects = [
     status: "Deployed",
     year: "2024",
 
-    tagline: "Automated Traffic Monitoring with 92% Detection Accuracy",
+    tagline: "YOLOv8 Detection for Red-Light, Speeding and Helmet Violations",
     overview: "Real-time computer vision system detecting traffic violations including red-light running, speeding, and helmet violations using YOLOv8 and custom tracking algorithms.",
 
     problem: "Manual traffic monitoring is inefficient, costly, and prone to human error. Cities need automated systems to enforce traffic rules, reduce accidents, and improve road safety at scale.",
@@ -529,7 +529,7 @@ const baseProjects = [
     year: "2023",
 
     tagline: "Real-time Fire and Smoke Detection for Industrial Safety",
-    overview: "Vision-based fire detection system identifying flames and smoke in real-time video feeds with sub-2-second alert generation for industrial safety applications.",
+    overview: "Vision-based fire detection system that identifies flames and smoke in live video feeds for industrial safety use.",
 
     problem: "Traditional smoke detectors are slow to react in large open industrial spaces and can't pinpoint fire location. Visual detection enables faster response and precise localization.",
 
@@ -644,7 +644,7 @@ const baseProjects = [
     year: "2023",
 
     tagline: "OCR System for Cursive and Block Handwriting",
-    overview: "LSTM-based OCR system transcribing handwritten notes with 85% accuracy across diverse handwriting styles.",
+    overview: "LSTM-based OCR system that transcribes handwritten notes across cursive and block handwriting styles.",
 
     problem: "Digitizing handwritten notes and forms is labor-intensive and error-prone when done manually.",
 
@@ -681,7 +681,7 @@ const baseProjects = [
     year: "2023",
 
     tagline: "Vision-Based Smart Home Control",
-    overview: "Control lights and fans via intuitive hand gestures using MediaPipe and IoT integration with 95% recognition accuracy.",
+    overview: "Control lights and fans with hand gestures, using MediaPipe hand tracking and an IoT integration layer.",
 
     problem: "Physical switches and voice control aren't always convenient or accessible for all users.",
 
@@ -898,7 +898,7 @@ Answer with code examples where appropriate. Cite your sources."""
     status: "Production",
     year: "2024",
 
-    tagline: "Multi-Speaker Meeting Transcription with 90%+ Accuracy",
+    tagline: "Whisper Transcription with Pyannote Speaker Diarization",
     overview: "Production-grade pipeline combining Whisper for transcription and Pyannote for speaker diarization, processing 1000+ hours of audio with 80% cost reduction vs manual transcription.",
 
     problem: "Transcribing multi-speaker meetings manually is time-consuming (4 hours of work per 1 hour of audio), expensive ($1.50/min), and requires specialized skills. Automated solutions often struggle with overlapping speech and speaker identification.",
@@ -1032,7 +1032,7 @@ Answer with code examples where appropriate. Cite your sources."""
     year: "2023",
 
     tagline: "Specialized Classifier for Children's Speech",
-    overview: "Audio classifier detecting children's voices with 88% accuracy for child safety monitoring applications.",
+    overview: "Audio classifier that separates children's voices from adult speech in recordings, built for child-safety monitoring use.",
 
     problem: "Standard speech models perform poorly on children's higher-pitched voices and different speech patterns.",
 
@@ -1071,8 +1071,8 @@ Answer with code examples where appropriate. Cite your sources."""
     status: "Active",
     year: "2024",
 
-    tagline: "Real-Time Sports Outcome Prediction Engine",
-    overview: "Machine learning platform predicting sports match outcomes using historical data and live statistics, achieving 15% improvement over baseline models with sub-500ms latency.",
+    tagline: "Match-Outcome Prediction from Historical and Live Statistics",
+    overview: "Machine learning platform that predicts sports match outcomes from historical data and live match statistics, with a feature pipeline and a baseline comparison.",
 
     problem: "Sports betting and analytics lack real-time, data-driven insights. Traditional prediction models don't incorporate live match dynamics and player form changes.",
 
@@ -1113,7 +1113,7 @@ Answer with code examples where appropriate. Cite your sources."""
     year: "2023",
 
     tagline: "Personalized Task Completion Predictor",
-    overview: "ML-powered planner predicting task completion times with 95% accuracy by learning from user habits and task complexity.",
+    overview: "ML-powered planner that estimates task completion times from user habits and task complexity.",
 
     problem: "Users struggle to estimate realistic task durations, leading to poor schedule management and missed deadlines.",
 
@@ -1152,7 +1152,7 @@ Answer with code examples where appropriate. Cite your sources."""
     status: "Active",
     year: "2024",
 
-    tagline: "Automated Job Application Engine with AI Outreach",
+    tagline: "Job Listing Scraper with LLM-Written Outreach Drafts",
     overview: "Intelligent automation system that scrapes job listings, filters by relevance, and drafts personalized outreach emails, achieving 10% interview rate across 500+ applications.",
 
     problem: "Finding and applying to relevant jobs is repetitive, time-consuming, and requires constant monitoring of multiple job boards.",

@@ -323,13 +323,14 @@ export const PROFILE = {
       duration: '2 yrs 3 mos',
       previous: true,
       cvBullets: [
-        'Engineered, fine-tuned and deployed 40+ ML/DL models across computer vision, speech and predictive analytics, balancing accuracy against inference cost.',
-        'Built real-time inference pipelines with 40% lower latency and 15–20% performance gains, productionised with AWS CI/CD at 99.9% uptime and 15% fewer deployment failures.',
+        'Engineered, fine-tuned and deployed machine-learning and deep-learning models across computer vision, speech and predictive analytics, choosing architectures and balancing accuracy against inference cost.',
+        'Built real-time inference pipelines for vision, speech and tabular models, improving output quality through feature engineering, preprocessing and inference optimisation.',
+        'Productionised models with AWS DevOps CI/CD, monitoring and controlled release practices.',
       ],
       responsibilities: [
-        'Designed, fine-tuned, and deployed 40+ ML/DL models, selecting architectures, tuning hyperparameters, and balancing accuracy against inference cost across computer vision, speech, and predictive analytics.',
-        'Built real-time AI inference pipelines that reduced latency by 40% and improved model performance by 15–20% through feature engineering and optimization.',
-        'Productionized AI systems with AWS DevOps CI/CD pipelines, maintaining 99.9% uptime and reducing deployment failures by 15%.',
+        'Designed, fine-tuned and deployed machine-learning and deep-learning models across computer vision, speech and predictive analytics, selecting architectures, tuning hyperparameters and balancing accuracy against inference cost.',
+        'Built real-time inference pipelines for vision, speech and tabular models, improving output quality through feature engineering and optimisation.',
+        'Productionised models with AWS DevOps CI/CD pipelines, monitoring and controlled release practices.',
       ],
     },
     {
@@ -341,11 +342,11 @@ export const PROFILE = {
       duration: '11 mos',
       previous: true,
       cvBullets: [
-        'Built and delivered 5+ database-driven web applications with the MERN stack, improving page performance by 20% and search visibility through SEO.',
+        'Built and delivered database-driven web applications with the MERN stack across front-end and back-end work, improving page performance and search visibility through on-page technical SEO.',
       ],
       responsibilities: [
-        'Developed and deployed 5+ responsive, database-driven web applications using MERN stack and modern frontend and backend technologies.',
-        'Improved website performance by 20% and achieved Google search rankings through SEO optimization.',
+        'Developed and deployed responsive, database-driven web applications using the MERN stack and modern front-end and back-end technologies.',
+        'Improved page load performance and search visibility through on-page technical SEO.',
       ],
     },
   ],
@@ -468,7 +469,7 @@ export const PROFILE = {
       group: 'AI & Computer Vision',
       title: 'Child Voice Detection',
       subtitle: 'Speech & audio AI',
-      description: "Built an audio classifier that detects children's voices with 88% accuracy.",
+      description: "Built an audio classifier that separates children's voices from adult speech in recordings.",
       stack: 'Audio features · classifier ensemble',
       siteUrl: '/projects/child-voice/',
     },
@@ -476,7 +477,7 @@ export const PROFILE = {
       group: 'AI & Computer Vision',
       title: 'Handwritten Text Recognition',
       subtitle: 'Computer vision / OCR',
-      description: 'Built an OCR system for cursive and block handwriting with 85% accuracy.',
+      description: 'Built an OCR system that reads cursive and block handwriting from scanned images.',
       stack: 'CRNN · OpenCV · sequence decoding',
       siteUrl: '/projects/handwritten/',
     },
@@ -493,7 +494,7 @@ export const PROFILE = {
       group: 'AI & Computer Vision',
       title: 'Real-Time Fire Detection',
       subtitle: 'Computer vision',
-      description: 'Built an edge-first fire detection system with sub-2-second alert generation.',
+      description: 'Built a fire and smoke detection system that raises alerts from live camera feeds.',
       stack: 'YOLO · OpenCV · alerting pipeline',
       siteUrl: '/projects/fire/',
     },
@@ -566,22 +567,12 @@ export const PROFILE = {
     },
   ],
 
-  // Self-reported figures. Kept in the CV because the author supplied them;
-  // never upgraded into "measured" evidence anywhere else.
+  // Claims that rest on the author's own record rather than an external
+  // artefact. Business percentages (latency, uptime, speed gains) were removed
+  // from the CV and résumés, so nothing here states an unsupported figure.
   verificationFlags: [
-    { claim: '4+ years of software development experience (Jan 2022–present)', basis: 'Employment history supplied by the author' },
-    { claim: '4 years specialising in AI/ML engineering (Dec 2022–present)', basis: 'Employment history supplied by the author' },
-    { claim: '40+ ML/DL models deployed at iAXON', basis: 'Self-reported; no model inventory supplied' },
-    { claim: '40% latency reduction from real-time inference pipelines', basis: 'Self-reported; no benchmark record supplied' },
-    { claim: '15–20% model performance improvement', basis: 'Self-reported; no before/after evaluation supplied' },
-    { claim: '99.9% uptime maintained', basis: 'Self-reported; no monitoring export supplied' },
-    { claim: '15% reduction in deployment failures', basis: 'Self-reported; no CI/CD metrics supplied' },
-    { claim: '20% website performance improvement at Alasrah Tech', basis: 'Self-reported; no Lighthouse/WebPageTest record supplied' },
-    { claim: '5+ web applications delivered at Alasrah Tech', basis: 'Self-reported' },
-    { claim: "88% child voice detection accuracy", basis: 'Self-reported evaluation on the author’s own held-out split' },
-    { claim: '85% handwritten text recognition accuracy', basis: 'Self-reported character accuracy on annotated samples' },
-    { claim: "93% Alzheimer's detection accuracy", basis: 'Self-reported on a public MRI dataset' },
-    { claim: '95% AI Daily Planner prediction accuracy', basis: 'Self-reported; no evaluation record supplied' },
+    { claim: '4+ years of software development experience (Jan 2022–present)', basis: 'Employment dates on the author’s LinkedIn profile' },
+    { claim: '4 years specialising in AI/ML engineering (Dec 2022–present)', basis: 'Employment dates on the author’s LinkedIn profile' },
   ],
 };
 

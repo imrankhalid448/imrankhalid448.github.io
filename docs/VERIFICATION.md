@@ -37,24 +37,13 @@ the dates are published as supplied.
 
 ## 2. Claims requiring supporting evidence
 
-Preserved in the CV because the author supplied them. Not presented anywhere else as
-measured evidence, and listed here so a reviewer knows what to ask for.
+The unsupported business percentages were removed from the CV, ATS résumé, online
+résumé and project pages. Only statements that rest on the employment dates remain.
 
 | Claim | Basis |
 | --- | --- |
-| 4+ years of software development experience (Jan 2022–present) | Employment history supplied by the author |
-| 4 years specialising in AI/ML engineering (Dec 2022–present) | Employment history supplied by the author |
-| 40+ ML/DL models deployed at iAXON | Self-reported; no model inventory supplied |
-| 40% latency reduction from real-time inference pipelines | Self-reported; no benchmark record supplied |
-| 15–20% model performance improvement | Self-reported; no before/after evaluation supplied |
-| 99.9% uptime maintained | Self-reported; no monitoring export supplied |
-| 15% reduction in deployment failures | Self-reported; no CI/CD metrics supplied |
-| 20% website performance improvement at Alasrah Tech | Self-reported; no Lighthouse/WebPageTest record supplied |
-| 5+ web applications delivered at Alasrah Tech | Self-reported |
-| 88% child voice detection accuracy | Self-reported evaluation on the author's own held-out split |
-| 85% handwritten text recognition accuracy | Self-reported character accuracy on annotated samples |
-| 93% Alzheimer's detection accuracy | Self-reported on a public MRI dataset |
-| 95% AI Daily Planner prediction accuracy | Self-reported; no evaluation record supplied |
+| 4+ years of software development experience (Jan 2022–present) | Employment dates on the author's LinkedIn profile |
+| 4 years specialising in AI/ML engineering (Dec 2022–present) | Employment dates on the author's LinkedIn profile |
 
 ## 3. Claims withheld from the site and the documents
 
@@ -64,6 +53,12 @@ performance on the BraTS leaderboard", "1000+ hours of audio with 80% cost reduc
 interview rates, moderation-load and productivity percentages, `$2.6B` cost figures.
 `filterProse()` applies the same filter to visible prose, page metadata and generated
 PDFs so the site and the documents cannot disagree.
+
+Project pages also withhold self-reported accuracy, precision and efficiency figures
+(latency, uptime, speed-gain and detection-accuracy percentages) through
+`UNSOURCED_METRIC_LABELS` in `src/claims-audit.js`, because no evaluation report was
+supplied. Method-level results that describe the documented pipeline (for example Dice
+scores, word error rate, processing speed) stay on the page with the validation note.
 
 ## 4. Scrybix attribution
 

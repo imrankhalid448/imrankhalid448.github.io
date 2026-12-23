@@ -44,19 +44,8 @@ would settle it.
 
 | Claim | Source | What would verify it | Status |
 | --- | --- | --- | --- |
-| 4+ years of software development experience (Jan 2022–present) | Employment history supplied by the author | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 4 years specialising in AI/ML engineering (Dec 2022–present) | Employment history supplied by the author | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 40+ ML/DL models deployed at iAXON | Self-reported; no model inventory supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 40% latency reduction from real-time inference pipelines | Self-reported; no benchmark record supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 15–20% model performance improvement | Self-reported; no before/after evaluation supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 99.9% uptime maintained | Self-reported; no monitoring export supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 15% reduction in deployment failures | Self-reported; no CI/CD metrics supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 20% website performance improvement at Alasrah Tech | Self-reported; no Lighthouse/WebPageTest record supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 5+ web applications delivered at Alasrah Tech | Self-reported | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 88% child voice detection accuracy | Self-reported evaluation on the author’s own held-out split | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 85% handwritten text recognition accuracy | Self-reported character accuracy on annotated samples | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 93% Alzheimer's detection accuracy | Self-reported on a public MRI dataset | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 95% AI Daily Planner prediction accuracy | Self-reported; no evaluation record supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
+| 4+ years of software development experience (Jan 2022–present) | Employment dates on the author’s LinkedIn profile | Benchmark record, monitoring export or client sign-off | Self-reported |
+| 4 years specialising in AI/ML engineering (Dec 2022–present) | Employment dates on the author’s LinkedIn profile | Benchmark record, monitoring export or client sign-off | Self-reported |
 
 These figures appear in the comprehensive CV because the author supplied them. They are
 labelled as self-reported wherever the CV is published, and `docs/VERIFICATION.md` repeats

@@ -33,6 +33,28 @@ const UNSOURCED_METRIC_LABELS = new Set([
   'Scripts Created',
   'Delivery Reliability',
   'Prediction Accuracy',
+  // Self-reported accuracy and efficiency figures from the author's own runs.
+  // Published without an evaluation report they read as invented, so project
+  // pages show the method and limitations instead of a headline number.
+  'Classification Accuracy',
+  'Detection Accuracy',
+  'Detection Precision',
+  'Character Accuracy',
+  'Word Accuracy',
+  'Gesture Accuracy',
+  'Intent Accuracy',
+  'Gender Accuracy',
+  'Age Accuracy',
+  'Counting Accuracy',
+  'Search Time Reduction',
+  'Coverage Efficiency',
+  'Failure Recovery',
+  'Privacy Preservation',
+  'Automated Replies',
+  'Sensitivity',
+  'Specificity',
+  'Alert Generation',
+  'Earlier Detection',
 ]);
 
 // Per-project removals where the label alone is not distinctive enough.

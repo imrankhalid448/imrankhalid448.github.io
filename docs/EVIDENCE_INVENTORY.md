@@ -48,7 +48,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Domain:** Medical AI & Healthcare
 - **Type:** Completed — Research Project
 - **Completion:** Completed · **Deployment:** Research · not commercially deployed · **Code:** Private — not publicly available
-- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (6 steps); engineering challenges (3); evaluation metrics (2); validation basis: Public biomedical datasets; federated simulation across institutional nodes
+- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (6 steps); engineering challenges (3); evaluation metrics (1); validation basis: Public biomedical datasets; federated simulation across institutional nodes
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
 - **Claims withheld from the public page:** 1 sentence(s) asserting an unsourced business outcome
 
@@ -66,7 +66,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Domain:** Medical AI & Healthcare
 - **Type:** Completed — AI/ML Application
 - **Completion:** Completed · **Deployment:** Not publicly deployed · **Code:** Private — not publicly available
-- **Evidence present:** overview; architecture (3 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (3); validation basis: Public MRI dataset; held-out split for accuracy, sensitivity and specificity
+- **Evidence present:** overview; architecture (3 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (2); validation basis: Public MRI dataset; held-out split for accuracy, sensitivity and specificity
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
 
 ### Traffic Violation Detection
@@ -74,7 +74,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Domain:** Computer Vision
 - **Type:** Completed — Functional Prototype
 - **Completion:** Completed · **Deployment:** Deployed · **Code:** Private — not publicly available
-- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (5 steps); engineering challenges (3); evaluation metrics (3); validation basis: Recorded and live camera feeds; precision/recall checked against labelled frames
+- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (5 steps); engineering challenges (3); evaluation metrics (2); validation basis: Recorded and live camera feeds; precision/recall checked against labelled frames
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
 
 ### Fire Detection System
@@ -82,7 +82,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Domain:** Computer Vision
 - **Type:** Completed — Functional Prototype
 - **Completion:** Completed · **Deployment:** Deployed · **Code:** Private — not publicly available
-- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (2); validation basis: Recorded fire/smoke clips plus live camera testing; alert-latency measured end to end
+- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (1); validation basis: Recorded fire/smoke clips plus live camera testing; alert-latency measured end to end
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
 
 ### Vehicle Detection & Tracking
@@ -90,7 +90,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Domain:** Computer Vision
 - **Type:** Completed — AI/ML Application
 - **Completion:** Completed · **Deployment:** Not publicly deployed · **Code:** Private — not publicly available
-- **Evidence present:** overview; architecture (3 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (3); validation basis: Tracking runs over recorded traffic footage; counts compared with manual tallies
+- **Evidence present:** overview; architecture (3 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (2); validation basis: Tracking runs over recorded traffic footage; counts compared with manual tallies
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
 
 ### Age & Gender Recognition
@@ -98,7 +98,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Domain:** Computer Vision
 - **Type:** Completed — AI/ML Application
 - **Completion:** Completed · **Deployment:** Not publicly deployed · **Code:** Private — not publicly available
-- **Evidence present:** overview; architecture (3 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (3); validation basis: Held-out set from a public face dataset; age error and gender accuracy reported
+- **Evidence present:** overview; architecture (3 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (1); validation basis: Held-out set from a public face dataset; age error and gender accuracy reported
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
 
 ### Handwritten Text Recognition
@@ -106,7 +106,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Domain:** Computer Vision
 - **Type:** Completed — AI/ML Application
 - **Completion:** Completed · **Deployment:** Not publicly deployed · **Code:** Private — not publicly available
-- **Evidence present:** overview; architecture (3 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (3); validation basis: Character and word accuracy measured on annotated handwriting samples
+- **Evidence present:** overview; architecture (3 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (1); validation basis: Character and word accuracy measured on annotated handwriting samples
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
 
 ### Hand Gesture Home Automation
@@ -114,7 +114,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Domain:** Computer Vision
 - **Type:** Completed — Functional Prototype
 - **Completion:** Completed · **Deployment:** Not publicly deployed · **Code:** Private — not publicly available
-- **Evidence present:** overview; architecture (3 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (3); validation basis: Live camera testing on the target hardware; gesture-to-action latency measured
+- **Evidence present:** overview; architecture (3 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (2); validation basis: Live camera testing on the target hardware; gesture-to-action latency measured
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
 
 ### Object Detection Flask App
@@ -148,7 +148,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Domain:** Speech & Audio AI
 - **Type:** Completed — Research Project
 - **Completion:** Completed · **Deployment:** Not publicly deployed · **Code:** Private — not publicly available
-- **Evidence present:** overview; architecture (3 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (3); validation basis: Held-out child-speech samples; accuracy reported against an adult-speech baseline
+- **Evidence present:** overview; architecture (3 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (2); validation basis: Held-out child-speech samples; accuracy reported against an adult-speech baseline
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
 
 ### Sports Prediction Platform
@@ -199,7 +199,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Domain:** Autonomous Systems
 - **Type:** Completed — Research Project
 - **Completion:** Completed · **Deployment:** Not publicly deployed · **Code:** Private — not publicly available
-- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (5 steps); engineering challenges (3); evaluation metrics (4); validation basis: Gazebo/ROS simulation runs; coverage and recovery measured in simulation only
+- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (5 steps); engineering challenges (3); evaluation metrics (1); validation basis: Gazebo/ROS simulation runs; coverage and recovery measured in simulation only
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
 - **Claims withheld from the public page:** 1 sentence(s) asserting an unsourced business outcome
 
@@ -216,7 +216,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Domain:** AI Agents & Automation
 - **Type:** Completed — Enterprise Solution
 - **Completion:** Completed · **Deployment:** Deployed · **Code:** Private — not publicly available
-- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (5 steps); engineering challenges (2); evaluation metrics (3); validation basis: Intent classification checked on a labelled message set; end-to-end send tested
+- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (5 steps); engineering challenges (2); evaluation metrics (1); validation basis: Intent classification checked on a labelled message set; end-to-end send tested
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
 
 ### VoiceStudio
@@ -232,7 +232,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Domain:** Predictive Analytics
 - **Type:** Completed — AI/ML Application
 - **Completion:** Completed · **Deployment:** Deployed · **Code:** Private — not publicly available
-- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (5 steps); engineering challenges (2); evaluation metrics (3); validation basis: Classification reviewed on annotated scans; dashboard latency measured
+- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (5 steps); engineering challenges (2); evaluation metrics (2); validation basis: Classification reviewed on annotated scans; dashboard latency measured
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
 
 ### QI Leads
@@ -312,7 +312,7 @@ evaluation output, and one screenshot or recording. Nothing will be inferred.
 - **Domain:** Computer Vision
 - **Type:** Completed — AI/ML Application
 - **Completion:** Completed · **Deployment:** Not publicly deployed · **Code:** Private — not publicly available
-- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (3); validation basis: Detection accuracy measured on labelled site footage; false alerts reviewed
+- **Evidence present:** overview; architecture (4 components); derived component diagram (SVG); methodology (4 steps); engineering challenges (2); evaluation metrics (2); validation basis: Detection accuracy measured on labelled site footage; false alerts reviewed
 - **Evidence missing:** application screenshots or screen recording; source repository or redacted code sample; working demonstration URL
 
 ### 3D Developer Portfolio
