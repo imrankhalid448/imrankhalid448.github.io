@@ -294,7 +294,7 @@ export const PROFILE = {
       employmentType: 'Full-time',
       location: 'Rahim Yar Khan, Pakistan',
       period: 'Feb 2025 – Present',
-      duration: '1 yr 10 mos',
+      duration: '1 yr 11 mos',
       current: true,
       cvBullets: [
         'Lead end-to-end delivery of production AI systems for international clients — architecture, implementation and release.',
@@ -316,9 +316,9 @@ export const PROFILE = {
     },
     {
       position: 'AI Engineer',
-      employer: 'IAXON',
-      employmentType: 'Full-time',
-      location: 'Rahim Yar Khan',
+      employer: 'iAXON',
+      employmentType: 'Full-time · On-site',
+      location: 'Rahim Yar Khan District, Punjab, Pakistan',
       period: 'Dec 2022 – Feb 2025',
       duration: '2 yrs 3 mos',
       previous: true,
@@ -333,12 +333,12 @@ export const PROFILE = {
       ],
     },
     {
-      position: 'Mern Stack Developer',
+      position: 'Web Developer',
       employer: 'Alasrah Tech',
-      employmentType: 'On-site',
-      location: 'Rahim Yar Khan',
-      period: 'Aug 2022 – Nov 2023',
-      duration: '1 yr 4 mos',
+      employmentType: 'Part-time',
+      location: 'Rahim Yar Khan District, Punjab, Pakistan',
+      period: 'Jan 2022 – Nov 2022',
+      duration: '11 mos',
       previous: true,
       cvBullets: [
         'Built and delivered 5+ database-driven web applications with the MERN stack, improving page performance by 20% and search visibility through SEO.',
@@ -569,9 +569,9 @@ export const PROFILE = {
   // Self-reported figures. Kept in the CV because the author supplied them;
   // never upgraded into "measured" evidence anywhere else.
   verificationFlags: [
-    { claim: '4+ years of software development experience (Aug 2022–present)', basis: 'Employment history supplied by the author' },
+    { claim: '4+ years of software development experience (Jan 2022–present)', basis: 'Employment history supplied by the author' },
     { claim: '4 years specialising in AI/ML engineering (Dec 2022–present)', basis: 'Employment history supplied by the author' },
-    { claim: '40+ ML/DL models deployed at IAXON', basis: 'Self-reported; no model inventory supplied' },
+    { claim: '40+ ML/DL models deployed at iAXON', basis: 'Self-reported; no model inventory supplied' },
     { claim: '40% latency reduction from real-time inference pipelines', basis: 'Self-reported; no benchmark record supplied' },
     { claim: '15–20% model performance improvement', basis: 'Self-reported; no before/after evaluation supplied' },
     { claim: '99.9% uptime maintained', basis: 'Self-reported; no monitoring export supplied' },

@@ -21,8 +21,8 @@ would settle it.
 | Current employer | QIntellect Technologies | Supplied by the author | Employment letter or payslip, if challenged | Supplied |
 | Current position | AI & Machine Learning Team Lead | Supplied by the author | Employment letter or LinkedIn confirmation | Supplied |
 | Employment tenure | QIntellect Technologies, Feb 2025–Present | Supplied by the author | Employment letter | Supplied |
-| Previous employer (1) | IAXON, Rahim Yar Khan, Dec 2022–Feb 2025 | Supplied by the author | Experience letter | Supplied |
-| Previous employer (2) | Alasrah Tech, Rahim Yar Khan, Aug 2022–Nov 2023 | Supplied by the author | Experience letter | Supplied |
+| Previous employer (1) | iAXON, Rahim Yar Khan District, Punjab, Pakistan, Dec 2022–Feb 2025 | Supplied by the author | Experience letter | Supplied |
+| Previous employer (2) | Alasrah Tech, Rahim Yar Khan District, Punjab, Pakistan, Jan 2022–Nov 2022 | Supplied by the author | Experience letter | Supplied |
 | Degree | Bachelor of Computer Science — The Islamia University of Bahawalpur (IUB) | Supplied by the author | Degree certificate or transcript | Supplied |
 | Degree period | 2022 – 2026 | Supplied by the author | Transcript | Supplied |
 | Graduation status | Graduated | Supplied by the author | Degree certificate | Supplied |
@@ -44,9 +44,9 @@ would settle it.
 
 | Claim | Source | What would verify it | Status |
 | --- | --- | --- | --- |
-| 4+ years of software development experience (Aug 2022–present) | Employment history supplied by the author | Benchmark record, monitoring export or client sign-off | Self-reported |
+| 4+ years of software development experience (Jan 2022–present) | Employment history supplied by the author | Benchmark record, monitoring export or client sign-off | Self-reported |
 | 4 years specialising in AI/ML engineering (Dec 2022–present) | Employment history supplied by the author | Benchmark record, monitoring export or client sign-off | Self-reported |
-| 40+ ML/DL models deployed at IAXON | Self-reported; no model inventory supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
+| 40+ ML/DL models deployed at iAXON | Self-reported; no model inventory supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
 | 40% latency reduction from real-time inference pipelines | Self-reported; no benchmark record supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
 | 15–20% model performance improvement | Self-reported; no before/after evaluation supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
 | 99.9% uptime maintained | Self-reported; no monitoring export supplied | Benchmark record, monitoring export or client sign-off | Self-reported |
@@ -64,12 +64,12 @@ the list. If any can be substantiated, supply the artefact and the label can be 
 
 ## Employment overlapping education
 
-The CV states Feb 2025–Present at QIntellect Technologies, Dec 2022–Feb 2025 at IAXON and
-Aug 2022–Nov 2023 at Alasrah Tech, alongside a 2022–2026 degree at IUB, Rahim Yar Khan
-Campus. These periods overlap: the Alasrah Tech role overlaps iAXON, and the early part of
-QIntellect overlaps the degree. All dates are supplied by the author and are published as
-supplied; no explanation, part-time arrangement or promotion date has been invented. If a
-recruiter asks, the answer is the author's to give — the portfolio does not guess.
+The CV states Feb 2025–Present at QIntellect Technologies, Dec 2022–Feb 2025 at iAXON and
+Jan 2022–Nov 2022 at Alasrah Tech (part-time), alongside a 2022–2026 degree at IUB, Rahim
+Yar Khan Campus. The role dates do not overlap each other. The Alasrah Tech role and the
+early part of QIntellect fall inside the degree period. All dates are supplied by the
+author and are published as supplied; no explanation or promotion date has been invented.
+If a recruiter asks, the answer is the author's to give — the portfolio does not guess.
 
 ## Project-level claims
 

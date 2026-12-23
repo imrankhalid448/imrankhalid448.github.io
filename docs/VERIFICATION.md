@@ -17,8 +17,8 @@ Regenerate everything with `npm run build`. Documents are built by
 | Current employer | QIntellect Technologies | Supplied |
 | Current position | AI & Machine Learning Team Lead | Supplied |
 | Employment tenure | QIntellect Technologies, Full-time, Feb 2025 – Present (1 yr 11 mos) | Supplied (LinkedIn profile) |
-| Previous employer | IAXON, Rahim Yar Khan, Full-time (Dec 2022 – Feb 2025, 2 yrs 3 mos) | Supplied |
-| Previous employer | Alasrah Tech, Rahim Yar Khan, On-site (Aug 2022 – Nov 2023, 1 yr 4 mos) | Supplied |
+| Previous employer | iAXON, Rahim Yar Khan District, Punjab, Pakistan, Full-time · On-site (Dec 2022 – Feb 2025, 2 yrs 3 mos) | Supplied (LinkedIn profile) |
+| Previous employer | Alasrah Tech, Rahim Yar Khan District, Punjab, Pakistan, Part-time, Web Developer (Jan 2022 – Nov 2022, 11 mos) | Supplied (LinkedIn profile) |
 | Location | Rahim Yar Khan, Punjab, Pakistan | Supplied |
 | Phone | +92-300-6782867 | Supplied |
 | Email | mimrankhalid448@gmail.com | Supplied |
@@ -30,9 +30,10 @@ Regenerate everything with `npm run build`. Documents are built by
 | Academic achievement | A+ in Artificial Intelligence and Data Science courses | Supplied |
 | Relocation | Open to Iselin, New Jersey | Supplied |
 
-The employment dates are the ones on the author's LinkedIn profile. The Alasrah Tech role
-overlaps the iAXON role, and the early part of QIntellect overlaps the IUB degree. No
-explanation for the overlaps is invented; the dates are published as supplied.
+The employment dates and titles are the ones on the author's LinkedIn profile. The roles
+do not overlap each other. The Alasrah Tech role (part-time) and the early part of
+QIntellect fall inside the IUB degree period. No explanation for the overlaps is invented;
+the dates are published as supplied.
 
 ## 2. Claims requiring supporting evidence
 
@@ -41,9 +42,9 @@ measured evidence, and listed here so a reviewer knows what to ask for.
 
 | Claim | Basis |
 | --- | --- |
-| 4+ years of software development experience (Aug 2022–present) | Employment history supplied by the author |
+| 4+ years of software development experience (Jan 2022–present) | Employment history supplied by the author |
 | 4 years specialising in AI/ML engineering (Dec 2022–present) | Employment history supplied by the author |
-| 40+ ML/DL models deployed at IAXON | Self-reported; no model inventory supplied |
+| 40+ ML/DL models deployed at iAXON | Self-reported; no model inventory supplied |
 | 40% latency reduction from real-time inference pipelines | Self-reported; no benchmark record supplied |
 | 15–20% model performance improvement | Self-reported; no before/after evaluation supplied |
 | 99.9% uptime maintained | Self-reported; no monitoring export supplied |

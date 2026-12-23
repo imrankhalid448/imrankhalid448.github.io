@@ -494,7 +494,7 @@ function buildResumePage() {
   const experience = PROFILE.employment.map((job) => `
     <div class="job">
       <div class="job-head">
-        <span class="job-title">${esc(job.position)} <span class="job-org">— ${esc(job.employer)}, ${esc(job.location)}${job.previous ? ' (Previous employer)' : ''}</span></span>
+        <span class="job-title">${esc(job.position)} <span class="job-org">— ${esc(job.employer)}, ${esc(job.location)}${job.employmentType ? ` · ${esc(job.employmentType)}` : ''}${job.previous ? ' (Previous employer)' : ''}</span></span>
         <span class="job-period">${esc(job.period)}${job.duration ? ` · ${esc(job.duration)}` : ''}</span>
       </div>
       ${bullets(job.responsibilities)}
